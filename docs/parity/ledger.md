@@ -1,14 +1,14 @@
-# Parity evidence ledger (cycle 2, revision 8ea8a5fd)
+# Parity evidence ledger (cycle 2, revision aa4a5893)
 
 Ticket: `elchupanebrej/pytest-bdd-ng#409`. Reference: `origin/refactoring` at `fb5f16f11f3f66fce97a5eeb5f5a862ab71949ce`. This file is generated from `ledger.json`; the JSON is the machine-readable ledger.
 
 ## Revision and artifact
 
-- Final revision: `8ea8a5fd5b48a25f9c8d395b388858fefa107676`, ref `parity/cycle-2-proof`. The ref is public, so the SHA stays resolvable after CI artifacts expire.
-- Proof run: [45279198666](https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/45279198666) attempt 2, success, `8ea8a5fd5b48a25f9c8d395b388858fefa107676`.
-- #392 recovery run: [45389101155](https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/45389101155) attempt 4, success, same SHA.
-- Wheel: `pytest_cuke-2.3.1-py3-none-any.whl`, SHA-256 `9746d9afbd656698c48be18a3f5a4b5371a1ea8be3f3c0bdc51fe653dc437a8e`, pure Python, built from `8ea8a5fd5b48a25f9c8d395b388858fefa107676`.
-- Build command: `git worktree add /tmp/opencode/proof-wheel 8ea8a5fd && cd /tmp/opencode/proof-wheel && PYTEST_CUKE_BUILD_GO=off uv build --wheel --out-dir /tmp/opencode/proof-wheel-dist`.
+- Final revision: `aa4a5893571a44a940fd739c1334e62e89babf3c`, ref `parity/final-gaps-proof`. The ref is public, so the SHA stays resolvable after CI artifacts expire.
+- Proof run: [46046187337](https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/46046187337) attempt 2, success, `aa4a5893571a44a940fd739c1334e62e89babf3c`.
+- #392 recovery run: [45389101155](https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/45389101155) attempt 4, success, `8ea8a5fd5b48a25f9c8d395b388858fefa107676` (cycle-2 revision).
+- Wheel: `pytest_cuke-2.3.1-py3-none-any.whl`, SHA-256 `5a55f5300bed1c759dc6eec9ead8c573b8a122c5c380c0847ed7ba4336c035be`, pure Python, built from `aa4a5893571a44a940fd739c1334e62e89babf3c`.
+- Build command: `git worktree add /tmp/opencode/final-gaps-wheel aa4a5893 && cd /tmp/opencode/final-gaps-wheel && PYTEST_CUKE_BUILD_GO=off uv build --wheel --out-dir /tmp/opencode/final-gaps-wheel-dist`.
 
 ## Consumer acceptance (re-run on that wheel)
 
@@ -66,11 +66,11 @@ Citations resolve to this table. `US-4`, `US-15`, and `US-27` are numbered user 
 
 ## Unproven gaps (0)
 
-Row 179 was unproven at `8ea8a5fd`. The browser report job in [45785137379](https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/45785137379/job/139790158751) proves it at `9a13ecbb33d42bc0111d7a5742b8d105a33bb97d`. The full parity claim remains a separate decision.
+Row 179 was unproven at `8ea8a5fd`. The browser report job in [46046187337](https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/46046187337/job/140666015387) proves the rendered step name at `aa4a5893571a44a940fd739c1334e62e89babf3c`. No row remains unproven; the full parity claim remains a separate decision.
 
 ## The 16 formerly unexecuted rows
 
-The ticket text says thirteen. The source ledger records sixteen rows whose probe was `not executed` and seven more unproven rows that were executed and showed a mismatch (23 unproven in total). The ledger's own set is authoritative, so this table has sixteen rows. Fourteen are now exercised at `8ea8a5fd`, one is an agreed replacement, and one is not.
+The ticket text says thirteen. The source ledger records sixteen rows whose probe was `not executed` and seven more unproven rows that were executed and showed a mismatch (23 unproven in total). The ledger's own set is authoritative, so this table has sixteen rows. Fourteen are exercised at `8ea8a5fd`, one is an agreed replacement, and row 179 is exercised at `aa4a5893`.
 
 | Id | File:line | Recorded reason (at e063e53f) | At 8ea8a5fd | Run / job |
 | ---: | --- | --- | --- | --- |
@@ -82,7 +82,7 @@ The ticket text says thirteen. The source ledger records sixteen rows whose prob
 | 133 | `08 Go Parser/01 Go parser backend.feature.md:55` | backend selection not re-executed against the native bridge | agreed replacement/addition | decision US-4 |
 | 156 | `12 Formatters/02 Progress formatters.feature.md:44` | no distinct quiet mode was found/tested on the installed CLI | proven analogue | [45279198666](https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/45279198666) / Live formatter acceptance (live-formatters-linux) |
 | 157 | `12 Formatters/02 Progress formatters.feature.md:51` | no distinct verbose mode was found/tested on the installed CLI | proven analogue | [45279198666](https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/45279198666) / Live formatter acceptance (live-formatters-linux) |
-| 179 | `12 Formatters/08 CCK Allure compatibility.feature.md:18` | browser acceptance checks the scenario name and passed status, not step names | unproven gap | none |
+| 179 | `12 Formatters/08 CCK Allure compatibility.feature.md:18` | browser acceptance checks the scenario name and passed status, not step names | proven analogue | [46046187337](https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/46046187337/job/140666015387) / browser-report |
 | 193 | `15 Compatibility/01 Python version compatibility.feature.md:27` | only the CLI pair policy was checked; the full supported Python/pytest/OS run matrix was not executed | proven analogue | [45279198666](https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/45279198666) / aggregate-proof |
 | 201 | `17 Debug MCP/01 Agentic debugging.feature.md:4` | the installed-wheel Debug MCP acceptance feature exceeded the 30-minute run limit without a result | proven analogue | [45279198666](https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/45279198666) / Optional integration acceptance (debug-mcp-py314-linux / py314-debug-mcp) |
 | 202 | `17 Debug MCP/01 Agentic debugging.feature.md:10` | the installed-wheel Debug MCP acceptance feature exceeded the 30-minute run limit without a result | proven analogue | [45279198666](https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/45279198666) / Optional integration acceptance (debug-mcp-py314-linux / py314-debug-mcp) |
@@ -366,7 +366,7 @@ The ledger does not promote, and must not be read as covering, the claims #418 n
 | 176 | `12 Formatters/07 Allure schema field coverage.feature.md:81` | Post-hoc pytest CLI import produces TestResult schema fields | agreed replacement/addition | decision 119 | agreed | 8 files written for 3 scenarios |
 | 177 | `12 Formatters/07 Allure schema field coverage.feature.md:121` | Post-hoc pytest CLI import produces container schema fields | agreed replacement/addition | decision 119 | agreed | summary.json: 2 passed, 2 failed, 0 broken |
 | 178 | `12 Formatters/08 CCK Allure compatibility.feature.md:10` | Allure report renders scenario names | proven analogue | probe A6-browser | harness probe: allure-container-semantics-evidence.md | 1 passed |
-| 179 | `12 Formatters/08 CCK Allure compatibility.feature.md:18` | Allure report renders step names | proven analogue | probe A6-browser-step-name | [45785137379](https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/45785137379/job/139790158751) / browser-report | 1 passed |
+| 179 | `12 Formatters/08 CCK Allure compatibility.feature.md:18` | Allure report renders step names | proven analogue | probe A6-browser-step-name | [46046187337](https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/46046187337/job/140666015387) / browser-report | 1 passed |
 | 180 | `12 Formatters/08 CCK Allure compatibility.feature.md:26` | Allure report renders test status | proven analogue | probe A6-browser | harness probe: allure-container-semantics-evidence.md | 1 passed |
 
 ### 13 Code Generator (9)
@@ -457,13 +457,13 @@ Re-check:
 
 ```console
 # resolve the revision
-PATH="$PWD/scripts/wsl-bin:$PATH" rtk git ls-remote origin parity/cycle-2-proof
+PATH="$PWD/scripts/wsl-bin:$PATH" rtk git ls-remote origin parity/final-gaps-proof
 # build the wheel
-git worktree add /tmp/opencode/proof-wheel 8ea8a5fd
-cd /tmp/opencode/proof-wheel
-PYTEST_CUKE_BUILD_GO=off uv build --wheel --out-dir /tmp/opencode/proof-wheel-dist
-sha256sum /tmp/opencode/proof-wheel-dist/pytest_cuke-2.3.1-py3-none-any.whl
+git worktree add /tmp/opencode/final-gaps-wheel aa4a5893
+cd /tmp/opencode/final-gaps-wheel
+PYTEST_CUKE_BUILD_GO=off uv build --wheel --out-dir /tmp/opencode/final-gaps-wheel-dist
+sha256sum /tmp/opencode/final-gaps-wheel-dist/pytest_cuke-2.3.1-py3-none-any.whl
 # receive the proof evidence
-PATH="$PWD/scripts/wsl-bin:$PATH" rtk gh run download 45279198666 \
-  --repo elchupanebrej/pytest-bdd-ng -D artifacts/45279198666
+PATH="$PWD/scripts/wsl-bin:$PATH" rtk gh run download 46046187337 \
+  --repo elchupanebrej/pytest-bdd-ng -D artifacts/46046187337
 ```

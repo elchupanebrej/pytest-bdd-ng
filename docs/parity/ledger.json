@@ -13,10 +13,10 @@
  },
  "final_revision": {
   "repo": "elchupanebrej/pytest-bdd-ng",
-  "ref": "parity/cycle-2-proof",
-  "sha": "8ea8a5fd5b48a25f9c8d395b388858fefa107676",
+  "ref": "parity/final-gaps-proof",
+  "sha": "aa4a5893571a44a940fd739c1334e62e89babf3c",
   "resolvable": true,
-  "resolvable_via": "git ls-remote origin parity/cycle-2-proof"
+  "resolvable_via": "git ls-remote origin parity/final-gaps-proof"
  },
  "proof_runs": [
   {
@@ -36,19 +36,28 @@
    "sha": "8ea8a5fd5b48a25f9c8d395b388858fefa107676",
    "url": "https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/45389101155",
    "role": "#392 recovery run"
+  },
+  {
+   "run": "46046187337",
+   "attempt": 2,
+   "conclusion": "success",
+   "event": "push",
+   "sha": "aa4a5893571a44a940fd739c1334e62e89babf3c",
+   "url": "https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/46046187337",
+   "role": "proof run"
   }
  ],
  "wheel": {
   "filename": "pytest_cuke-2.3.1-py3-none-any.whl",
-  "path": "/tmp/opencode/proof-wheel-dist/pytest_cuke-2.3.1-py3-none-any.whl",
-  "sha256": "9746d9afbd656698c48be18a3f5a4b5371a1ea8be3f3c0bdc51fe653dc437a8e",
+  "path": "/tmp/opencode/final-gaps-wheel-dist/pytest_cuke-2.3.1-py3-none-any.whl",
+  "sha256": "5a55f5300bed1c759dc6eec9ead8c573b8a122c5c380c0847ed7ba4336c035be",
   "kind": "pure Python wheel",
-  "built_from": "8ea8a5fd5b48a25f9c8d395b388858fefa107676",
-  "build_command": "git worktree add /tmp/opencode/proof-wheel 8ea8a5fd && cd /tmp/opencode/proof-wheel && PYTEST_CUKE_BUILD_GO=off uv build --wheel --out-dir /tmp/opencode/proof-wheel-dist"
+  "built_from": "aa4a5893571a44a940fd739c1334e62e89babf3c",
+  "build_command": "git worktree add /tmp/opencode/final-gaps-wheel aa4a5893 && cd /tmp/opencode/final-gaps-wheel && PYTEST_CUKE_BUILD_GO=off uv build --wheel --out-dir /tmp/opencode/final-gaps-wheel-dist"
  },
  "consumer_acceptance": {
   "wheel": "pytest_cuke-2.3.1-py3-none-any.whl",
-  "wheel_sha256": "9746d9afbd656698c48be18a3f5a4b5371a1ea8be3f3c0bdc51fe653dc437a8e",
+  "wheel_sha256": "5a55f5300bed1c759dc6eec9ead8c573b8a122c5c380c0847ed7ba4336c035be",
   "environment": {
    "cpython": "3.13.15",
    "pytest": "9.2.0",
@@ -3770,10 +3779,10 @@
    "evidence_file": "allure-container-semantics-evidence.md",
    "evidence": {
     "kind": "ci-run",
-    "run": "45785137379",
+    "run": "46046187337",
     "attempt": 1,
-    "run_url": "https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/45785137379",
-    "sha": "9a13ecbb33d42bc0111d7a5742b8d105a33bb97d",
+    "run_url": "https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/46046187337",
+    "sha": "aa4a5893571a44a940fd739c1334e62e89babf3c",
     "job": "Browser report acceptance (browser-report)",
     "cell": "browser-report",
     "artifact": "env-evidence-browser-browser-report",
@@ -4781,10 +4790,10 @@
    "line": 18,
    "title": "Allure report renders step names",
    "recorded_reason": "browser acceptance checks the scenario name and passed status, not step names",
-   "proof_head_category": "unproven gap",
-   "proof_head_run": null,
-   "proof_head_job": null,
-   "note": "No job checks Allure step names in the rendered report. Browser report acceptance (browser-report) renders only the passed-scenario page and asserts the scenario name and passed status. The native Allure cells assert result JSON steps but do not render the browser report."
+   "proof_head_category": "proven analogue",
+   "proof_head_run": "46046187337",
+   "proof_head_job": "Browser report acceptance (browser-report)",
+   "note": "Browser report acceptance renders the real Allure 3 report in Chromium and asserts the executed step name 'the report-producing assertion passes' is visible, at aa4a5893."
   },
   {
    "id": 193,

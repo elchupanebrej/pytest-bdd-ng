@@ -76,10 +76,10 @@ def test_ledger_binds_the_proof_ref_and_wheel() -> None:
     ledger = _ledger()
     assert ledger["final_revision"] == {
         "repo": "elchupanebrej/pytest-bdd-ng",
-        "ref": "parity/cycle-2-proof",
-        "sha": "8ea8a5fd5b48a25f9c8d395b388858fefa107676",
+        "ref": "parity/final-gaps-proof",
+        "sha": "aa4a5893571a44a940fd739c1334e62e89babf3c",
         "resolvable": True,
-        "resolvable_via": "git ls-remote origin parity/cycle-2-proof",
+        "resolvable_via": "git ls-remote origin parity/final-gaps-proof",
     }
     assert ledger["wheel"]["built_from"] == ledger["final_revision"]["sha"]
     assert ledger["wheel"]["filename"] == "pytest_cuke-2.3.1-py3-none-any.whl"
@@ -114,3 +114,24 @@ def test_markdown_projection_matches_the_json() -> None:
         assert f"| {row['category']} |" in line, row["id"]
         if row["category"].startswith("agreed"):
             assert f"decision {row['decision']}" in line, row["id"]
+
+
+def test_evidence_is_declared_in_proof_runs() -> None:
+    ledger = _ledger()
+    proof_runs = ledger["proof_runs"]
+    declared_shas = {run["sha"] for run in proof_runs}
+    declared_runs = {run["run"] for run in proof_runs}
+    for row in ledger["rows"]:
+        evidence = row.get("evidence")
+        if not evidence:
+            continue
+        assert evidence["sha"] in declared_shas, (row["id"], evidence["sha"])
+        if evidence.get("run") is not None:
+            assert evidence["run"] in declared_runs, (row["id"], evidence["run"])
+    final_sha = ledger["final_revision"]["sha"]
+    assert any(
+        run.get("role") == "proof run"
+        and run.get("conclusion") == "success"
+        and run.get("sha") == final_sha
+        for run in proof_runs
+    ), f"no successful proof run for final_revision {final_sha}"
