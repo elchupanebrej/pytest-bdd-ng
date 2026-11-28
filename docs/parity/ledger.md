@@ -66,7 +66,7 @@ Citations resolve to this table. `US-4`, `US-15`, and `US-27` are numbered user 
 
 ## Unproven gaps (0)
 
-Row 179 was unproven at `8ea8a5fd`. The browser report job in [46046187337](https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/46046187337/job/140666015387) proves the rendered step name at `aa4a5893571a44a940fd739c1334e62e89babf3c`. No row remains unproven; the full parity claim remains a separate decision.
+Row 179 was unproven at `8ea8a5fd`. The browser report job in [46046187337](https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/46046187337/job/140774178038) proves the rendered step name at `aa4a5893571a44a940fd739c1334e62e89babf3c`. No row remains unproven; the full parity claim remains a separate decision.
 
 ## The 16 formerly unexecuted rows
 
@@ -82,7 +82,7 @@ The ticket text says thirteen. The source ledger records sixteen rows whose prob
 | 133 | `08 Go Parser/01 Go parser backend.feature.md:55` | backend selection not re-executed against the native bridge | agreed replacement/addition | decision US-4 |
 | 156 | `12 Formatters/02 Progress formatters.feature.md:44` | no distinct quiet mode was found/tested on the installed CLI | proven analogue | [45279198666](https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/45279198666) / Live formatter acceptance (live-formatters-linux) |
 | 157 | `12 Formatters/02 Progress formatters.feature.md:51` | no distinct verbose mode was found/tested on the installed CLI | proven analogue | [45279198666](https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/45279198666) / Live formatter acceptance (live-formatters-linux) |
-| 179 | `12 Formatters/08 CCK Allure compatibility.feature.md:18` | browser acceptance checks the scenario name and passed status, not step names | proven analogue | [46046187337](https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/46046187337/job/140666015387) / browser-report |
+| 179 | `12 Formatters/08 CCK Allure compatibility.feature.md:18` | browser acceptance checks the scenario name and passed status, not step names | proven analogue | [46046187337](https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/46046187337/job/140774178038) / browser-report |
 | 193 | `15 Compatibility/01 Python version compatibility.feature.md:27` | only the CLI pair policy was checked; the full supported Python/pytest/OS run matrix was not executed | proven analogue | [45279198666](https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/45279198666) / aggregate-proof |
 | 201 | `17 Debug MCP/01 Agentic debugging.feature.md:4` | the installed-wheel Debug MCP acceptance feature exceeded the 30-minute run limit without a result | proven analogue | [45279198666](https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/45279198666) / Optional integration acceptance (debug-mcp-py314-linux / py314-debug-mcp) |
 | 202 | `17 Debug MCP/01 Agentic debugging.feature.md:10` | the installed-wheel Debug MCP acceptance feature exceeded the 30-minute run limit without a result | proven analogue | [45279198666](https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/45279198666) / Optional integration acceptance (debug-mcp-py314-linux / py314-debug-mcp) |
@@ -366,7 +366,7 @@ The ledger does not promote, and must not be read as covering, the claims #418 n
 | 176 | `12 Formatters/07 Allure schema field coverage.feature.md:81` | Post-hoc pytest CLI import produces TestResult schema fields | agreed replacement/addition | decision 119 | agreed | 8 files written for 3 scenarios |
 | 177 | `12 Formatters/07 Allure schema field coverage.feature.md:121` | Post-hoc pytest CLI import produces container schema fields | agreed replacement/addition | decision 119 | agreed | summary.json: 2 passed, 2 failed, 0 broken |
 | 178 | `12 Formatters/08 CCK Allure compatibility.feature.md:10` | Allure report renders scenario names | proven analogue | probe A6-browser | harness probe: allure-container-semantics-evidence.md | 1 passed |
-| 179 | `12 Formatters/08 CCK Allure compatibility.feature.md:18` | Allure report renders step names | proven analogue | probe A6-browser-step-name | [46046187337](https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/46046187337/job/140666015387) / browser-report | 1 passed |
+| 179 | `12 Formatters/08 CCK Allure compatibility.feature.md:18` | Allure report renders step names | proven analogue | probe A6-browser-step-name | [46046187337](https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/46046187337/job/140774178038) / browser-report | 1 passed |
 | 180 | `12 Formatters/08 CCK Allure compatibility.feature.md:26` | Allure report renders test status | proven analogue | probe A6-browser | harness probe: allure-container-semantics-evidence.md | 1 passed |
 
 ### 13 Code Generator (9)
