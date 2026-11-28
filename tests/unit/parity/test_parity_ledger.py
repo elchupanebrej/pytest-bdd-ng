@@ -88,6 +88,41 @@ def test_ledger_binds_the_proof_ref_and_wheel() -> None:
     assert len(ledger["nested_docstring_rows"]) == 2
 
 
+def test_ledger_names_its_own_ref_and_tag_separately_from_the_evidence() -> None:
+    ledger = _ledger()
+    assert ledger["ledger_ref"] == {
+        "repo": "elchupanebrej/pytest-bdd-ng",
+        "ref": "parity/ledger",
+        "tag": "parity-ledger-v1",
+        "tag_kind": "annotated",
+    }
+    assert ledger["ledger_ref"]["ref"] != ledger["final_revision"]["ref"]
+    assert ledger["ledger_ref"]["repo"] == ledger["final_revision"]["repo"]
+    markdown = LEDGER_MD.read_text(encoding="utf-8")
+    assert f"`{ledger['ledger_ref']['ref']}`" in markdown
+    assert f"`{ledger['ledger_ref']['tag']}`" in markdown
+    assert f"`{ledger['final_revision']['ref']}`" in markdown
+
+
+def test_ledger_does_not_digest_itself() -> None:
+    ledger = _ledger()
+    assert not {"digest", "sha256", "ledger_sha256", "self_digest"} & ledger.keys()
+    assert not {"sha", "sha256", "digest"} & ledger["ledger_ref"].keys()
+
+
+def test_row_179_records_the_native_allure_proof() -> None:
+    ledger = _ledger()
+    row = next(row for row in ledger["rows"] if row["id"] == 179)
+    assert row["category"] == "proven analogue"
+    evidence = row["evidence"]
+    assert evidence["run"] == "46046187337"
+    assert evidence["attempt"] == 2
+    assert evidence["job"] == "Browser report acceptance (browser-report)"
+    assert "--cuke-allure" in row["command"]
+    assert "--cuke-allure" in evidence["command"]
+    assert evidence["sha"] == ledger["final_revision"]["sha"]
+
+
 def test_markdown_projection_matches_the_json() -> None:
     ledger = _ledger()
     markdown = LEDGER_MD.read_text(encoding="utf-8")
