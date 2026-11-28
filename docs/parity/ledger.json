@@ -125,6 +125,213 @@
   "agreed exclusion": 3,
   "unproven gap": 0
  },
+ "examples": {
+  "declaration_count": 2,
+  "execution_count": 7,
+  "note": "The counts.total value of 219 enumerates external declarations; these 7 Examples rows are executions and are counted separately.",
+  "rows": [
+   {
+    "id": 1,
+    "declaration": {
+     "path": "11 Mimetype/02 Edge cases.feature.md",
+     "line": 4,
+     "title": "StructBDD extension resolves correctly"
+    },
+    "examples_line": 8,
+    "row": 1,
+    "values": {
+     "extension": ".bdd.hjson",
+     "mimetype": "application/x.struct_bdd+hjson"
+    },
+    "evidence": {
+     "kind": "probe",
+     "probe": "M-mimetype",
+     "command": "cd /tmp/opencode/parity-435 && ./venv/bin/python mimetype-check.py",
+     "exit": 0,
+     "result": "example.feature text/x.cucumber.gherkin+plain\nexample.feature.md text/x.cucumber.gherkin+markdown\nexample.bdd.yaml application/x.struct_bdd+yaml\nexample.bdd.hjson application/x.struct_bdd+hjson\nexample.bdd.json5 application/x.struct_bdd+json5\nexample.bdd.toml application/x.struct_bdd+toml\nexample.bdd.hocon application/x.struct_bdd+hocon",
+     "wheel": "pytest_cuke-2.3.1-py3-none-any.whl",
+     "wheel_sha256": "5a55f5300bed1c759dc6eec9ead8c573b8a122c5c380c0847ed7ba4336c035be",
+     "sha": "aa4a5893571a44a940fd739c1334e62e89babf3c",
+     "outcome": "passed",
+     "observed": "example.bdd.hjson application/x.struct_bdd+hjson"
+    }
+   },
+   {
+    "id": 2,
+    "declaration": {
+     "path": "11 Mimetype/02 Edge cases.feature.md",
+     "line": 4,
+     "title": "StructBDD extension resolves correctly"
+    },
+    "examples_line": 8,
+    "row": 2,
+    "values": {
+     "extension": ".bdd.json5",
+     "mimetype": "application/x.struct_bdd+json5"
+    },
+    "evidence": {
+     "kind": "probe",
+     "probe": "M-mimetype",
+     "command": "cd /tmp/opencode/parity-435 && ./venv/bin/python mimetype-check.py",
+     "exit": 0,
+     "result": "example.feature text/x.cucumber.gherkin+plain\nexample.feature.md text/x.cucumber.gherkin+markdown\nexample.bdd.yaml application/x.struct_bdd+yaml\nexample.bdd.hjson application/x.struct_bdd+hjson\nexample.bdd.json5 application/x.struct_bdd+json5\nexample.bdd.toml application/x.struct_bdd+toml\nexample.bdd.hocon application/x.struct_bdd+hocon",
+     "wheel": "pytest_cuke-2.3.1-py3-none-any.whl",
+     "wheel_sha256": "5a55f5300bed1c759dc6eec9ead8c573b8a122c5c380c0847ed7ba4336c035be",
+     "sha": "aa4a5893571a44a940fd739c1334e62e89babf3c",
+     "outcome": "passed",
+     "observed": "example.bdd.json5 application/x.struct_bdd+json5"
+    }
+   },
+   {
+    "id": 3,
+    "declaration": {
+     "path": "11 Mimetype/02 Edge cases.feature.md",
+     "line": 4,
+     "title": "StructBDD extension resolves correctly"
+    },
+    "examples_line": 8,
+    "row": 3,
+    "values": {
+     "extension": ".bdd.toml",
+     "mimetype": "application/x.struct_bdd+toml"
+    },
+    "evidence": {
+     "kind": "probe",
+     "probe": "M-mimetype",
+     "command": "cd /tmp/opencode/parity-435 && ./venv/bin/python mimetype-check.py",
+     "exit": 0,
+     "result": "example.feature text/x.cucumber.gherkin+plain\nexample.feature.md text/x.cucumber.gherkin+markdown\nexample.bdd.yaml application/x.struct_bdd+yaml\nexample.bdd.hjson application/x.struct_bdd+hjson\nexample.bdd.json5 application/x.struct_bdd+json5\nexample.bdd.toml application/x.struct_bdd+toml\nexample.bdd.hocon application/x.struct_bdd+hocon",
+     "wheel": "pytest_cuke-2.3.1-py3-none-any.whl",
+     "wheel_sha256": "5a55f5300bed1c759dc6eec9ead8c573b8a122c5c380c0847ed7ba4336c035be",
+     "sha": "aa4a5893571a44a940fd739c1334e62e89babf3c",
+     "outcome": "passed",
+     "observed": "example.bdd.toml application/x.struct_bdd+toml"
+    }
+   },
+   {
+    "id": 4,
+    "declaration": {
+     "path": "11 Mimetype/02 Edge cases.feature.md",
+     "line": 4,
+     "title": "StructBDD extension resolves correctly"
+    },
+    "examples_line": 8,
+    "row": 4,
+    "values": {
+     "extension": ".bdd.hocon",
+     "mimetype": "application/x.struct_bdd+hocon"
+    },
+    "evidence": {
+     "kind": "probe",
+     "probe": "M-mimetype",
+     "command": "cd /tmp/opencode/parity-435 && ./venv/bin/python mimetype-check.py",
+     "exit": 0,
+     "result": "example.feature text/x.cucumber.gherkin+plain\nexample.feature.md text/x.cucumber.gherkin+markdown\nexample.bdd.yaml application/x.struct_bdd+yaml\nexample.bdd.hjson application/x.struct_bdd+hjson\nexample.bdd.json5 application/x.struct_bdd+json5\nexample.bdd.toml application/x.struct_bdd+toml\nexample.bdd.hocon application/x.struct_bdd+hocon",
+     "wheel": "pytest_cuke-2.3.1-py3-none-any.whl",
+     "wheel_sha256": "5a55f5300bed1c759dc6eec9ead8c573b8a122c5c380c0847ed7ba4336c035be",
+     "sha": "aa4a5893571a44a940fd739c1334e62e89babf3c",
+     "outcome": "passed",
+     "observed": "example.bdd.hocon application/x.struct_bdd+hocon"
+    }
+   },
+   {
+    "id": 5,
+    "declaration": {
+     "path": "17 Debug MCP/01 Agentic debugging.feature.md",
+     "line": 10,
+     "title": "Failed pytest phases are held independently"
+    },
+    "examples_line": 18,
+    "row": 1,
+    "values": {
+     "phase": "setup"
+    },
+    "evidence": {
+     "kind": "ci-run",
+     "run": "46046187337",
+     "attempt": 2,
+     "run_url": "https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/46046187337",
+     "job": "Optional integration acceptance (debug-mcp-py314-linux / py314-debug-mcp)",
+     "job_id": "140774178771",
+     "job_url": "https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/46046187337/job/140774178771",
+     "cell": "debug-mcp-py314-linux",
+     "sha": "aa4a5893571a44a940fd739c1334e62e89babf3c",
+     "outcome": "passed",
+     "result": "20 passed, 7 deselected in 216.25s",
+     "product_scenario": {
+      "path": "features/debug-mcp-failure-inspection.feature",
+      "line": 59,
+      "title": "Setup and teardown failures use the consumer cache under an outer tox environment",
+      "test_id": "features/debug-mcp-failure-inspection.feature::test_scenarios[file:debug-mcp-failure-inspection.feature-Debug MCP failure inspection-Setup and teardown failures use the consumer cache under an outer tox environment[table_rows:[line: 75]]]"
+     }
+    }
+   },
+   {
+    "id": 6,
+    "declaration": {
+     "path": "17 Debug MCP/01 Agentic debugging.feature.md",
+     "line": 10,
+     "title": "Failed pytest phases are held independently"
+    },
+    "examples_line": 18,
+    "row": 2,
+    "values": {
+     "phase": "call"
+    },
+    "evidence": {
+     "kind": "ci-run",
+     "run": "46046187337",
+     "attempt": 2,
+     "run_url": "https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/46046187337",
+     "job": "Optional integration acceptance (debug-mcp-py314-linux / py314-debug-mcp)",
+     "job_id": "140774178771",
+     "job_url": "https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/46046187337/job/140774178771",
+     "cell": "debug-mcp-py314-linux",
+     "sha": "aa4a5893571a44a940fd739c1334e62e89babf3c",
+     "outcome": "passed",
+     "result": "20 passed, 7 deselected in 216.25s",
+     "product_scenario": {
+      "path": "features/debug-mcp-failure-inspection.feature",
+      "line": 48,
+      "title": "A plain pytest call failure is held with explicit null BDD context",
+      "test_id": "features/debug-mcp-failure-inspection.feature::test_scenarios[file:debug-mcp-failure-inspection.feature-Debug MCP failure inspection-A plain pytest call failure is held with explicit null BDD context]"
+     }
+    }
+   },
+   {
+    "id": 7,
+    "declaration": {
+     "path": "17 Debug MCP/01 Agentic debugging.feature.md",
+     "line": 10,
+     "title": "Failed pytest phases are held independently"
+    },
+    "examples_line": 18,
+    "row": 3,
+    "values": {
+     "phase": "teardown"
+    },
+    "evidence": {
+     "kind": "ci-run",
+     "run": "46046187337",
+     "attempt": 2,
+     "run_url": "https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/46046187337",
+     "job": "Optional integration acceptance (debug-mcp-py314-linux / py314-debug-mcp)",
+     "job_id": "140774178771",
+     "job_url": "https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/46046187337/job/140774178771",
+     "cell": "debug-mcp-py314-linux",
+     "sha": "aa4a5893571a44a940fd739c1334e62e89babf3c",
+     "outcome": "passed",
+     "result": "20 passed, 7 deselected in 216.25s",
+     "product_scenario": {
+      "path": "features/debug-mcp-failure-inspection.feature",
+      "line": 59,
+      "title": "Setup and teardown failures use the consumer cache under an outer tox environment",
+      "test_id": "features/debug-mcp-failure-inspection.feature::test_scenarios[file:debug-mcp-failure-inspection.feature-Debug MCP failure inspection-Setup and teardown failures use the consumer cache under an outer tox environment[table_rows:[line: 76]]]"
+     }
+    }
+   }
+  ]
+ },
  "full_parity_claimed": false,
  "parity_statement": "No full parity is claimed. Of the 219 external declarations, 205 are proven analogues, 11 are agreed replacements/additions, 3 are agreed exclusions, and none remains an unproven gap. A full parity claim requires a separate decision.",
  "decisions": [
