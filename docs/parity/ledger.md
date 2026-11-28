@@ -4,6 +4,7 @@ Ticket: `elchupanebrej/pytest-bdd-ng#409`. Reference: `origin/refactoring` at `f
 
 ## Revision and artifact
 
+- Ledger ref: `parity/ledger`, cited by annotated tag `parity-ledger-v1`. Evidence ref: `parity/final-gaps-proof`, named separately below. Integrity comes from git; the ledger records no digest of itself.
 - Final revision: `aa4a5893571a44a940fd739c1334e62e89babf3c`, ref `parity/final-gaps-proof`. The ref is public, so the SHA stays resolvable after CI artifacts expire.
 - Proof run: [46046187337](https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/46046187337) attempt 2, success, `aa4a5893571a44a940fd739c1334e62e89babf3c`.
 - #392 recovery run: [45389101155](https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/45389101155) attempt 4, success, `8ea8a5fd5b48a25f9c8d395b388858fefa107676` (cycle-2 revision).

@@ -2,6 +2,12 @@
  "schema_version": 1,
  "ticket": "elchupanebrej/pytest-bdd-ng#409",
  "generated": "2026-11-27",
+ "ledger_ref": {
+  "repo": "elchupanebrej/pytest-bdd-ng",
+  "ref": "parity/ledger",
+  "tag": "parity-ledger-v1",
+  "tag_kind": "annotated"
+ },
  "reference": {
   "repo": "elchupanebrej/pytest-bdd-ng",
   "branch": "origin/refactoring",
