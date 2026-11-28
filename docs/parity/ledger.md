@@ -45,6 +45,20 @@ The machine-readable flag is `false`. It agrees with the prose.
 
 Row identities are unique (`path:line`), and the category counts are computed from the 219 rows.
 
+## Examples rows (7)
+
+Declarations: 2; examples executions: 7. The 219-declaration count above is separate: it enumerates declarations, while every row below is one execution. The Mimetype rows were re-observed on the final wheel (`pytest_cuke-2.3.1-py3-none-any.whl`, SHA-256 `5a55f5300bed1c759dc6eec9ead8c573b8a122c5c380c0847ed7ba4336c035be`, built from `aa4a5893`); the Debug MCP rows are the `debug-mcp-py314-linux` cell of [46046187337](https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/46046187337) attempt 2 at `aa4a5893`, mapped to the named product scenarios.
+
+| Id | Declaration | Examples line | Row | Values | Execution evidence |
+| ---: | --- | ---: | ---: | --- | --- |
+| 1 | `11 Mimetype/02 Edge cases.feature.md:4` | 8 | 1 | `.bdd.hjson` -> `application/x.struct_bdd+hjson` | probe `M-mimetype`: `example.bdd.hjson application/x.struct_bdd+hjson` |
+| 2 | `11 Mimetype/02 Edge cases.feature.md:4` | 8 | 2 | `.bdd.json5` -> `application/x.struct_bdd+json5` | probe `M-mimetype`: `example.bdd.json5 application/x.struct_bdd+json5` |
+| 3 | `11 Mimetype/02 Edge cases.feature.md:4` | 8 | 3 | `.bdd.toml` -> `application/x.struct_bdd+toml` | probe `M-mimetype`: `example.bdd.toml application/x.struct_bdd+toml` |
+| 4 | `11 Mimetype/02 Edge cases.feature.md:4` | 8 | 4 | `.bdd.hocon` -> `application/x.struct_bdd+hocon` | probe `M-mimetype`: `example.bdd.hocon application/x.struct_bdd+hocon` |
+| 5 | `17 Debug MCP/01 Agentic debugging.feature.md:10` | 18 | 1 | `phase=setup` | `debug-mcp-py314-linux` passed; product `features/debug-mcp-failure-inspection.feature:59` outline row `setup` |
+| 6 | `17 Debug MCP/01 Agentic debugging.feature.md:10` | 18 | 2 | `phase=call` | `debug-mcp-py314-linux` passed; product `features/debug-mcp-failure-inspection.feature:48` "A plain pytest call failure is held with explicit null BDD context" |
+| 7 | `17 Debug MCP/01 Agentic debugging.feature.md:10` | 18 | 3 | `phase=teardown` | `debug-mcp-py314-linux` passed; product `features/debug-mcp-failure-inspection.feature:59` outline row `teardown` |
+
 ## Numbered decisions cited
 
 Citations resolve to this table. `US-4`, `US-15`, and `US-27` are numbered user stories in #385 that carry the owner decision; their question numbers were not preserved in the harness record. Every other citation is a numbered owner question from the parity discussion recorded in #385.

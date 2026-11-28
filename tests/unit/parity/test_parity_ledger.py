@@ -7,6 +7,8 @@ import re
 from collections import Counter
 from pathlib import Path
 
+import pytest
+
 LEDGER = Path(__file__).resolve().parents[3] / "docs" / "parity" / "ledger.json"
 LEDGER_MD = LEDGER.with_suffix(".md")
 CATEGORIES = {
@@ -15,10 +17,51 @@ CATEGORIES = {
     "agreed exclusion",
     "unproven gap",
 }
+# The external Outline declarations in the reference revision and their table sizes.
+REFERENCE_EXAMPLES = {
+    ("11 Mimetype/02 Edge cases.feature.md", 4): 4,
+    ("17 Debug MCP/01 Agentic debugging.feature.md", 10): 3,
+}
 
 
 def _ledger() -> dict:
     return json.loads(LEDGER.read_text(encoding="utf-8"))
+
+
+def _validate_examples(ledger: dict) -> None:
+    examples = ledger["examples"]
+    rows = examples["rows"]
+    assert examples["declaration_count"] == len(REFERENCE_EXAMPLES)
+    assert examples["execution_count"] == sum(REFERENCE_EXAMPLES.values())
+    assert len(rows) == examples["execution_count"]
+    assert len({row["id"] for row in rows}) == len(rows)
+
+    per_declaration = Counter()
+    declarations = {}
+    for row in rows:
+        declaration = row["declaration"]
+        key = (declaration["path"], declaration["line"])
+        declarations[key] = declaration["title"]
+        per_declaration[key] += 1
+        assert row["values"], row["id"]
+        assert row["examples_line"] > declaration["line"], row["id"]
+    assert len(declarations) == examples["declaration_count"]
+    assert per_declaration == Counter(REFERENCE_EXAMPLES)
+
+    ledger_rows = {(row["path"], row["line"]): row for row in ledger["rows"]}
+    for key, title in declarations.items():
+        assert key in ledger_rows, key
+        assert ledger_rows[key]["kind"] == "Scenario Outline", key
+        assert ledger_rows[key]["title"] == title, key
+
+    final_sha = ledger["final_revision"]["sha"]
+    for row in rows:
+        evidence = row["evidence"]
+        assert evidence, row["id"]
+        probe = bool(evidence.get("probe")) and bool(evidence.get("result"))
+        ci_run = all(evidence.get(key) for key in ("run", "job", "cell", "sha", "outcome"))
+        assert probe or ci_run, row["id"]
+        assert evidence["sha"] == final_sha, row["id"]
 
 
 def test_row_identities_and_category_counts_match() -> None:
@@ -88,6 +131,21 @@ def test_ledger_binds_the_proof_ref_and_wheel() -> None:
     assert len(ledger["nested_docstring_rows"]) == 2
 
 
+def test_examples_rows_are_enumerated_with_execution_evidence() -> None:
+    ledger = _ledger()
+    _validate_examples(ledger)
+    assert ledger["counts"]["total"] == 219
+    assert ledger["examples"]["declaration_count"] == 2
+    assert ledger["examples"]["execution_count"] == 7
+
+
+def test_validator_rejects_an_examples_row_without_evidence() -> None:
+    broken = json.loads(json.dumps(_ledger()))
+    broken["examples"]["rows"][0]["evidence"] = {}
+    with pytest.raises(AssertionError):
+        _validate_examples(broken)
+
+
 def test_ledger_names_its_own_ref_and_tag_separately_from_the_evidence() -> None:
     ledger = _ledger()
     assert ledger["ledger_ref"] == {
@@ -149,6 +207,17 @@ def test_markdown_projection_matches_the_json() -> None:
         assert f"| {row['category']} |" in line, row["id"]
         if row["category"].startswith("agreed"):
             assert f"decision {row['decision']}" in line, row["id"]
+
+    examples = ledger["examples"]
+    assert f"## Examples rows ({examples['execution_count']})" in markdown
+    assert (
+        f"Declarations: {examples['declaration_count']}; examples executions: {examples['execution_count']}"
+        in markdown
+    )
+    examples_section = markdown.split("## Examples rows", 1)[1]
+    for row in examples["rows"]:
+        assert f"| {row['id']} |" in examples_section, row["id"]
+        assert f"{row['declaration']['path']}:{row['declaration']['line']}" in examples_section, row["id"]
 
 
 def test_evidence_is_declared_in_proof_runs() -> None:
