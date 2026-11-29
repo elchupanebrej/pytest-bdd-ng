@@ -160,7 +160,7 @@
   },
   "http-struct-mimetype-evidence.md": {
    "path": "docs/parity/evidence/http-struct-mimetype-evidence.md",
-   "sha256": "35842712851b4e9d0af7afc8e9801dafa13dcd0ce5cbb25329f500e298873e56",
+   "sha256": "7f7cf9a86578fac0f992f9236a8f53d701dfdf92d9745064e26b46eacf206978",
    "sanitized": []
   },
   "incomplete-allure-evidence.md": {
