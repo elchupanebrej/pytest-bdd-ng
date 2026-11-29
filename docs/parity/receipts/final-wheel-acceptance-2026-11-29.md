@@ -7,20 +7,20 @@ final wheel that `docs/parity/ledger.json` names. The acceptance was executed on
 
 - Wheel: `pytest_cuke-2.3.1-py3-none-any.whl`
 - SHA-256: `5a55f5300bed1c759dc6eec9ead8c573b8a122c5c380c0847ed7ba4336c035be`
-- Retained at: `/tmp/opencode/final-gaps-wheel-dist/pytest_cuke-2.3.1-py3-none-any.whl`
+- Retained at: `<tmp>/final-gaps-wheel-dist/pytest_cuke-2.3.1-py3-none-any.whl`
 - Built from: `aa4a5893571a44a940fd739c1334e62e89babf3c` (`parity/final-gaps-proof`)
 - Digest value is identical to `ledger.json` `wheel.sha256` and was recomputed with `sha256sum`
   immediately before the acceptance runs.
 
 This is the final wheel named by the ledger. Every consumer environment created during the feature
 runs installed this file: each venv's `pytest_cuke-2.3.1.dist-info/direct_url.json` records
-`file:///tmp/opencode/final-gaps-wheel-dist/pytest_cuke-2.3.1-py3-none-any.whl`.
+`file://<tmp>/final-gaps-wheel-dist/pytest_cuke-2.3.1-py3-none-any.whl`.
 
 ## Proof-revision source tree
 
 - Revision: `aa4a5893571a44a940fd739c1334e62e89babf3c`, exported with `git archive` from the
-  detached worktree at `C:/tmp/opencode/final-gaps-wheel` (`git status --porcelain` empty) and
-  extracted to `/tmp/opencode/final-gaps-wheel`.
+  detached worktree at `<tmp>/final-gaps-wheel` (`git status --porcelain` empty) and
+  extracted to `<tmp>/final-gaps-wheel`.
 - One untracked overlay, `features/compatibility/conftest.py` (SHA-256
   `6b1c9a43c7fffcfd346291b831d56fcc359eaeaaceb5fc17d28079b3263d1557`), is not part of the
   revision. Product e2e fixtures build a fresh wheel from the checkout before installing it; a
@@ -35,8 +35,8 @@ runs installed this file: each venv's `pytest_cuke-2.3.1.dist-info/direct_url.js
 | Component | Value |
 | --- | --- |
 | OS | Linux 5.15.167.4-microsoft-standard-WSL2 |
-| CPython | 3.13.15 (GCC 13.3.0), `/tmp/opencode/parity-409/venv` |
-| PyPy | 3.12.15 (PyPy 8.0.1), `/tmp/opencode/parity-409/pypy-venv` |
+| CPython | 3.13.15 (GCC 13.3.0), `<venv>` |
+| PyPy | 3.12.15 (PyPy 8.0.1), `<pypy-venv>` |
 | pytest | 9.2.0 in both venvs |
 | Playwright | 1.65.2 (Chromium) for the browser lane |
 | uv | 0.11.23 |
@@ -46,8 +46,8 @@ runs installed this file: each venv's `pytest_cuke-2.3.1.dist-info/direct_url.js
 Both venvs import `pytest_cuke` from site-packages, not from the source tree:
 
 ```text
-/tmp/opencode/parity-409/venv/lib/python3.13/site-packages/pytest_cuke/__init__.py
-/tmp/opencode/parity-409/pypy-venv/lib/pypy3.12/site-packages/pytest_cuke/__init__.py
+<venv>/lib/python3.13/site-packages/pytest_cuke/__init__.py
+<pypy-venv>/lib/pypy3.12/site-packages/pytest_cuke/__init__.py
 ```
 
 ## Exact commands
@@ -55,11 +55,11 @@ Both venvs import `pytest_cuke` from site-packages, not from the source tree:
 Every feature run used the same shape:
 
 ```console
-cd /tmp/opencode/final-gaps-wheel
+cd <tmp>/final-gaps-wheel
 env -u PYTHONPATH -u PYTEST_ADDOPTS \
-  PYTEST_CUKE_FINAL_WHEEL=/tmp/opencode/final-gaps-wheel-dist/pytest_cuke-2.3.1-py3-none-any.whl \
+  PYTEST_CUKE_FINAL_WHEEL=<tmp>/final-gaps-wheel-dist/pytest_cuke-2.3.1-py3-none-any.whl \
   <venv>/bin/python -m pytest features/compatibility/<feature>.feature -q -p no:cacheprovider \
-  --basetemp=/tmp/opencode/final-wheel-436/basetemp-<feature>
+  --basetemp=<tmp>/final-wheel-436/basetemp-<feature>
 ```
 
 `<venv>` is the CPython venv except for the two PyPy features. The environment variable is read by
@@ -88,7 +88,7 @@ directory with:
 ```console
 cd examples/<project>
 env -u PYTHONPATH -u PYTEST_ADDOPTS PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 \
-  /tmp/opencode/parity-409/venv/bin/python -m pytest -q -p pytest_cuke.plugin \
+  <venv>/bin/python -m pytest -q -p pytest_cuke.plugin \
   -c pyproject.toml --rootdir=.
 ```
 
@@ -113,7 +113,7 @@ For every feature that creates consumer environments, the retained basetemp cont
 `direct_url.json`:
 
 ```json
-{"url":"file:///tmp/opencode/final-gaps-wheel-dist/pytest_cuke-2.3.1-py3-none-any.whl","archive_info":{}}
+{"url":"file://<tmp>/final-gaps-wheel-dist/pytest_cuke-2.3.1-py3-none-any.whl","archive_info":{}}
 ```
 
 No `pytest-cuke-artifacts*` build directory exists in any acceptance basetemp, so no consumer

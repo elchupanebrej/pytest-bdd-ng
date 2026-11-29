@@ -216,6 +216,11 @@
    "sha256": "6e198aa8b6b357dcb4d5eec4c2fa30002735cddf7cb4b53e6e39f81bfd4d4212",
    "sanitized": []
   },
+  "mimetype-examples-evidence.md": {
+   "path": "docs/parity/evidence/mimetype-examples-evidence.md",
+   "sha256": "db29f58f3236d07af790e30589a7c81049c469625e6c7128566dba0900788122",
+   "sanitized": []
+  },
   "missing-scenario-binding-evidence.md": {
    "path": "docs/parity/evidence/missing-scenario-binding-evidence.md",
    "sha256": "d081c818699c9d73402b83a90d995061cb4f6001ae76adeb9dc74cab4dbdb822",

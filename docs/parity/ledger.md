@@ -4,35 +4,23 @@ Ticket: `elchupanebrej/pytest-bdd-ng#409`. Reference: `origin/refactoring` at `f
 
 ## Revision and artifact
 
-- Ledger ref: `parity/ledger`, cited by annotated tag `parity-ledger-v2`. Evidence ref: `parity/final-gaps-proof`, named separately below. Integrity comes from git; the ledger records no digest of itself.
+- Ledger ref: `parity/ledger`, cited by annotated tag `parity-ledger-v3`. Evidence ref: `parity/final-gaps-proof`, named separately below. Integrity comes from git; the ledger records no digest of itself.
 - Final revision: `aa4a5893571a44a940fd739c1334e62e89babf3c`, ref `parity/final-gaps-proof`. The ref is public, so the SHA stays resolvable after CI artifacts expire.
 - Proof run: [46046187337](https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/46046187337) attempt 2, success, `aa4a5893571a44a940fd739c1334e62e89babf3c`.
 - #392 recovery run: [45389101155](https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/45389101155) attempt 4, success, `8ea8a5fd5b48a25f9c8d395b388858fefa107676` (cycle-2 revision).
 - Wheel: `pytest_cuke-2.3.1-py3-none-any.whl`, SHA-256 `5a55f5300bed1c759dc6eec9ead8c573b8a122c5c380c0847ed7ba4336c035be`, pure Python, built from `aa4a5893571a44a940fd739c1334e62e89babf3c`.
-- Build command: `git worktree add /tmp/opencode/final-gaps-wheel aa4a5893 && cd /tmp/opencode/final-gaps-wheel && PYTEST_CUKE_BUILD_GO=off uv build --wheel --out-dir /tmp/opencode/final-gaps-wheel-dist`.
-- Wheel receipt: `docs/parity/receipts/final-wheel-acceptance-2026-11-29.md`, SHA-256 `1f979c80e99f8fac4544d51c86e2ca4f8eb7eea6a6e601c8a5aae0916fb3072f`, records the final-wheel acceptance commands, environment, and per-feature results.
+- Build command: `git worktree add <tmp>/final-gaps-wheel aa4a5893 && cd <tmp>/final-gaps-wheel && PYTEST_CUKE_BUILD_GO=off uv build --wheel --out-dir <tmp>/final-gaps-wheel-dist`.
+- Wheel receipt: `docs/parity/receipts/final-wheel-acceptance-2026-11-29.md`, SHA-256 `0d9763d2321b431513bce64968c28440cb2b722fb8319b5409bd1cd06c7560a7`, records the final-wheel acceptance commands, environment, and per-feature results.
 
 ## Consumer acceptance (re-run on that wheel)
 
-Environment: CPython 3.13.15 / pytest 9.2.0; PyPy 3.12.15 (PyPy 8.0.1) for the PyPy lanes.
-
-| Feature | Runtime | Exit | Result |
-| --- | --- | ---: | --- |
-| `features/compatibility/tutorial-example-acceptance.feature` | CPython 3.13.15 | 0 | 1 passed |
-| `features/compatibility/pypy-runtime-acceptance.feature` | PyPy 3.12.15 | 0 | 1 passed |
-| `features/compatibility/pypy-core-without-pydantic.feature` | PyPy 3.12.15 | 0 | 5 passed |
-| `features/compatibility/optional-struct-bdd-extra.feature` | CPython 3.13.15 | 0 | 2 passed |
-| `features/compatibility/runtime-compatibility-regressions.feature` | CPython 3.13.15 | 0 | 2 passed |
-| `features/compatibility/compatibility-matrix-migration-audit.feature` | CPython 3.13.15 | 0 | 9 passed |
-| `features/compatibility/browser-report.feature` | CPython 3.13.15 | 0 | 1 passed |
-
-Examples: 7 independent projects, 17 passed, every project exit 0. Command: `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 <venv>/bin/python -m pytest -q -p pytest_cuke.plugin -c pyproject.toml --rootdir=. (tutorial adds 'tests features')`.
+7 features passed; 7 example projects passed; the environment, commands, and per-feature results are in the [final-wheel acceptance receipt](receipts/final-wheel-acceptance-2026-11-29.md). This ledger does not duplicate that table.
 
 ## Parity statement
 
 > **Functional parity with origin/refactoring at fb5f16f1 is confirmed with departures: 155 exact analogues, 50 semantic analogues, 11 agreed replacements/additions, 3 agreed exclusions, and 0 unverified. The #418 areas (#397 failed-publish e2e, #403/#404 rejection scenarios, #406 per-run hold cap, #408 mutation claims) are outside this claim.**
 
-`parity_status` is `confirmed_with_departures`. The public audit on 2026-11-29 read `parity/ledger` at `cbbc42e6`, reproduced the 78-file / 219-declaration reference enumeration, resolved every evidence locator, and found 0 unverified rows. Report: [docs/parity/audit-2026-11-29.md](audit-2026-11-29.md) ([JSON](audit-2026-11-29.json)). It checked proof run [46046187337](https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/46046187337) attempt 2 at `aa4a5893571a44a940fd739c1334e62e89babf3c` and the final-wheel receipt, and the ledger is cited by the annotated tag `parity-ledger-v2`.
+`parity_status` is `confirmed_with_departures`. The public audit on 2026-11-29 read the exact `parity/ledger` commit `cbbc42e6`, reproduced the 78-file / 219-declaration reference enumeration, resolved every evidence locator, and found 0 unverified rows. Report: [docs/parity/audit-2026-11-29.md](audit-2026-11-29.md) ([JSON](audit-2026-11-29.json)). It checked proof run [46046187337](https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/46046187337) attempt 2 at `aa4a5893571a44a940fd739c1334e62e89babf3c` and the final-wheel receipt, and the ledger is cited by the annotated tag `parity-ledger-v3`.
 
 ## Counts
 
@@ -49,21 +37,21 @@ Row identities are unique (`path:line`), and the category counts are computed fr
 
 ## Examples rows (7)
 
-Declarations: 2; examples executions: 7. The 219-declaration count above is separate: it enumerates declarations, while every row below is one execution. The Mimetype rows were re-observed on the final wheel (`pytest_cuke-2.3.1-py3-none-any.whl`, SHA-256 `5a55f5300bed1c759dc6eec9ead8c573b8a122c5c380c0847ed7ba4336c035be`, built from `aa4a5893`); the Debug MCP rows are the `debug-mcp-py314-linux` cell of [46046187337](https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/46046187337) attempt 2 at `aa4a5893`, mapped to the named product scenarios.
+Declarations: 2; examples executions: 7. The 219-declaration count above is separate: it enumerates declarations, while every row below is one execution. The Mimetype rows were re-observed on the final wheel (`pytest_cuke-2.3.1-py3-none-any.whl`, SHA-256 `5a55f5300bed1c759dc6eec9ead8c573b8a122c5c380c0847ed7ba4336c035be`, built from `aa4a5893`) by `scripts/parity_mimetype_examples_probe.py`; the retained output is [mimetype-examples-evidence.md](evidence/mimetype-examples-evidence.md). The Debug MCP rows are the `debug-mcp-py314-linux` cell of [46046187337](https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/46046187337) attempt 2 at `aa4a5893`, mapped to the named product scenarios.
 
 | Id | Declaration | Examples line | Row | Values | Execution evidence |
 | ---: | --- | ---: | ---: | --- | --- |
-| 1 | `11 Mimetype/02 Edge cases.feature.md:4` | 8 | 1 | `.bdd.hjson` -> `application/x.struct_bdd+hjson` | probe `M-mimetype`: `example.bdd.hjson application/x.struct_bdd+hjson` |
-| 2 | `11 Mimetype/02 Edge cases.feature.md:4` | 8 | 2 | `.bdd.json5` -> `application/x.struct_bdd+json5` | probe `M-mimetype`: `example.bdd.json5 application/x.struct_bdd+json5` |
-| 3 | `11 Mimetype/02 Edge cases.feature.md:4` | 8 | 3 | `.bdd.toml` -> `application/x.struct_bdd+toml` | probe `M-mimetype`: `example.bdd.toml application/x.struct_bdd+toml` |
-| 4 | `11 Mimetype/02 Edge cases.feature.md:4` | 8 | 4 | `.bdd.hocon` -> `application/x.struct_bdd+hocon` | probe `M-mimetype`: `example.bdd.hocon application/x.struct_bdd+hocon` |
+| 1 | `11 Mimetype/02 Edge cases.feature.md:4` | 8 | 1 | `.bdd.hjson` -> `application/x.struct_bdd+hjson` | probe-receipt: [mimetype-examples-evidence.md](evidence/mimetype-examples-evidence.md): `example.bdd.hjson application/x.struct_bdd+hjson` |
+| 2 | `11 Mimetype/02 Edge cases.feature.md:4` | 8 | 2 | `.bdd.json5` -> `application/x.struct_bdd+json5` | probe-receipt: [mimetype-examples-evidence.md](evidence/mimetype-examples-evidence.md): `example.bdd.json5 application/x.struct_bdd+json5` |
+| 3 | `11 Mimetype/02 Edge cases.feature.md:4` | 8 | 3 | `.bdd.toml` -> `application/x.struct_bdd+toml` | probe-receipt: [mimetype-examples-evidence.md](evidence/mimetype-examples-evidence.md): `example.bdd.toml application/x.struct_bdd+toml` |
+| 4 | `11 Mimetype/02 Edge cases.feature.md:4` | 8 | 4 | `.bdd.hocon` -> `application/x.struct_bdd+hocon` | probe-receipt: [mimetype-examples-evidence.md](evidence/mimetype-examples-evidence.md): `example.bdd.hocon application/x.struct_bdd+hocon` |
 | 5 | `17 Debug MCP/01 Agentic debugging.feature.md:10` | 18 | 1 | `phase=setup` | `debug-mcp-py314-linux` passed; product `features/debug-mcp-failure-inspection.feature:59` outline row `setup` |
 | 6 | `17 Debug MCP/01 Agentic debugging.feature.md:10` | 18 | 2 | `phase=call` | `debug-mcp-py314-linux` passed; product `features/debug-mcp-failure-inspection.feature:48` "A plain pytest call failure is held with explicit null BDD context" |
 | 7 | `17 Debug MCP/01 Agentic debugging.feature.md:10` | 18 | 3 | `phase=teardown` | `debug-mcp-py314-linux` passed; product `features/debug-mcp-failure-inspection.feature:59` outline row `teardown` |
 
 ## Published evidence
 
-The 69 receipts referenced by the ledger are published under `docs/parity/evidence/` with their exact names. `docs/parity/evidence-manifest.json` records each published path and its SHA-256. The harness copies and sanitizes the receipts; the product contract test verifies that every locator resolves inside `docs/parity/evidence/`, hashes to its row, and that no published receipt contains a private path.
+The 69 receipts referenced by the 219 rows, plus the Examples probe receipt, are published under `docs/parity/evidence/` with their exact names. `docs/parity/evidence-manifest.json` records each published path and its SHA-256. The harness copies and sanitizes the receipts; the product contract test verifies that every locator resolves inside `docs/parity/evidence/`, hashes to its row, and that no published receipt contains a private path.
 
 The ledger carries `parity_status: "confirmed_with_departures"` after the #437 public audit reproduced the enumeration, counts, proof run, and wheel from public artifacts; the audit report is [docs/parity/audit-2026-11-29.md](audit-2026-11-29.md).
 
@@ -133,22 +121,24 @@ The ticket text says thirteen. The source ledger records sixteen rows whose prob
 
 ## Agreed replacements and exclusions (14)
 
-| Id | Category | File:line | Decision | Basis |
-| ---: | --- | --- | --- | --- |
-| 129 | agreed exclusion | `07 Report/09 Cucumber formatter reports.feature.md:155` | `US-27` | #385 Out of Scope: automatic Node/npm installation; the product must not auto-install formatter packages |
-| 133 | agreed replacement/addition | `08 Go Parser/01 Go parser backend.feature.md:55` | `US-4` | #385 user story 4 + Out of Scope: the product selects the backend through cuke_parser (auto\|go\|python); the old PYTEST_BDD_GHERKIN_BACKEND name is intentionally not restored |
-| 158 | agreed replacement/addition | `12 Formatters/03 Snippets formatter.feature.md:23` | `US-15` | #385 agrees a Python snippet without Node; the original JS snippets formatter is not required |
-| 159 | agreed replacement/addition | `12 Formatters/03 Snippets formatter.feature.md:30` | `US-15` | #385 agrees the Python snippet shape; the JS template is replaced |
-| 169 | agreed replacement/addition | `12 Formatters/06 Allure formatter.feature.md:54` | `89-92` | Decisions 89-92: a completely empty NDJSON stream is an error (exit 2). The previous note cited only decision 91; 91 is the .feature.md missing-Feature clause, so the citation is corrected to the grouped range. |
-| 175 | agreed replacement/addition | `12 Formatters/07 Allure schema field coverage.feature.md:9` | `119` | #385 decision 119: the old design schema is superseded by real Allure 2/3 compatibility; result fields and statuses are generated |
-| 176 | agreed replacement/addition | `12 Formatters/07 Allure schema field coverage.feature.md:81` | `119` | #385 decision 119: old schema is not a separate mandatory contract |
-| 177 | agreed replacement/addition | `12 Formatters/07 Allure schema field coverage.feature.md:121` | `119` | #385 decision 119: container schema is evaluated by real Allure; generated summary has 0 broken |
-| 188 | agreed replacement/addition | `13 Code Generator/01 Code generation.feature.md:328` | `105, 107` | Decisions 105 and 107: error by default, explicit skip mode, body not executed; the previous success-without-execution mode is not restored. |
-| 189 | agreed replacement/addition | `13 Code Generator/01 Code generation.feature.md:375` | `109` | Corrected citation: the tolerant-policy decision is 109 (local policy precedence and visible allowed error). The previous ledger cited 131, which is the custom MIME-hook decision. |
-| 199 | agreed replacement/addition | `16 Batch Collection/01 Batch collection edge cases.feature.md:73` | `99, 106` | Reclassified from unproven gap to agreed replacement. The reference scenario expects no failure for a malformed .feature.md; decisions 99 and 106 require a missing Feature declaration to be an error. #405 implements that decision at the proof head. |
-| 211 | agreed exclusion | `18 Development/03 Architecture Tooling.feature.md:7` | `121, 125` | #385 moved architecture evaluation/tooling out of the product interface |
-| 212 | agreed exclusion | `18 Development/03 Architecture Tooling.feature.md:25` | `121, 125` | #385 moved architecture scores and their mapping to the harness; not product functionality |
-| 219 | agreed replacement/addition | `18 Development/07 Messages Coverage Audit.feature.md:4` | `93-94` | #385: the full reproducible Messages audit belongs to the product; a shell-script presence check is replaced |
+| Id | Category | File:line | Decision | Basis | Decision quote |
+| ---: | --- | --- | --- | --- | --- |
+| 129 | agreed exclusion | `07 Report/09 Cucumber formatter reports.feature.md:155` | `US-27` | #385 Out of Scope: automatic Node/npm installation; the product must not auto-install formatter packages | `automatic Node/npm installation` |
+| 133 | agreed replacement/addition | `08 Go Parser/01 Go parser backend.feature.md:55` | `US-4` | #385 user story 4 + Out of Scope: the product selects the backend through cuke_parser (auto\|go\|python); the old PYTEST_BDD_GHERKIN_BACKEND name is intentionally not restored | `PYTEST_BDD_GHERKIN_BACKEND is intentionally not restored` |
+| 158 | agreed replacement/addition | `12 Formatters/03 Snippets formatter.feature.md:23` | `US-15` | #385 agrees a Python snippet without Node; the original JS snippets formatter is not required | `the missing-step hint is a usable pytest-cuke Python stub by default` |
+| 159 | agreed replacement/addition | `12 Formatters/03 Snippets formatter.feature.md:30` | `US-15` | #385 agrees the Python snippet shape; the JS template is replaced | `the original JavaScript snippets formatter is replaced, not restored` |
+| 169 | agreed replacement/addition | `12 Formatters/06 Allure formatter.feature.md:54` | `89-92` | Decisions 89-92: a completely empty NDJSON stream is an error (exit 2). The previous note cited only decision 91; 91 is the .feature.md missing-Feature clause, so the citation is corrected to the grouped range. | `a completely empty NDJSON stream is an error` |
+| 175 | agreed replacement/addition | `12 Formatters/07 Allure schema field coverage.feature.md:9` | `119` | #385 decision 119: the old design schema is superseded by real Allure 2/3 compatibility; result fields and statuses are generated | `the old design schema is not a separate mandatory contract` |
+| 176 | agreed replacement/addition | `12 Formatters/07 Allure schema field coverage.feature.md:81` | `119` | #385 decision 119: old schema is not a separate mandatory contract | `the old design schema is not a separate mandatory contract` |
+| 177 | agreed replacement/addition | `12 Formatters/07 Allure schema field coverage.feature.md:121` | `119` | #385 decision 119: container schema is evaluated by real Allure; generated summary has 0 broken | `verified against real Allure 2/3` |
+| 188 | agreed replacement/addition | `13 Code Generator/01 Code generation.feature.md:328` | `105, 107` | Decisions 105 and 107: error by default, explicit skip mode, body not executed; the previous success-without-execution mode is not restored. | `Every step marked @not_implemented is an error by default; skip mode is selected explicitly.` |
+| 189 | agreed replacement/addition | `13 Code Generator/01 Code generation.feature.md:375` | `109` | Corrected citation: the tolerant-policy decision is 109 (local policy precedence and visible allowed error). The previous ledger cited 131, which is the custom MIME-hook decision. | `A scenario-local tolerant policy takes precedence over the global setting` |
+| 199 | agreed replacement/addition | `16 Batch Collection/01 Batch collection edge cases.feature.md:73` | `99, 106` | Reclassified from unproven gap to agreed replacement. The reference scenario expects no failure for a malformed .feature.md; decisions 99 and 106 require a missing Feature declaration to be an error. #405 implements that decision at the proof head. | `A .feature.md without a Feature declaration is an error both for an explicit binding and for automatic discovery.` |
+| 211 | agreed exclusion | `18 Development/03 Architecture Tooling.feature.md:7` | `121, 125` | #385 moved architecture evaluation/tooling out of the product interface | `Architecture scores and score descriptions are not stored next to product sources` |
+| 212 | agreed exclusion | `18 Development/03 Architecture Tooling.feature.md:25` | `121, 125` | #385 moved architecture scores and their mapping to the harness; not product functionality | `Source-code architecture evaluation, its prose descriptions, and the entity-to-score mapping belong to the Development Harness` |
+| 219 | agreed replacement/addition | `18 Development/07 Messages Coverage Audit.feature.md:4` | `93-94` | #385: the full reproducible Messages audit belongs to the product; a shell-script presence check is replaced | `The full reproducible Messages audit with probe execution and coverage checks belongs to the product` |
+
+
 
 ## Reconciliation of the previously unnamed or misclassified row
 

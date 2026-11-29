@@ -8,11 +8,14 @@ and the GitHub CLI only.
 
     python scripts/parity_audit.py \
         --repo elchupanebrej/pytest-bdd-ng \
-        --ledger-ref parity/ledger \
+        --ledger-sha <pending-sha> \
         --reference-ref refactoring \
         --proof-run 46046187337 \
-        --workdir /tmp/pa-audit \
-        --report docs/parity/audit-2026-11-29.md
+        --workdir <tmp>/pa-audit \
+        --report <tmp>/audit-2026-11-29.md
+
+`--ledger-sha` pins the exact public ledger commit under audit, so the audit
+stays reproducible after `parity/ledger` advances to the confirmed ledger.
 
 Exit status 0 means every check passed and the ledger is eligible to move from
 `pending_audit` to `confirmed_with_departures`. Exit status 1 names the first
@@ -30,6 +33,7 @@ import shutil
 import subprocess
 import sys
 import tarfile
+import tempfile
 import time
 from collections import Counter
 from pathlib import Path, PurePosixPath
@@ -53,7 +57,7 @@ PROOF_REF = "parity/final-gaps-proof"
 WHEEL_RECEIPT_PREFIX = "docs/parity/receipts/"
 PRIVATE_MARKERS = (
     "/mnt/",
-    "/tmp/",
+    "/tmp/",  # noqa: S108 - private-path marker, not a temporary file
     "/home/",
     "pytest-bdd-ng-harness",
     "../pytest-bdd-ng",
@@ -125,9 +129,27 @@ def _scan_reference_file(path: Path) -> tuple[list[dict], list[dict]]:
     return external, nested
 
 
+def _feature_outline_lines(path: Path) -> list[int]:
+    """External Scenario Outline declarations in a plain .feature file."""
+    found: list[int] = []
+    in_doc = False
+    for no, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        if DOCSTRING_RE.match(line):
+            in_doc = not in_doc
+            continue
+        if not in_doc and re.match(r"^\s*Scenario Outline:", line):
+            found.append(no)
+    return found
+
+
 def _examples_rows(features_root: Path) -> list[dict]:
     """External Scenario Outline execution rows, from the reference text."""
     rows: list[dict] = []
+    for path in sorted(features_root.rglob("*.feature")):
+        outlines = _feature_outline_lines(path)
+        if outlines:
+            relative = path.relative_to(features_root).as_posix()
+            fail(f"external .feature outline at {relative}:{outlines[0]} is not parsed by the examples audit")
     for path in sorted(features_root.rglob("*.md")):
         if not path.name.endswith(".feature.md"):
             continue
@@ -174,7 +196,7 @@ def _examples_rows(features_root: Path) -> list[dict]:
                         "declaration_title": declaration[1],
                         "examples_block": examples_name,
                         "row_index": block_index,
-                        "values": dict(zip(header, cells)),
+                        "values": dict(zip(header, cells, strict=True)),
                     }
                 )
     return rows
@@ -202,12 +224,8 @@ def enumerate_reference(ref_root: Path) -> dict:
         "feature_files": len(files),
         "external_declarations": len(rows),
         "kind_counts": kind_counts,
-        "nested_docstring_declarations": sum(
-            1 for row in nested if row["reason"] == "inside Gherkin DocString"
-        ),
-        "nested_fenced_declarations": sum(
-            1 for row in nested if row["reason"] == "inside fenced code block"
-        ),
+        "nested_docstring_declarations": sum(1 for row in nested if row["reason"] == "inside Gherkin DocString"),
+        "nested_fenced_declarations": sum(1 for row in nested if row["reason"] == "inside fenced code block"),
         "rows": rows,
         "nested_rows": nested,
         "outline_execution_rows": _examples_rows(features_root),
@@ -222,20 +240,14 @@ def enumerate_reference(ref_root: Path) -> dict:
 def check_enumeration(ledger: dict, enumeration: dict) -> None:
     """The public reference tree reproduces the documented 78/219 surface."""
     if enumeration["feature_files"] != EXPECTED_FILES:
-        fail(
-            f"reference enumeration has {enumeration['feature_files']} feature files, "
-            f"expected {EXPECTED_FILES}"
-        )
+        fail(f"reference enumeration has {enumeration['feature_files']} feature files, expected {EXPECTED_FILES}")
     if enumeration["external_declarations"] != EXPECTED_TOTAL:
         fail(
             f"reference enumeration has {enumeration['external_declarations']} external "
             f"declarations, expected {EXPECTED_TOTAL}"
         )
     if enumeration["kind_counts"] != EXPECTED_KINDS:
-        fail(
-            f"reference declaration kinds {enumeration['kind_counts']} do not match "
-            f"{EXPECTED_KINDS}"
-        )
+        fail(f"reference declaration kinds {enumeration['kind_counts']} do not match {EXPECTED_KINDS}")
     if enumeration["nested_docstring_declarations"] != EXPECTED_NESTED_DOCSTRING:
         fail(
             f"reference has {enumeration['nested_docstring_declarations']} nested DocString "
@@ -254,10 +266,7 @@ def check_enumeration(ledger: dict, enumeration: dict) -> None:
             fail(f"ledger has duplicate row {row['path']}:{row['line']}")
         index[key] = row
     if len(index) != len(enumeration["rows"]):
-        fail(
-            f"ledger has {len(index)} rows but the reference has "
-            f"{len(enumeration['rows'])} external declarations"
-        )
+        fail(f"ledger has {len(index)} rows but the reference has {len(enumeration['rows'])} external declarations")
     for expected in enumeration["rows"]:
         key = (expected["path"], expected["line"])
         actual = index.get(key)
@@ -296,27 +305,54 @@ def check_category_counts(ledger: dict, expected_total: int = EXPECTED_TOTAL) ->
 
 def _contains_private_path(path: str) -> bool:
     lowered = path.lower()
-    return any(marker in lowered for marker in PRIVATE_MARKERS) or bool(
-        WINDOWS_PATH_RE.search(path)
-    )
+    return any(marker in lowered for marker in PRIVATE_MARKERS) or bool(WINDOWS_PATH_RE.search(path))
+
+
+def _check_published_receipt(
+    label: str,
+    receipt: dict,
+    ledger_root: Path,
+    prefix: str = EVIDENCE_PREFIX,
+) -> Path:
+    """A receipt locator is public, stays inside its published tree, and hashes."""
+    locator = receipt.get("path") or ""
+    if not locator.startswith(prefix):
+        fail(f"{label} receipt is not published under {prefix}: {locator!r}")
+    if ".." in PurePosixPath(locator).parts:
+        fail(f"{label} receipt locator escapes the published tree: {locator}")
+    if _contains_private_path(locator):
+        fail(f"{label} receipt locator names a private path: {locator}")
+    target = ledger_root / locator
+    if not target.is_file():
+        fail(f"{label} receipt missing: {locator}")
+    digest = hashlib.sha256(target.read_bytes()).hexdigest()
+    if receipt.get("sha256") != digest:
+        fail(f"{label} receipt hash mismatch: {locator}")
+    return target
 
 
 def check_receipt(row: dict, ledger_root: Path) -> None:
-    """A receipt locator is public, stays inside the evidence tree, and hashes."""
-    evidence = row.get("evidence") or {}
-    locator = evidence.get("path") or ""
-    if not locator.startswith(EVIDENCE_PREFIX):
-        fail(f"row {row['id']} receipt is not published under {EVIDENCE_PREFIX}: {locator!r}")
-    if ".." in PurePosixPath(locator).parts:
-        fail(f"row {row['id']} receipt locator escapes the evidence tree: {locator}")
-    if _contains_private_path(locator):
-        fail(f"row {row['id']} receipt locator names a private path: {locator}")
-    target = ledger_root / locator
-    if not target.is_file():
-        fail(f"row {row['id']} receipt missing: {locator}")
-    digest = hashlib.sha256(target.read_bytes()).hexdigest()
-    if evidence.get("sha256") != digest:
-        fail(f"row {row['id']} receipt hash mismatch: {locator}")
+    """A row receipt resolves inside the published evidence tree and hashes."""
+    _check_published_receipt(f"row {row['id']}", row.get("evidence") or {}, ledger_root)
+
+
+def check_row_commands(ledger: dict) -> int:
+    """Published row and example commands do not name a private path."""
+    checked = 0
+    for row in ledger["rows"]:
+        command = row.get("command") or ""
+        if _contains_private_path(command):
+            fail(f"row {row['id']} command names a private path: {command}")
+        checked += bool(command)
+    for row in (ledger.get("examples") or {}).get("rows", []):
+        command = (row.get("evidence") or {}).get("command") or ""
+        if _contains_private_path(command):
+            fail(f"examples row {row['id']} command names a private path: {command}")
+    wheel = ledger.get("wheel") or {}
+    for field in ("path", "build_command"):
+        if _contains_private_path(wheel.get(field) or ""):
+            fail(f"ledger wheel {field} names a private path: {wheel.get(field)}")
+    return checked
 
 
 def check_receipts(ledger: dict, ledger_root: Path) -> tuple[int, int]:
@@ -359,10 +395,7 @@ def check_ci_evidence(
     if run.get("conclusion") != "success":
         fail(f"row {row['id']} run {run_id} did not succeed: {run.get('conclusion')}")
     if run.get("head_sha") != evidence.get("sha"):
-        fail(
-            f"row {row['id']} run sha {run.get('head_sha')} does not match "
-            f"evidence sha {evidence.get('sha')}"
-        )
+        fail(f"row {row['id']} run sha {run.get('head_sha')} does not match evidence sha {evidence.get('sha')}")
     if not evidence.get("cell"):
         fail(f"row {row['id']} CI evidence has no cell")
     if evidence.get("outcome") != "passed":
@@ -403,12 +436,20 @@ def check_agreed_rows(ledger: dict) -> int:
             fail(f"row {row['id']} has no decision_note")
         if "\n" in note:
             fail(f"row {row['id']} decision_note is not one line")
+        quote = (row.get("decision_quote") or "").strip()
+        if not quote:
+            fail(f"row {row['id']} has no decision_quote")
+        if "\n" in quote:
+            fail(f"row {row['id']} decision_quote is not one line")
+        if quote not in decision.get("text", ""):
+            fail(f"row {row['id']} decision_quote is not a substring of decision {decision['id']} text")
     return agreed
 
 
 def check_examples(
     ledger: dict,
     enumeration: dict,
+    ledger_root: Path,
     expected_declarations: int = 2,
     expected_executions: int = 7,
 ) -> int:
@@ -416,15 +457,9 @@ def check_examples(
     examples = ledger.get("examples") or {}
     rows = examples.get("rows") or []
     if examples.get("declaration_count") != expected_declarations:
-        fail(
-            f"examples declaration_count is {examples.get('declaration_count')}, "
-            f"expected {expected_declarations}"
-        )
+        fail(f"examples declaration_count is {examples.get('declaration_count')}, expected {expected_declarations}")
     if examples.get("execution_count") != expected_executions:
-        fail(
-            f"examples execution_count is {examples.get('execution_count')}, "
-            f"expected {expected_executions}"
-        )
+        fail(f"examples execution_count is {examples.get('execution_count')}, expected {expected_executions}")
     if len(rows) != expected_executions:
         fail(f"examples have {len(rows)} rows, expected {expected_executions}")
     if len({row["id"] for row in rows}) != len(rows):
@@ -439,10 +474,7 @@ def check_examples(
         for row in enumeration.get("outline_execution_rows", [])
     }
     if len(enumerated) != expected_executions:
-        fail(
-            f"reference enumeration has {len(enumerated)} outline execution rows, "
-            f"expected {expected_executions}"
-        )
+        fail(f"reference enumeration has {len(enumerated)} outline execution rows, expected {expected_executions}")
 
     ledger_rows = {(row["path"], row["line"]): row for row in ledger["rows"]}
     proof_sha = ledger["final_revision"]["sha"]
@@ -463,16 +495,30 @@ def check_examples(
         evidence = row.get("evidence") or {}
         if evidence.get("sha") != proof_sha:
             fail(
-                f"examples row {row['id']} evidence is not at the proof revision: "
-                f"{evidence.get('sha')} != {proof_sha}"
+                f"examples row {row['id']} evidence is not at the proof revision: {evidence.get('sha')} != {proof_sha}"
             )
         if evidence.get("outcome") != "passed":
             fail(f"examples row {row['id']} outcome did not pass")
-        if evidence.get("kind") == "probe":
+        if evidence.get("kind") == "probe-receipt":
             if evidence.get("wheel_sha256") != wheel_sha:
                 fail(f"examples row {row['id']} probe does not bind the final wheel")
-            if not evidence.get("observed"):
-                fail(f"examples row {row['id']} probe records no observation")
+            if not evidence.get("probe") or not evidence.get("command"):
+                fail(f"examples row {row['id']} probe records no command")
+            receipt = evidence.get("receipt") or {}
+            try:
+                receipt_path = _check_published_receipt(f"examples row {row['id']}", receipt, ledger_root)
+            except AuditFailure as error:
+                fail(f"examples row {row['id']} has no published receipt: {error}")
+            expected = f"example{row['values']['extension']} {row['values']['mimetype']}"
+            if evidence.get("observed") != expected:
+                fail(f"examples row {row['id']} observed line {evidence.get('observed')!r} does not match {expected!r}")
+            if expected not in (evidence.get("result") or ""):
+                fail(f"examples row {row['id']} result does not contain the observed line")
+            receipt_text = receipt_path.read_text(encoding="utf-8")
+            if expected not in receipt_text:
+                fail(f"examples row {row['id']} receipt does not record {expected!r}")
+            if wheel_sha not in receipt_text:
+                fail(f"examples row {row['id']} receipt does not name the final wheel")
         elif evidence.get("kind") == "ci-run":
             for field in ("run", "attempt", "job", "cell"):
                 if not evidence.get(field):
@@ -485,23 +531,13 @@ def check_examples(
 def check_wheel_receipt(ledger: dict, ledger_root: Path) -> None:
     """The wheel receipt hashes, binds the wheel digest, and names the proof."""
     receipt = ledger.get("wheel_receipt") or {}
-    locator = receipt.get("path") or ""
-    if not locator.startswith(WHEEL_RECEIPT_PREFIX):
-        fail(f"wheel receipt is not published under {WHEEL_RECEIPT_PREFIX}: {locator!r}")
-    if ".." in PurePosixPath(locator).parts:
-        fail(f"wheel receipt path escapes: {locator}")
-    if _contains_private_path(locator):
-        fail(f"wheel receipt path names a private path: {locator}")
-    target = ledger_root / locator
-    if not target.is_file():
-        fail(f"wheel receipt is missing: {locator}")
-    digest = hashlib.sha256(target.read_bytes()).hexdigest()
-    if receipt.get("sha256") != digest:
-        fail(f"wheel receipt sha256 does not match {locator}")
+    target = _check_published_receipt("wheel", receipt, ledger_root, prefix=WHEEL_RECEIPT_PREFIX)
     wheel_sha = ledger["wheel"]["sha256"]
     if receipt.get("wheel_sha256") != wheel_sha:
         fail("wheel receipt does not bind the ledger wheel")
     text = target.read_text(encoding="utf-8")
+    if _contains_private_path(text):
+        fail(f"wheel receipt text names a private path: {receipt['path']}")
     if wheel_sha not in text:
         fail("wheel receipt text does not name the final wheel sha256")
     proof_sha = ledger["final_revision"]["sha"]
@@ -532,8 +568,7 @@ def check_proof_run(ledger: dict, run_id: str, run: dict | None, jobs: list[dict
         fail(f"proof run id {run.get('id')} does not match {run_id}")
     if run.get("run_attempt") != entry.get("attempt"):
         fail(
-            f"proof run {run_id} attempt {run.get('run_attempt')} does not match "
-            f"ledger attempt {entry.get('attempt')}"
+            f"proof run {run_id} attempt {run.get('run_attempt')} does not match ledger attempt {entry.get('attempt')}"
         )
     if run.get("conclusion") != "success":
         fail(f"proof run {run_id} did not succeed: {run.get('conclusion')}")
@@ -547,24 +582,15 @@ def check_ledger_binding(ledger: dict, reference_sha: str, proof_sha: str, ledge
     """The ledger names its ref, tag, evidence ref, and pins separately."""
     reference = ledger.get("reference") or {}
     if reference.get("sha") != reference_sha:
-        fail(
-            f"ledger reference sha {reference.get('sha')} does not match fetched "
-            f"reference {reference_sha}"
-        )
+        fail(f"ledger reference sha {reference.get('sha')} does not match fetched reference {reference_sha}")
     final_revision = ledger.get("final_revision") or {}
     if final_revision.get("sha") != proof_sha:
-        fail(
-            f"ledger final_revision sha {final_revision.get('sha')} does not match "
-            f"fetched proof ref {proof_sha}"
-        )
+        fail(f"ledger final_revision sha {final_revision.get('sha')} does not match fetched proof ref {proof_sha}")
     if final_revision.get("ref") != PROOF_REF:
         fail(f"ledger final_revision ref is not {PROOF_REF}")
     ledger_ref_record = ledger.get("ledger_ref") or {}
     if ledger_ref_record.get("ref") != ledger_ref:
-        fail(
-            f"ledger names ref {ledger_ref_record.get('ref')}, "
-            f"but was read from {ledger_ref}"
-        )
+        fail(f"ledger names ref {ledger_ref_record.get('ref')}, but was read from {ledger_ref}")
     if ledger_ref_record.get("repo") != ledger.get("reference", {}).get("repo"):
         fail("ledger ref and reference name different repositories")
     if not ledger_ref_record.get("tag"):
@@ -579,10 +605,7 @@ def check_ledger_binding(ledger: dict, reference_sha: str, proof_sha: str, ledge
 
 def check_status(ledger: dict) -> None:
     if ledger.get("parity_status") != "pending_audit":
-        fail(
-            "ledger parity_status is "
-            f"{ledger.get('parity_status')!r}, expected 'pending_audit' before the audit"
-        )
+        fail(f"ledger parity_status is {ledger.get('parity_status')!r}, expected 'pending_audit' before the audit")
 
 
 # ---------------------------------------------------------------------------
@@ -591,11 +614,20 @@ def check_status(ledger: dict) -> None:
 
 
 def _run(command: list[str], *, binary: bool = False) -> subprocess.CompletedProcess:
-    result = subprocess.run(command, capture_output=True, text=not binary)
+    result = subprocess.run(  # noqa: S603 - every argument is constructed by the audit
+        command, check=False, capture_output=True, text=not binary
+    )
     if result.returncode != 0:
         stderr = result.stderr if isinstance(result.stderr, str) else result.stderr.decode()
         fail(f"command failed ({' '.join(command)}): {stderr.strip()}")
     return result
+
+
+def _repo_url(repo: str) -> str:
+    """Accept an owner/name slug, a URL, or a local path."""
+    if "://" in repo or Path(repo).exists():
+        return repo
+    return f"https://github.com/{repo}"
 
 
 def fetch_refs(
@@ -604,12 +636,18 @@ def fetch_refs(
     reference_ref: str,
     ledger_ref: str,
     proof_ref: str = PROOF_REF,
+    ledger_sha: str | None = None,
 ) -> tuple[Path, dict[str, str]]:
-    """Fetch the three public refs into a throwaway bare repository."""
+    """Fetch the three public refs into a throwaway bare repository.
+
+    A concrete ``ledger_sha`` pins the audited ledger commit even when the
+    branch has moved past it.
+    """
     bare = workdir / "repo.git"
     if not bare.exists():
         _run(["git", "init", "--bare", str(bare)])
-    url = f"https://github.com/{repo}"
+    url = _repo_url(repo)
+    ledger_source = ledger_sha or f"refs/heads/{ledger_ref}"
     _run(
         [
             "git",
@@ -621,13 +659,12 @@ def fetch_refs(
             "--depth=1",
             url,
             f"+refs/heads/{reference_ref}:refs/audit/reference",
-            f"+refs/heads/{ledger_ref}:refs/audit/ledger",
+            f"+{ledger_source}:refs/audit/ledger",
             f"+refs/heads/{proof_ref}:refs/audit/proof",
         ]
     )
     shas = {
-        "reference": _run(["git", "-C", str(bare), "rev-parse", "refs/audit/reference"])
-        .stdout.strip(),
+        "reference": _run(["git", "-C", str(bare), "rev-parse", "refs/audit/reference"]).stdout.strip(),
         "ledger": _run(["git", "-C", str(bare), "rev-parse", "refs/audit/ledger"]).stdout.strip(),
         "proof": _run(["git", "-C", str(bare), "rev-parse", "refs/audit/proof"]).stdout.strip(),
     }
@@ -652,15 +689,19 @@ def extract_tree(bare: Path, sha: str, destination: Path) -> None:
         try:
             tar.extractall(destination, filter="data")
         except TypeError:  # Python < 3.12
-            tar.extractall(destination)
+            tar.extractall(destination)  # noqa: S202 - members validated above
 
 
 def gh_api(repo: str, path: str, attempts: int = 4) -> Any:
     """Call the GitHub API through gh, retrying transient 5xx responses."""
+    gh = shutil.which("gh")
+    if gh is None:
+        fail("gh executable is not on PATH")
     last_error = ""
     for attempt in range(1, attempts + 1):
-        result = subprocess.run(
-            ["gh", "api", f"repos/{repo}/{path}"],
+        result = subprocess.run(  # noqa: S603 - gh is resolved and arguments are fixed
+            [gh, "api", f"repos/{repo}/{path}"],
+            check=False,
             capture_output=True,
             text=True,
         )
@@ -672,6 +713,7 @@ def gh_api(repo: str, path: str, attempts: int = 4) -> Any:
         if attempt < attempts:
             time.sleep(2)
     fail(f"gh api repos/{repo}/{path} failed: {last_error}")
+    return None
 
 
 def gh_api_pages(repo: str, path: str, key: str) -> list[dict]:
@@ -701,16 +743,12 @@ class GitHubCache:
 
     def jobs(self, run_id: str) -> list[dict]:
         if run_id not in self._jobs:
-            self._jobs[run_id] = gh_api_pages(
-                self.repo, f"actions/runs/{run_id}/jobs", "jobs"
-            )
+            self._jobs[run_id] = gh_api_pages(self.repo, f"actions/runs/{run_id}/jobs", "jobs")
         return self._jobs[run_id]
 
     def artifacts(self, run_id: str) -> list[dict]:
         if run_id not in self._artifacts:
-            self._artifacts[run_id] = gh_api_pages(
-                self.repo, f"actions/runs/{run_id}/artifacts", "artifacts"
-            )
+            self._artifacts[run_id] = gh_api_pages(self.repo, f"actions/runs/{run_id}/artifacts", "artifacts")
         return self._artifacts[run_id]
 
 
@@ -731,8 +769,7 @@ def render_report(report: dict) -> str:
     if report["outcome"] == "fail":
         lines.extend(
             [
-                f"The audit failed at `{report['failed_check']['name']}`: "
-                f"{report['failed_check']['detail']}",
+                f"The audit failed at `{report['failed_check']['name']}`: {report['failed_check']['detail']}",
                 "",
                 "The ledger stays `pending_audit`; no tag is published.",
                 "",
@@ -743,7 +780,8 @@ def render_report(report: dict) -> str:
         lines.extend(
             [
                 "Every check passed. The ledger is eligible to move from `pending_audit` "
-                "to `confirmed_with_departures` and to be cited by `parity-ledger-v2`.",
+                "to `confirmed_with_departures` and to be cited by "
+                f"`{report.get('tag') or 'parity-ledger-v3'}`.",
                 "",
                 f"Declarations: {counts['total']} "
                 f"({counts['exact analogue']} exact analogue, "
@@ -767,27 +805,26 @@ def render_report(report: dict) -> str:
         ]
     )
     for index, check in enumerate(report["checks"], 1):
-        lines.append(
-            f"| {index} | {check['name']} | {check['status']} | {check['detail']} |"
-        )
+        lines.append(f"| {index} | {check['name']} | {check['status']} | {check['detail']} |")
     lines.extend(
         [
             "",
             "## Method",
             "",
-            "The audit fetched `refactoring`, `parity/ledger`, and `parity/final-gaps-proof` "
-            "from the public repository into a throwaway bare repository, extracted the "
-            "reference and ledger trees with `git archive`, reproduced the declaration "
-            "enumeration from the reference text, and resolved every evidence locator only "
-            "inside the fetched ledger tree. CI rows were checked against live GitHub API "
-            "jobs and artifacts.",
+            "The audit fetched `refactoring`, `parity/final-gaps-proof`, and the exact ledger "
+            "commit named by `ledger_sha` from the public repository into a throwaway bare "
+            "repository, extracted the reference and ledger trees with `git archive`, "
+            "reproduced the declaration enumeration from the reference text, and resolved "
+            "every evidence locator only inside the fetched ledger tree. CI rows were "
+            "checked against live GitHub API jobs and artifacts.",
             "",
             "Reproduce:",
             "",
             "```console",
             "python scripts/parity_audit.py --repo elchupanebrej/pytest-bdd-ng \\",
-            "  --ledger-ref parity/ledger --reference-ref refactoring --proof-run 46046187337 \\",
-            "  --workdir /tmp/pa-audit --report docs/parity/audit-2026-11-29.md",
+            f"  --ledger-sha {report['inputs']['ledger_sha']} --reference-ref refactoring \\",
+            f"  --proof-run {report['inputs']['proof_run']} --workdir <tmp>/pa-audit \\",
+            "  --report <tmp>/audit-2026-11-29.md",
             "```",
             "",
         ]
@@ -805,10 +842,14 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", default="elchupanebrej/pytest-bdd-ng")
     parser.add_argument("--ledger-ref", default="parity/ledger")
+    parser.add_argument(
+        "--ledger-sha",
+        help="exact public ledger commit to audit; the branch may have moved past it",
+    )
     parser.add_argument("--reference-ref", default="refactoring")
     parser.add_argument("--proof-ref", default=PROOF_REF)
     parser.add_argument("--proof-run", default="46046187337")
-    parser.add_argument("--workdir", type=Path, default=Path("/tmp/parity-audit"))
+    parser.add_argument("--workdir", type=Path, default=Path(tempfile.gettempdir()) / "parity-audit")
     parser.add_argument("--report", type=Path, default=Path("docs/parity/audit-2026-11-29.md"))
     parser.add_argument("--date", default="2026-11-29")
     args = parser.parse_args(argv)
@@ -818,7 +859,7 @@ def main(argv: list[str] | None = None) -> int:
     json_path = report_path.with_suffix(".json")
     checks: list[dict] = []
     inputs: dict[str, str] = {
-        "repository": f"https://github.com/{args.repo}",
+        "repository": _repo_url(args.repo),
         "reference_ref": args.reference_ref,
         "ledger_ref": args.ledger_ref,
         "proof_ref": args.proof_ref,
@@ -829,6 +870,7 @@ def main(argv: list[str] | None = None) -> int:
         "date": args.date,
         "kind": "public-artifact audit",
         "outcome": "fail",
+        "tag": None,
         "inputs": inputs,
         "checks": checks,
         "counts": None,
@@ -842,15 +884,19 @@ def main(argv: list[str] | None = None) -> int:
     try:
         current = "fetch public refs"
         bare, shas = fetch_refs(
-            args.workdir, args.repo, args.reference_ref, args.ledger_ref, args.proof_ref
+            args.workdir,
+            args.repo,
+            args.reference_ref,
+            args.ledger_ref,
+            args.proof_ref,
+            ledger_sha=args.ledger_sha,
         )
         inputs["reference_sha"] = shas["reference"]
         inputs["ledger_sha"] = shas["ledger"]
         inputs["proof_sha"] = shas["proof"]
         record(
             "fetch public refs",
-            f"reference {shas['reference'][:8]}, ledger {shas['ledger'][:8]}, "
-            f"proof {shas['proof'][:8]}",
+            f"reference {shas['reference'][:8]}, ledger {shas['ledger'][:8]}, proof {shas['proof'][:8]}",
         )
 
         current = "extract public trees"
@@ -866,7 +912,8 @@ def main(argv: list[str] | None = None) -> int:
             fail(f"ledger is missing from {args.ledger_ref}: docs/parity/ledger.json")
         ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
         inputs["ledger_wheel_sha256"] = ledger.get("wheel", {}).get("sha256", "")
-        record("read ledger", f"docs/parity/ledger.json from {args.ledger_ref}")
+        report["tag"] = (ledger.get("ledger_ref") or {}).get("tag")
+        record("read ledger", f"docs/parity/ledger.json at ledger {shas['ledger'][:8]}")
 
         current = "ledger binding"
         check_ledger_binding(ledger, shas["reference"], shas["proof"], args.ledger_ref)
@@ -914,13 +961,16 @@ def main(argv: list[str] | None = None) -> int:
             f"{receipt_rows} receipt rows across {receipt_files} published files exist and hash",
         )
 
+        current = "row commands"
+        commands = check_row_commands(ledger)
+        record(
+            "row commands",
+            f"{commands} row commands are published without private paths",
+        )
+
         current = "CI evidence"
         cache = GitHubCache(args.repo)
-        ci_rows = [
-            row
-            for row in ledger["rows"]
-            if (row.get("evidence") or {}).get("kind") == "ci-run"
-        ]
+        ci_rows = [row for row in ledger["rows"] if (row.get("evidence") or {}).get("kind") == "ci-run"]
         if not ci_rows:
             fail("ledger has no CI evidence rows")
         for row in ci_rows:
@@ -938,7 +988,7 @@ def main(argv: list[str] | None = None) -> int:
         )
 
         current = "examples evidence"
-        check_examples(ledger, enumeration)
+        check_examples(ledger, enumeration, ledger_root)
         for row in ledger["examples"]["rows"]:
             evidence = row["evidence"]
             if evidence.get("kind") == "ci-run":
@@ -983,7 +1033,10 @@ def main(argv: list[str] | None = None) -> int:
         record("agreed rows", f"{agreed} agreed departures cite a covering decision and note")
 
         report["outcome"] = "pass"
-        record("outcome", "eligible for confirmed_with_departures and parity-ledger-v2")
+        record(
+            "outcome",
+            f"eligible for confirmed_with_departures and {report['tag']}",
+        )
 
     except AuditFailure as error:
         report["outcome"] = "fail"
