@@ -3,6 +3,7 @@
   "date": "2026-11-29",
   "kind": "public-artifact audit",
   "outcome": "pass",
+  "tag": "parity-ledger-v3",
   "inputs": {
     "repository": "https://github.com/elchupanebrej/pytest-bdd-ng",
     "reference_ref": "refactoring",
@@ -10,7 +11,7 @@
     "proof_ref": "parity/final-gaps-proof",
     "proof_run": "46046187337",
     "reference_sha": "fb5f16f11f3f66fce97a5eeb5f5a862ab71949ce",
-    "ledger_sha": "cbbc42e69104613326d5037d831ba2e4e4a0ca54",
+    "ledger_sha": "f756859003d89ea0b7a2e882f33b0316f8fa4d86",
     "proof_sha": "aa4a5893571a44a940fd739c1334e62e89babf3c",
     "ledger_wheel_sha256": "5a55f5300bed1c759dc6eec9ead8c573b8a122c5c380c0847ed7ba4336c035be"
   },
@@ -18,7 +19,7 @@
     {
       "name": "fetch public refs",
       "status": "passed",
-      "detail": "reference fb5f16f1, ledger cbbc42e6, proof aa4a5893"
+      "detail": "reference fb5f16f1, ledger f7568590, proof aa4a5893"
     },
     {
       "name": "extract public trees",
@@ -28,12 +29,12 @@
     {
       "name": "read ledger",
       "status": "passed",
-      "detail": "docs/parity/ledger.json from parity/ledger"
+      "detail": "docs/parity/ledger.json at ledger f7568590"
     },
     {
       "name": "ledger binding",
       "status": "passed",
-      "detail": "reference fb5f16f1, proof aa4a5893, tag parity-ledger-v1"
+      "detail": "reference fb5f16f1, proof aa4a5893, tag parity-ledger-v3"
     },
     {
       "name": "ledger status",
@@ -54,6 +55,11 @@
       "name": "receipt evidence",
       "status": "passed",
       "detail": "198 receipt rows across 65 published files exist and hash"
+    },
+    {
+      "name": "row commands",
+      "status": "passed",
+      "detail": "218 row commands are published without private paths"
     },
     {
       "name": "CI evidence",
@@ -83,7 +89,7 @@
     {
       "name": "outcome",
       "status": "passed",
-      "detail": "eligible for confirmed_with_departures and parity-ledger-v2"
+      "detail": "eligible for confirmed_with_departures and parity-ledger-v3"
     }
   ],
   "counts": {
