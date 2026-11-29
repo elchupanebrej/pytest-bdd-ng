@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import shutil
 from collections import Counter
 from pathlib import Path
 
@@ -216,6 +217,37 @@ def test_ledger_binds_the_proof_ref_and_wheel() -> None:
     assert len(ledger["wheel"]["sha256"]) == 64
     assert len(ledger["former_unexecuted_rows"]) == 16
     assert len(ledger["nested_docstring_rows"]) == 2
+
+
+def _validate_wheel_receipt(ledger: dict, root: Path) -> Path:
+    receipt = ledger.get("wheel_receipt")
+    assert receipt, "the ledger must name the retained wheel acceptance receipt"
+    path = root / receipt["path"]
+    assert path.is_file(), f"wheel receipt is missing: {path}"
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    assert receipt["sha256"] == digest, f"wheel receipt sha256 does not match {path}"
+    assert receipt["wheel_sha256"] == ledger["wheel"]["sha256"], "receipt does not bind the ledger wheel"
+    return path
+
+
+def test_wheel_receipt_binds_the_final_wheel() -> None:
+    ledger = _ledger()
+    path = _validate_wheel_receipt(ledger, REPO_ROOT)
+
+    text = path.read_text(encoding="utf-8")
+    assert ledger["wheel"]["sha256"] in text
+    assert ledger["wheel"]["filename"] in text
+    assert ledger["final_revision"]["sha"] in text
+    assert ledger["wheel_receipt"]["path"] in LEDGER_MD.read_text(encoding="utf-8")
+
+
+def test_wheel_receipt_digest_mismatch_is_rejected(tmp_path: Path) -> None:
+    ledger = _ledger()
+    shutil.copy(REPO_ROOT / ledger["wheel_receipt"]["path"], tmp_path / "receipt.md")
+    ledger["wheel_receipt"] = ledger["wheel_receipt"] | {"path": "receipt.md", "sha256": "0" * 64}
+
+    with pytest.raises(AssertionError, match="sha256"):
+        _validate_wheel_receipt(ledger, tmp_path)
 
 
 def test_examples_rows_are_enumerated_with_execution_evidence() -> None:
