@@ -1,0 +1,98 @@
+{
+  "ticket": "#437",
+  "date": "2026-11-29",
+  "kind": "public-artifact audit",
+  "outcome": "pass",
+  "inputs": {
+    "repository": "https://github.com/elchupanebrej/pytest-bdd-ng",
+    "reference_ref": "refactoring",
+    "ledger_ref": "parity/ledger",
+    "proof_ref": "parity/final-gaps-proof",
+    "proof_run": "46046187337",
+    "reference_sha": "fb5f16f11f3f66fce97a5eeb5f5a862ab71949ce",
+    "ledger_sha": "cbbc42e69104613326d5037d831ba2e4e4a0ca54",
+    "proof_sha": "aa4a5893571a44a940fd739c1334e62e89babf3c",
+    "ledger_wheel_sha256": "5a55f5300bed1c759dc6eec9ead8c573b8a122c5c380c0847ed7ba4336c035be"
+  },
+  "checks": [
+    {
+      "name": "fetch public refs",
+      "status": "passed",
+      "detail": "reference fb5f16f1, ledger cbbc42e6, proof aa4a5893"
+    },
+    {
+      "name": "extract public trees",
+      "status": "passed",
+      "detail": "git archive of the fetched reference and ledger commits"
+    },
+    {
+      "name": "read ledger",
+      "status": "passed",
+      "detail": "docs/parity/ledger.json from parity/ledger"
+    },
+    {
+      "name": "ledger binding",
+      "status": "passed",
+      "detail": "reference fb5f16f1, proof aa4a5893, tag parity-ledger-v1"
+    },
+    {
+      "name": "ledger status",
+      "status": "passed",
+      "detail": "parity_status is pending_audit before the audit"
+    },
+    {
+      "name": "reference enumeration",
+      "status": "passed",
+      "detail": "78 files, 219 declarations {'Scenario': 203, 'Scenario Outline': 2, 'Example': 14}, nested excluded 2 DocString + 111 fenced"
+    },
+    {
+      "name": "fidelity classes and counts",
+      "status": "passed",
+      "detail": "219 rows: 155 exact, 50 semantic, 11 replacement/addition, 3 exclusion, 0 unverified"
+    },
+    {
+      "name": "receipt evidence",
+      "status": "passed",
+      "detail": "198 receipt rows across 65 published files exist and hash"
+    },
+    {
+      "name": "CI evidence",
+      "status": "passed",
+      "detail": "21 rows across 2 live runs: attempt, success, job, artifact"
+    },
+    {
+      "name": "examples evidence",
+      "status": "passed",
+      "detail": "2 declarations, 7 executions at the proof revision"
+    },
+    {
+      "name": "wheel receipt",
+      "status": "passed",
+      "detail": "docs/parity/receipts/final-wheel-acceptance-2026-11-29.md hashes and names wheel 5a55f5300bed built from aa4a5893"
+    },
+    {
+      "name": "proof run",
+      "status": "passed",
+      "detail": "46046187337 attempt 2 success at aa4a5893 with 58 jobs"
+    },
+    {
+      "name": "agreed rows",
+      "status": "passed",
+      "detail": "14 agreed departures cite a covering decision and note"
+    },
+    {
+      "name": "outcome",
+      "status": "passed",
+      "detail": "eligible for confirmed_with_departures and parity-ledger-v2"
+    }
+  ],
+  "counts": {
+    "total": 219,
+    "exact analogue": 155,
+    "semantic analogue": 50,
+    "agreed replacement/addition": 11,
+    "agreed exclusion": 3,
+    "unverified": 0
+  },
+  "failed_check": null
+}

@@ -5,7 +5,7 @@
  "ledger_ref": {
   "repo": "elchupanebrej/pytest-bdd-ng",
   "ref": "parity/ledger",
-  "tag": "parity-ledger-v1",
+  "tag": "parity-ledger-v2",
   "tag_kind": "annotated"
  },
  "reference": {
@@ -344,7 +344,7 @@
    }
   ]
  },
- "parity_statement": "Functional parity is pending independent audit (#437), and no confirmation is claimed before that audit runs. Of the 219 external declarations, 155 are classified as exact analogue, 50 as semantic analogue, 11 as agreed replacement/addition, and 3 as agreed exclusion; 0 declarations are unverified. The #418 areas lie outside this claim: the #397 failed-publish end-to-end test, the #403/#404 rejection scenarios, the #406 per-run hold cap, and the #408 mutation claims.",
+ "parity_statement": "Functional parity with origin/refactoring at fb5f16f1 is confirmed with departures: 155 exact analogues, 50 semantic analogues, 11 agreed replacements/additions, 3 agreed exclusions, and 0 unverified. The #418 areas (#397 failed-publish e2e, #403/#404 rejection scenarios, #406 per-run hold cap, #408 mutation claims) are outside this claim.",
  "decisions": [
   {
    "id": "US-4",
@@ -6407,5 +6407,19 @@
   "decisions": "Development Harness parity-discussion.md and product #385",
   "unproven_audit": "product #418 close comments name claims no proof-run job exercises"
  },
- "parity_status": "pending_audit"
+ "parity_status": "confirmed_with_departures",
+ "audit": {
+  "date": "2026-11-29",
+  "kind": "public-artifact audit",
+  "report": "docs/parity/audit-2026-11-29.md",
+  "reference_sha": "fb5f16f11f3f66fce97a5eeb5f5a862ab71949ce",
+  "proof_run": {
+   "run": "46046187337",
+   "attempt": 2,
+   "sha": "aa4a5893571a44a940fd739c1334e62e89babf3c"
+  },
+  "ledger_ref": "parity/ledger",
+  "tag": "parity-ledger-v2",
+  "outcome": "confirmed_with_departures"
+ }
 }
