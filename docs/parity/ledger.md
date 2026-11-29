@@ -4,7 +4,7 @@ Ticket: `elchupanebrej/pytest-bdd-ng#409`. Reference: `origin/refactoring` at `f
 
 ## Revision and artifact
 
-- Ledger ref: `parity/ledger`, cited by annotated tag `parity-ledger-v1`. Evidence ref: `parity/final-gaps-proof`, named separately below. Integrity comes from git; the ledger records no digest of itself.
+- Ledger ref: `parity/ledger`, cited by annotated tag `parity-ledger-v2`. Evidence ref: `parity/final-gaps-proof`, named separately below. Integrity comes from git; the ledger records no digest of itself.
 - Final revision: `aa4a5893571a44a940fd739c1334e62e89babf3c`, ref `parity/final-gaps-proof`. The ref is public, so the SHA stays resolvable after CI artifacts expire.
 - Proof run: [46046187337](https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/46046187337) attempt 2, success, `aa4a5893571a44a940fd739c1334e62e89babf3c`.
 - #392 recovery run: [45389101155](https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/45389101155) attempt 4, success, `8ea8a5fd5b48a25f9c8d395b388858fefa107676` (cycle-2 revision).
@@ -30,9 +30,9 @@ Examples: 7 independent projects, 17 passed, every project exit 0. Command: `PYT
 
 ## Parity statement
 
-> **Functional parity is pending independent audit (#437), and no confirmation is claimed before that audit runs. Of the 219 external declarations, 155 are classified as exact analogue, 50 as semantic analogue, 11 as agreed replacement/addition, and 3 as agreed exclusion; 0 declarations are unverified. The #418 areas lie outside this claim: the #397 failed-publish end-to-end test, the #403/#404 rejection scenarios, the #406 per-run hold cap, and the #408 mutation claims.**
+> **Functional parity with origin/refactoring at fb5f16f1 is confirmed with departures: 155 exact analogues, 50 semantic analogues, 11 agreed replacements/additions, 3 agreed exclusions, and 0 unverified. The #418 areas (#397 failed-publish e2e, #403/#404 rejection scenarios, #406 per-run hold cap, #408 mutation claims) are outside this claim.**
 
-`parity_status` is `pending_audit`; it agrees with the prose and changes only after the #437 public audit.
+`parity_status` is `confirmed_with_departures`. The public audit on 2026-11-29 read `parity/ledger` at `cbbc42e6`, reproduced the 78-file / 219-declaration reference enumeration, resolved every evidence locator, and found 0 unverified rows. Report: [docs/parity/audit-2026-11-29.md](audit-2026-11-29.md) ([JSON](audit-2026-11-29.json)). It checked proof run [46046187337](https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/46046187337) attempt 2 at `aa4a5893571a44a940fd739c1334e62e89babf3c` and the final-wheel receipt, and the ledger is cited by the annotated tag `parity-ledger-v2`.
 
 ## Counts
 
@@ -65,7 +65,7 @@ Declarations: 2; examples executions: 7. The 219-declaration count above is sepa
 
 The 69 receipts referenced by the ledger are published under `docs/parity/evidence/` with their exact names. `docs/parity/evidence-manifest.json` records each published path and its SHA-256. The harness copies and sanitizes the receipts; the product contract test verifies that every locator resolves inside `docs/parity/evidence/`, hashes to its row, and that no published receipt contains a private path.
 
-The ledger carries `parity_status: "pending_audit"` until #437 confirms the public audit.
+The ledger carries `parity_status: "confirmed_with_departures"` after the #437 public audit reproduced the enumeration, counts, proof run, and wheel from public artifacts; the audit report is [docs/parity/audit-2026-11-29.md](audit-2026-11-29.md).
 
 | Locator | Rows |
 | --- | ---: |

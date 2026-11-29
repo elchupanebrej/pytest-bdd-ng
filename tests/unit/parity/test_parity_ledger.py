@@ -214,20 +214,62 @@ def test_analogue_rows_have_probe_and_observation() -> None:
         assert row["result"], row["path"]
 
 
-def test_parity_status_is_pending_audit_with_a_complete_statement() -> None:
+def test_parity_status_is_confirmed_with_departures_after_the_public_audit() -> None:
     ledger = _ledger()
-    assert ledger["parity_status"] == "pending_audit"
+    assert ledger["parity_status"] == "confirmed_with_departures"
     assert "full_parity_claimed" not in ledger
     statement = ledger["parity_statement"]
     assert "\n" not in statement
-    assert "pending" in statement
+    assert "confirmed with departures" in statement
+    phrases = {
+        "exact analogue": "exact analogues",
+        "semantic analogue": "semantic analogues",
+        "agreed replacement/addition": "agreed replacements/additions",
+        "agreed exclusion": "agreed exclusions",
+        "unverified": "unverified",
+    }
     for category, count in ledger["counts"].items():
         if category == "total":
             continue
-        assert category in statement, category
+        assert phrases[category] in statement, category
         assert str(count) in statement, (category, count)
     for ticket in ("#397", "#403", "#404", "#406", "#408"):
         assert ticket in statement, ticket
+
+    audit = ledger["audit"]
+    assert audit["date"] == "2026-11-29"
+    assert audit["kind"] == "public-artifact audit"
+    assert audit["report"] == "docs/parity/audit-2026-11-29.md"
+    assert audit["reference_sha"] == ledger["reference"]["sha"]
+    assert audit["proof_run"] == {
+        "run": "46046187337",
+        "attempt": 2,
+        "sha": ledger["final_revision"]["sha"],
+    }
+    assert audit["ledger_ref"] == ledger["ledger_ref"]["ref"]
+    assert audit["tag"] == ledger["ledger_ref"]["tag"] == "parity-ledger-v2"
+    assert audit["outcome"] == "confirmed_with_departures"
+
+    report = REPO_ROOT / audit["report"]
+    assert report.is_file(), f"audit report is missing: {report}"
+    text = report.read_text(encoding="utf-8")
+    assert "**Outcome: PASS**" in text
+    assert "78 files, 219 declarations" in text
+    assert "155 exact analogue" in text
+    assert "50 semantic analogue" in text
+    assert "11 agreed replacement/addition" in text
+    assert "3 agreed exclusion" in text
+    assert "0 unverified" in text
+    assert ledger["wheel"]["sha256"] in text
+    assert ledger["final_revision"]["sha"] in text
+    assert "46046187337 attempt 2" in text
+
+    machine = json.loads(report.with_suffix(".json").read_text(encoding="utf-8"))
+    assert machine["outcome"] == "pass"
+    assert machine["counts"] == ledger["counts"]
+    assert machine["inputs"]["reference_sha"] == ledger["reference"]["sha"]
+    assert machine["inputs"]["proof_sha"] == ledger["final_revision"]["sha"]
+    assert machine["inputs"]["ledger_wheel_sha256"] == ledger["wheel"]["sha256"]
 
 
 def test_ledger_binds_the_proof_ref_and_wheel() -> None:
@@ -297,7 +339,7 @@ def test_ledger_names_its_own_ref_and_tag_separately_from_the_evidence() -> None
     assert ledger["ledger_ref"] == {
         "repo": "elchupanebrej/pytest-bdd-ng",
         "ref": "parity/ledger",
-        "tag": "parity-ledger-v1",
+        "tag": "parity-ledger-v2",
         "tag_kind": "annotated",
     }
     assert ledger["ledger_ref"]["ref"] != ledger["final_revision"]["ref"]
@@ -407,9 +449,11 @@ def test_published_receipts_have_no_private_paths() -> None:
         assert not forbidden.search(text), name
 
 
-def test_ledger_is_pending_audit() -> None:
+def test_ledger_is_confirmed_after_the_public_audit() -> None:
     ledger = _ledger()
-    assert ledger["parity_status"] == "pending_audit"
+    assert ledger["parity_status"] == "confirmed_with_departures"
+    assert ledger["audit"]["outcome"] == ledger["parity_status"]
+    assert (REPO_ROOT / ledger["audit"]["report"]).is_file()
 
 
 def test_every_proven_row_has_machine_verifiable_evidence() -> None:
