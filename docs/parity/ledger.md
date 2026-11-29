@@ -10,6 +10,7 @@ Ticket: `elchupanebrej/pytest-bdd-ng#409`. Reference: `origin/refactoring` at `f
 - #392 recovery run: [45389101155](https://github.com/elchupanebrej/pytest-bdd-ng/actions/runs/45389101155) attempt 4, success, `8ea8a5fd5b48a25f9c8d395b388858fefa107676` (cycle-2 revision).
 - Wheel: `pytest_cuke-2.3.1-py3-none-any.whl`, SHA-256 `5a55f5300bed1c759dc6eec9ead8c573b8a122c5c380c0847ed7ba4336c035be`, pure Python, built from `aa4a5893571a44a940fd739c1334e62e89babf3c`.
 - Build command: `git worktree add /tmp/opencode/final-gaps-wheel aa4a5893 && cd /tmp/opencode/final-gaps-wheel && PYTEST_CUKE_BUILD_GO=off uv build --wheel --out-dir /tmp/opencode/final-gaps-wheel-dist`.
+- Wheel receipt: `docs/parity/receipts/final-wheel-acceptance-2026-11-29.md`, SHA-256 `1f979c80e99f8fac4544d51c86e2ca4f8eb7eea6a6e601c8a5aae0916fb3072f`, records the final-wheel acceptance commands, environment, and per-feature results.
 
 ## Consumer acceptance (re-run on that wheel)
 
