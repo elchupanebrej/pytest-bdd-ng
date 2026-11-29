@@ -1,0 +1,7 @@
+# Исходный расширенный сценарий Allure
+
+Из `origin/refactoring` `fb5f16f:features/12 Formatters/06 Allure formatter.feature.md` извлечены `full_surface.feature`, `conftest.py` и `test_full_surface.py` сценария «Runtime plugin renders full pytest-bdd feature surface». Адаптированы импорт фасада на `pytest_cuke`, конфигурация базового каталога/автозагрузки и флаг Allure; сами данные и определения шагов сохранены. Consumer `<tmp>/` выполнен на установленном pure wheel `ad7335d4`, Python 3.13 / pytest 9.2, Linux; код pytest 1 соответствует двум намеренным ошибкам.
+
+Созданы четыре Allure result JSON: два passed и два failed. Проверены имена, статусы, feature/Rule/scenario descriptions, feature/Rule labels и теги, включая Examples; оба Background-шага отображены перед шагами сценариев. В проходящем результате таблица и DocString сохранены в описании/параметрах шагов, text- и binary-вложения существуют с ожидаемыми байтами. Ошибки содержат соответственно `expected proof` и `runtime proof`; Outline содержит подставленный текст шага.
+
+Allure 3.33.0 сформировал HTML с кодом 0. Изолированный Chromium через Playwright показал все четыре имени, `2 failed` и `2 passed`, feature и Rule; необработанных page errors при загрузке нет. Эта проверка одного Linux-окружения не покрывает внешний URL вложения, все UI-взаимодействия и Allure 2. Ранее отдельно обнаруженная общая broken-стадия при тестовой ошибке остаётся открытым расхождением.

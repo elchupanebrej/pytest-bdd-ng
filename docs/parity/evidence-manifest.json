@@ -1,0 +1,402 @@
+{
+ "receipts": {
+  "allure-container-semantics-evidence.md": {
+   "path": "docs/parity/evidence/allure-container-semantics-evidence.md",
+   "sha256": "1bb62d60c1f65db160b189d902b993f8a8c90a9d8365d84269c0f42a5a6ef6f5",
+   "sanitized": []
+  },
+  "allure-converter-evidence.md": {
+   "path": "docs/parity/evidence/allure-converter-evidence.md",
+   "sha256": "ba87a5f1a8d1eafa43b7bdbac572f9bcbc3ebf1d7d4a279466a0e78cd663f890",
+   "sanitized": []
+  },
+  "allure-full-surface-evidence.md": {
+   "path": "docs/parity/evidence/allure-full-surface-evidence.md",
+   "sha256": "6c4ef588fcd108f3ba2c381d6aa7386996878e0bd0f9e419b5e38dcd344f2a63",
+   "sanitized": [
+    "/tmp/[^\\s`'\\\"]* -> <tmp>/ (1)"
+   ]
+  },
+  "allure-live-schema-evidence.md": {
+   "path": "docs/parity/evidence/allure-live-schema-evidence.md",
+   "sha256": "2099132a55ac511c38ef027134459f28600ae1f4afb40ab5e3e2672873242dbf",
+   "sanitized": []
+  },
+  "anonymous-parameter-conversion-evidence.md": {
+   "path": "docs/parity/evidence/anonymous-parameter-conversion-evidence.md",
+   "sha256": "5d64879a30cf02e15b3ca1fbe8a459a1100553d619364916f0c99b53e389dd66",
+   "sanitized": []
+  },
+  "artifact-redaction-evidence.md": {
+   "path": "docs/parity/evidence/artifact-redaction-evidence.md",
+   "sha256": "68434a9234da26da392622fba7cd48d4789b498cd240ebbecfca2f353c0e1507",
+   "sanitized": [
+    "/tmp/[^\\s`'\\\"]* -> <tmp>/ (1)"
+   ]
+  },
+  "autoload-default-root-evidence.md": {
+   "path": "docs/parity/evidence/autoload-default-root-evidence.md",
+   "sha256": "31c25d6143747555b5e32495f1848b130ed831fd5387507bb49f7a44b57e754d",
+   "sanitized": []
+  },
+  "background-order-evidence.md": {
+   "path": "docs/parity/evidence/background-order-evidence.md",
+   "sha256": "bc6f17fe018e387a18eb94e7c2fe8b8b5bac9c049f1f5999031f18e094f48b27",
+   "sanitized": []
+  },
+  "batch-unit-evidence.md": {
+   "path": "docs/parity/evidence/batch-unit-evidence.md",
+   "sha256": "2c1189b160bc4bcd1985a288eed115a92985b99abee67af6e9662860267d7905",
+   "sanitized": [
+    "/tmp/[^\\s`'\\\"]* -> <tmp>/ (3)",
+    "\\.\\./pytest-bdd-ng[^\\s`'\\\"]* -> <product>/ (1)"
+   ]
+  },
+  "binding-generator-idempotence-evidence.md": {
+   "path": "docs/parity/evidence/binding-generator-idempotence-evidence.md",
+   "sha256": "a3b4550302f75385be465d063d93669737aa79b9e89fa1049d6dbc66c86c31ff",
+   "sanitized": []
+  },
+  "compatibility-cli-evidence.md": {
+   "path": "docs/parity/evidence/compatibility-cli-evidence.md",
+   "sha256": "a1d2fdffd3488ca1ddef046d1e6a6473416280844b99ecc852d81c76935a18dc",
+   "sanitized": [
+    "/tmp/[^\\s`'\\\"]* -> <tmp>/ (1)",
+    "\\.\\./pytest-bdd-ng[^\\s`'\\\"]* -> <product>/ (1)"
+   ]
+  },
+  "complex-parameters-report-evidence.md": {
+   "path": "docs/parity/evidence/complex-parameters-report-evidence.md",
+   "sha256": "d8e773a478b98892310002ceb73dff0da7a9c1406760004da126f4666b8b9ff4",
+   "sanitized": [
+    "/tmp/[^\\s`'\\\"]* -> <tmp>/ (1)"
+   ]
+  },
+  "cucumber-html-browser-evidence.md": {
+   "path": "docs/parity/evidence/cucumber-html-browser-evidence.md",
+   "sha256": "ef26e8804383b38a09486f7c79737907e485a996f286d66d3533998787624de2",
+   "sanitized": [
+    "/tmp/[^\\s`'\\\"]* -> <tmp>/ (9)",
+    "/mnt/[a-z](?=/|\\s|`|'|\\\"|$) -> <workspace> (1)",
+    "\\.\\./pytest-bdd-ng[^\\s`'\\\"]* -> <product>/ (2)"
+   ]
+  },
+  "debug-client-evidence.md": {
+   "path": "docs/parity/evidence/debug-client-evidence.md",
+   "sha256": "6854b30466e5e471519edf73a4ee11acc4774843126b7cf8fe15c40699272cba",
+   "sanitized": [
+    "/tmp/[^\\s`'\\\"]* -> <tmp>/ (6)",
+    "\\.\\./pytest-bdd-ng[^\\s`'\\\"]* -> <product>/ (1)"
+   ]
+  },
+  "description-evidence.md": {
+   "path": "docs/parity/evidence/description-evidence.md",
+   "sha256": "7755c0912be0d126848f9fad2481dce3857b32930e162b1da3bae4411f0b09fe",
+   "sanitized": []
+  },
+  "development-workflows-evidence.md": {
+   "path": "docs/parity/evidence/development-workflows-evidence.md",
+   "sha256": "2e6b0a743bee0d7c2ee2fce562d3878f50fbf3a96336a36b2688b13dd8a52c19",
+   "sanitized": [
+    "/tmp/[^\\s`'\\\"]* -> <tmp>/ (7)"
+   ]
+  },
+  "duplicate-feature-declaration-evidence.md": {
+   "path": "docs/parity/evidence/duplicate-feature-declaration-evidence.md",
+   "sha256": "ab7403bf3167946a44a46beb0a36846bcfb53272102ff2df0f4fee4deb27ebb5",
+   "sanitized": []
+  },
+  "examples-tag-filter-evidence.md": {
+   "path": "docs/parity/evidence/examples-tag-filter-evidence.md",
+   "sha256": "22b943a1300b5c6764fe71e3683ec7a7f49580449d1abd26053e96740ab99454",
+   "sanitized": []
+  },
+  "examples-tag-matrix-evidence.md": {
+   "path": "docs/parity/evidence/examples-tag-matrix-evidence.md",
+   "sha256": "b52b4b5d31b03a046e3814d2b9b50f8f1477acef0a929d751c7b2b61e4aff4c5",
+   "sanitized": []
+  },
+  "feature-tag-matrix-evidence.md": {
+   "path": "docs/parity/evidence/feature-tag-matrix-evidence.md",
+   "sha256": "7bcc94ed752d69b21feb95536582d8fdccf869a6522bace1da97046be243669f",
+   "sanitized": []
+  },
+  "fixture-flow-evidence.md": {
+   "path": "docs/parity/evidence/fixture-flow-evidence.md",
+   "sha256": "f8fb01e1e7bca5b8cf6214ef86c88f7d4ca1a18ce5d2d6cd3c37aaf13c21d24a",
+   "sanitized": []
+  },
+  "gather-missing-ndjson-evidence.md": {
+   "path": "docs/parity/evidence/gather-missing-ndjson-evidence.md",
+   "sha256": "5ad749069b5f02a6aa0169e5a0650ca3369ff0458af62f87628533b3d8004a53",
+   "sanitized": []
+  },
+  "generation-result-evidence.md": {
+   "path": "docs/parity/evidence/generation-result-evidence.md",
+   "sha256": "9295563fd31fd692aebafcd069a6ff94f1516800afbe8c84b635c39b365cb24a",
+   "sanitized": [
+    "\\.\\./pytest-bdd-ng[^\\s`'\\\"]* -> <product>/ (1)"
+   ]
+  },
+  "generic-first-step-evidence.md": {
+   "path": "docs/parity/evidence/generic-first-step-evidence.md",
+   "sha256": "fac4ac840f9e99e03df38adfd84667e4d5505fd8bd3ed4158ea19cd8b6001faa",
+   "sanitized": []
+  },
+  "group-source-evidence.md": {
+   "path": "docs/parity/evidence/group-source-evidence.md",
+   "sha256": "de5e4ff268fab074a0a34f92b423ddbbc9bdb93f7086277ca028de7987ad0830",
+   "sanitized": []
+  },
+  "heading-validator-evidence.md": {
+   "path": "docs/parity/evidence/heading-validator-evidence.md",
+   "sha256": "3d0f7fb488f4e7c0293568394ba86d71e989bd6759de1752a431169b01f64b6b",
+   "sanitized": []
+  },
+  "http-named-scenario-evidence.md": {
+   "path": "docs/parity/evidence/http-named-scenario-evidence.md",
+   "sha256": "2eef050f3b48df4b811d8acfa9e0635faf45c3a5f465dd63e4efa9d51f3e9ae5",
+   "sanitized": []
+  },
+  "http-struct-mimetype-evidence.md": {
+   "path": "docs/parity/evidence/http-struct-mimetype-evidence.md",
+   "sha256": "35842712851b4e9d0af7afc8e9801dafa13dcd0ce5cbb25329f500e298873e56",
+   "sanitized": []
+  },
+  "incomplete-allure-evidence.md": {
+   "path": "docs/parity/evidence/incomplete-allure-evidence.md",
+   "sha256": "07a50492948af5e71089650880bdf76dcdca4ff51394c26832755a9cdce4fbaa",
+   "sanitized": [
+    "/tmp/[^\\s`'\\\"]* -> <tmp>/ (1)",
+    "\\.\\./pytest-bdd-ng[^\\s`'\\\"]* -> <product>/ (1)"
+   ]
+  },
+  "installed-examples-evidence.md": {
+   "path": "docs/parity/evidence/installed-examples-evidence.md",
+   "sha256": "760eef9a37d5dfd405baaff5f3a344d561f3289be8d9f58b9c4078f5eaddaa00",
+   "sanitized": [
+    "/tmp/[^\\s`'\\\"]* -> <tmp>/ (4)"
+   ]
+  },
+  "installed-step-data-evidence.md": {
+   "path": "docs/parity/evidence/installed-step-data-evidence.md",
+   "sha256": "eb8aa488a112dc9ed1cf3b61241b6896fd0c26c6d68c5c3672ce60e6f528ba47",
+   "sanitized": []
+  },
+  "installed-tutorial-evidence.md": {
+   "path": "docs/parity/evidence/installed-tutorial-evidence.md",
+   "sha256": "d8389e8aabbd5b15be20de96d04a4178c7f967d6874a03a8f0dd5bc93f63f142",
+   "sanitized": [
+    "/tmp/[^\\s`'\\\"]* -> <tmp>/ (4)",
+    "\\.\\./pytest-bdd-ng[^\\s`'\\\"]* -> <product>/ (1)"
+   ]
+  },
+  "invalid-outline-table-evidence.md": {
+   "path": "docs/parity/evidence/invalid-outline-table-evidence.md",
+   "sha256": "3262a4941d29f3d5d69f3040b4740ccba22a15789bbb66d7c812b33ba8905b42",
+   "sanitized": []
+  },
+  "liberal-steps-evidence.md": {
+   "path": "docs/parity/evidence/liberal-steps-evidence.md",
+   "sha256": "72efabe3ec25012aed1a525b6c888c6216fa4c549f4d123dc455adae8b9a5797",
+   "sanitized": []
+  },
+  "localization-evidence.md": {
+   "path": "docs/parity/evidence/localization-evidence.md",
+   "sha256": "6729eb3fb0b448b1bf4c36c9f2f436d94d54ac7d754bade99d430dd270329f47",
+   "sanitized": []
+  },
+  "markdown-execution-evidence.md": {
+   "path": "docs/parity/evidence/markdown-execution-evidence.md",
+   "sha256": "5dd1673cb8c6fde8d97da3cceb531e6439dd7ad57c0f433196733c0be0256fe7",
+   "sanitized": []
+  },
+  "mimetype-basic-evidence.md": {
+   "path": "docs/parity/evidence/mimetype-basic-evidence.md",
+   "sha256": "6e198aa8b6b357dcb4d5eec4c2fa30002735cddf7cb4b53e6e39f81bfd4d4212",
+   "sanitized": []
+  },
+  "missing-scenario-binding-evidence.md": {
+   "path": "docs/parity/evidence/missing-scenario-binding-evidence.md",
+   "sha256": "d081c818699c9d73402b83a90d995061cb4f6001ae76adeb9dc74cab4dbdb822",
+   "sanitized": []
+  },
+  "missing-steps-evidence.md": {
+   "path": "docs/parity/evidence/missing-steps-evidence.md",
+   "sha256": "9115691e1c17ba0159d88cbb3f310a98283c4ccc878050da4355af777ff824b8",
+   "sanitized": [
+    "/tmp/[^\\s`'\\\"]* -> <tmp>/ (1)",
+    "\\.\\./pytest-bdd-ng[^\\s`'\\\"]* -> <product>/ (1)"
+   ]
+  },
+  "mock-binding-evidence.md": {
+   "path": "docs/parity/evidence/mock-binding-evidence.md",
+   "sha256": "0fa415ea848ece8c8238f03623ff20fd5de9e82ca0ec4624af2361af889fdc27",
+   "sanitized": []
+  },
+  "naked-steps-error-evidence.md": {
+   "path": "docs/parity/evidence/naked-steps-error-evidence.md",
+   "sha256": "f069c512b310436846332442159062a292fdf2ffb4c3d1b478e8ffc84ebb8231",
+   "sanitized": []
+  },
+  "native-go-parity-evidence.md": {
+   "path": "docs/parity/evidence/native-go-parity-evidence.md",
+   "sha256": "87cd4821313f69eb08096c15b241a55f7416b7b36c1f305f826eafa7063dddc6",
+   "sanitized": [
+    "/tmp/[^\\s`'\\\"]* -> <tmp>/ (1)"
+   ]
+  },
+  "non-strict-gherkin-evidence.md": {
+   "path": "docs/parity/evidence/non-strict-gherkin-evidence.md",
+   "sha256": "92940032c17c076bbe858893248db9018f5b769b5ad6c666e50ced7bef00c8d7",
+   "sanitized": []
+  },
+  "outline-empty-values-evidence.md": {
+   "path": "docs/parity/evidence/outline-empty-values-evidence.md",
+   "sha256": "50ab74429b352719ae24599053ae2f8916e3ae0be6c0bb3ea8500563cd190849",
+   "sanitized": []
+  },
+  "outline-json-report-evidence.md": {
+   "path": "docs/parity/evidence/outline-json-report-evidence.md",
+   "sha256": "867d7a7c7b9e43bdaae0095bfa98f4537c836c74bc4a59f94c06dcc600f0eef8",
+   "sanitized": []
+  },
+  "outline-pytest-parameters-evidence.md": {
+   "path": "docs/parity/evidence/outline-pytest-parameters-evidence.md",
+   "sha256": "af09c2d1e990790e97bfdf8681144cc6446ce84818595c77ff0b7314a9c1bc4f",
+   "sanitized": []
+  },
+  "parameter-injection-isolation-evidence.md": {
+   "path": "docs/parity/evidence/parameter-injection-isolation-evidence.md",
+   "sha256": "8b706a21524cec2e7832268b14446b4f1a82607bb77b60e0ebe15fcdca3fdbba",
+   "sanitized": []
+  },
+  "parity-discussion.md": {
+   "path": "docs/parity/evidence/parity-discussion.md",
+   "sha256": "975da370f54d2eb50f07c0b3bc21a226ba6c76265ccdc2e03fb620b757218665",
+   "sanitized": []
+  },
+  "progress-formatters-evidence.md": {
+   "path": "docs/parity/evidence/progress-formatters-evidence.md",
+   "sha256": "e3d6ca79b7962718da7d0a895c1ae611c0c86c84b5df1949affa626dd38ed57a",
+   "sanitized": []
+  },
+  "pytest-scenario-report-evidence.md": {
+   "path": "docs/parity/evidence/pytest-scenario-report-evidence.md",
+   "sha256": "d77721566b6d4c33388401055ee713c2de482c631145732fc75a5cc06ec5b9b7",
+   "sanitized": []
+  },
+  "remote-reporting-evidence.md": {
+   "path": "docs/parity/evidence/remote-reporting-evidence.md",
+   "sha256": "d7c2315bb01b34f869b96b14eaf6bd2e130af681ab14191be4c9af43fc78db19",
+   "sanitized": []
+  },
+  "report-outcomes-evidence.md": {
+   "path": "docs/parity/evidence/report-outcomes-evidence.md",
+   "sha256": "6a5c767ca9e5f36f77e0208a8cf1273d2c6ea760e12608b5beb0527419545968",
+   "sanitized": [
+    "/tmp/[^\\s`'\\\"]* -> <tmp>/ (1)"
+   ]
+  },
+  "rule-discovery-evidence.md": {
+   "path": "docs/parity/evidence/rule-discovery-evidence.md",
+   "sha256": "682944003c75eb789f7f387b585ef18fc0d91a6ed98cef51540bd708d63d3267",
+   "sanitized": []
+  },
+  "scenario-loader-forms-evidence.md": {
+   "path": "docs/parity/evidence/scenario-loader-forms-evidence.md",
+   "sha256": "eccec3dd36ec13436ff00bef61d82bdc4e49498623dc0d857d1b565832e71bda",
+   "sanitized": [
+    "/tmp/[^\\s`'\\\"]* -> <tmp>/ (1)"
+   ]
+  },
+  "scenario-tag-rule-matrix-evidence.md": {
+   "path": "docs/parity/evidence/scenario-tag-rule-matrix-evidence.md",
+   "sha256": "ea7f5f1e02700c4953735eb78d0be9b724afad59ff2ffd267644cad74db7ef3f",
+   "sanitized": []
+  },
+  "schema-sync-evidence.md": {
+   "path": "docs/parity/evidence/schema-sync-evidence.md",
+   "sha256": "9c42f13aeff6398690fdd6fd5ca41735245475764329ec509a2b4a2537c5f62d",
+   "sanitized": []
+  },
+  "shortcut-evidence.md": {
+   "path": "docs/parity/evidence/shortcut-evidence.md",
+   "sha256": "5424b7e825471557c21037b12aa4c4a86af47ce0467bdf3a26bfbbffec67b2be",
+   "sanitized": [
+    "/tmp/[^\\s`'\\\"]* -> <tmp>/ (1)",
+    "\\.\\./pytest-bdd-ng[^\\s`'\\\"]* -> <product>/ (1)"
+   ]
+  },
+  "step-alias-evidence.md": {
+   "path": "docs/parity/evidence/step-alias-evidence.md",
+   "sha256": "5ed3e433a0cd05103dee69aa4accb16725fa1b1f754442a20d7594219071bff9",
+   "sanitized": []
+  },
+  "step-contract-evidence.md": {
+   "path": "docs/parity/evidence/step-contract-evidence.md",
+   "sha256": "b1876209a7643ecc5d915a6736e928de913d985f36ae33ddcb2211f0d660e43c",
+   "sanitized": [
+    "/tmp/[^\\s`'\\\"]* -> <tmp>/ (2)"
+   ]
+  },
+  "step-parser-matrix-evidence.md": {
+   "path": "docs/parity/evidence/step-parser-matrix-evidence.md",
+   "sha256": "210b17699d29beaf73794de9762334f5d9731b4539fb7656d4332752dfc8ac49",
+   "sanitized": []
+  },
+  "struct-bdd-evidence.md": {
+   "path": "docs/parity/evidence/struct-bdd-evidence.md",
+   "sha256": "e0a971ca0201a7a717810b2f10bc72b859f643812b59913a9e4775dc817ddf56",
+   "sanitized": []
+  },
+  "struct-bdd-joined-examples-evidence.md": {
+   "path": "docs/parity/evidence/struct-bdd-joined-examples-evidence.md",
+   "sha256": "6eaf1bf926008741e0290d8bb080803d09c36f09a1e4e8e20bc1bdd511f44ac5",
+   "sanitized": [
+    "/tmp/[^\\s`'\\\"]* -> <tmp>/ (6)"
+   ]
+  },
+  "tag-after-background-evidence.md": {
+   "path": "docs/parity/evidence/tag-after-background-evidence.md",
+   "sha256": "48589953f6c4a0232ad59f9d2075241b2b4e5fca9f1c265d5e5f15a22391e623",
+   "sanitized": []
+  },
+  "tag-conversion-evidence.md": {
+   "path": "docs/parity/evidence/tag-conversion-evidence.md",
+   "sha256": "b9c218dddb3ff818e5ec0cadafa37e1bd1fbad867e6a9839ec606510061bc8cc",
+   "sanitized": []
+  },
+  "tag-expression-unit-evidence.md": {
+   "path": "docs/parity/evidence/tag-expression-unit-evidence.md",
+   "sha256": "49116f9667978c8ee9eb72de85f4e0bba20352277e36157884fa1e5fdae9e693",
+   "sanitized": []
+  },
+  "tag-filter-evidence.md": {
+   "path": "docs/parity/evidence/tag-filter-evidence.md",
+   "sha256": "24164f092d3264d0a70f706feeb01331b30066938eaa7be17da11ebb3d63e2dd",
+   "sanitized": []
+  },
+  "terminal-outline-evidence.md": {
+   "path": "docs/parity/evidence/terminal-outline-evidence.md",
+   "sha256": "5d1d17e8cc224e24b9453ba1591a49ae821ab5f46839e4d0fc4c3101d50b3b5d",
+   "sanitized": [
+    "/tmp/[^\\s`'\\\"]* -> <tmp>/ (2)"
+   ]
+  },
+  "tolerant-report-evidence.md": {
+   "path": "docs/parity/evidence/tolerant-report-evidence.md",
+   "sha256": "94e300eb12a7ec64bccda01d36fef309f7893ba83ca027118365067a885abfbb",
+   "sanitized": [
+    "/tmp/[^\\s`'\\\"]* -> <tmp>/ (7)"
+   ]
+  },
+  "wip-policy-evidence.md": {
+   "path": "docs/parity/evidence/wip-policy-evidence.md",
+   "sha256": "9f6f5aa47b73560e7bb3f9483211964f3403406e0c9b82865a1e2fb57ae38d31",
+   "sanitized": [
+    "/tmp/[^\\s`'\\\"]* -> <tmp>/ (13)"
+   ]
+  }
+ }
+}

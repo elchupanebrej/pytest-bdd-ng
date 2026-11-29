@@ -1,0 +1,5 @@
+# Сбор недостающих привязок и шагов
+
+Эталон `origin/refactoring` `fb5f16f`, `features/13 Code Generator/01 Code generation.feature.md`, сценарий Gather missing artifacts NDJSON. На установленном pure Python wheel `ad7335d4`, Python 3.11 / pytest 8.0, feature содержит явно привязанный сценарий с известным Given и отсутствующим Then и отдельный непривязанный сценарий. Команда pytest с `--cuke-no-autoload --cuke-gather-missing-steps --cuke-feature features/probe.feature tests/test_binding.py` вернула код 100 и два JSON-объекта: `missing_scenario_binding` для непривязанного сценария и `missing_step_definition` для отсутствующего Then привязанного сценария; оба содержат путь и строку. Тела шага и Python-теста не запускались; autouse fixture выполнила setup и teardown. Старый код 100 здесь наблюдается, но сохранение старых кодов пользователь не требовал.
+
+Это проверяет отдельно вызываемый режим сбора и не заменяет согласованный автоматический предварительный поиск перед обычным выполнением; отсутствующий шаг внутри непривязанного сценария в этой пробе не выведен как отдельный объект.

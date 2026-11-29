@@ -1,0 +1,3 @@
+# Некорректная таблица Examples
+
+Эталон: `origin/refactoring` `fb5f16f`, `features/03 Scenario/08 Outline/01 Runtime expansion.feature.md`. Установленный pure Python wheel `ad7335d4`, Python 3.13 / pytest 9: таблица из трёх колонок содержит вторую строку из двух ячеек. `pytest -q --cuke-autoload outline.feature` сообщает одну ошибку сбора с `FeatureConcreteParseError`, `inconsistent cell count within the table` и координатами (7:7). В traceback видна также неудачная попытка загрузки отсутствующей Go-библиотеки, после которой Python-парсер корректно обнаружил ошибку; native wheel не проверялся.

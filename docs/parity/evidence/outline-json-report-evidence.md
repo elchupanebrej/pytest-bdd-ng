@@ -1,0 +1,3 @@
+# Строки Scenario Outline в Cucumber JSON
+
+Эталон `origin/refactoring` `fb5f16f`, `features/07 Report/05 Cucumber JSON reporter.feature.md`, сценарий раздельных строк Examples. На установленном pure Python wheel `ad7335d4`, Python 3.11 / pytest 8.0 с необходимой зависимостью Pydantic: Gherkin Outline с двумя числовыми строками выполнен командой `pytest -q --cuke-autoload outline.feature --cuke-json=report.json --cuke-json-backend=native` — 2 passed, exit 0. Разбор `report.json` обнаружил один feature с двумя отдельными elements и подставленными шагами `12/5/7` и `5/4/1`, каждый статус passed. Это проверка native backend; она не распространяется на найденную потерю строк StructBDD.
