@@ -350,79 +350,123 @@
    "id": "US-4",
    "kind": "numbered user story with owner decision",
    "source": "#385 user story 4 + Out of Scope; product cuke_parser setting (inferred)",
-   "text": "User story 4: choose the Python or Go backend and use automatic fallback. The product selects the backend through the cuke_parser CLI/ini setting (auto|go|python). Out of Scope: old API, flag, return-code, and migration names need not match. An environment variable is an old interface name, so PYTEST_BDD_GHERKIN_BACKEND is intentionally not restored."
+   "text": "User story 4: choose the Python or Go backend and use automatic fallback. The product selects the backend through the cuke_parser CLI/ini setting (auto|go|python). Out of Scope: old API, flag, return-code, and migration names need not match. An environment variable is an old interface name, so PYTEST_BDD_GHERKIN_BACKEND is intentionally not restored.",
+   "covers": [
+    133
+   ]
   },
   {
    "id": "US-15",
    "kind": "numbered user story with owner decision",
    "source": "#385 user story 15 + Implementation Decisions (question number not preserved)",
-   "text": "User story 15: a Python stub for a missing step without requiring Node. Owner decision: the missing-step hint is a usable pytest-cuke Python stub by default; the original JavaScript snippets formatter is replaced, not restored."
+   "text": "User story 15: a Python stub for a missing step without requiring Node. Owner decision: the missing-step hint is a usable pytest-cuke Python stub by default; the original JavaScript snippets formatter is replaced, not restored.",
+   "covers": [
+    158,
+    159
+   ]
   },
   {
    "id": "US-27",
    "kind": "numbered user story with owner decision",
    "source": "#385 user story 27 + Out of Scope (question number not preserved)",
-   "text": "User story 27: ordinary tests run without Node and report what to install when a selected formatter lacks dependencies. Out of Scope: automatic Node/npm installation; the product must not install formatter packages on demand."
+   "text": "User story 27: ordinary tests run without Node and report what to install when a selected formatter lacks dependencies. Out of Scope: automatic Node/npm installation; the product must not install formatter packages on demand.",
+   "covers": [
+    129
+   ]
   },
   {
    "id": "89-92",
    "kind": "numbered decision range",
    "source": "harness parity-discussion.md, questions 89-92",
-   "text": "A manual binding path resolves from the configured root, or from pytest rootdir when none is set; a completely empty NDJSON stream is an error; an explicitly bound .feature.md without a Feature declaration is an error; one failing test does not by itself make the shared Allure stage broken, and real session-finish errors are surfaced."
+   "text": "A manual binding path resolves from the configured root, or from pytest rootdir when none is set; a completely empty NDJSON stream is an error; an explicitly bound .feature.md without a Feature declaration is an error; one failing test does not by itself make the shared Allure stage broken, and real session-finish errors are surfaced.",
+   "covers": [
+    169
+   ]
   },
   {
    "id": "93-94",
    "kind": "numbered decision range",
    "source": "harness parity-discussion.md, questions 93-94",
-   "text": "Manual binding uses the configured root, falling back to pytest rootdir. The full reproducible Messages audit with probe execution and coverage checks belongs to the product and may be invoked by the harness."
+   "text": "Manual binding uses the configured root, falling back to pytest rootdir. The full reproducible Messages audit with probe execution and coverage checks belongs to the product and may be invoked by the harness.",
+   "covers": [
+    219
+   ]
   },
   {
    "id": "99",
    "kind": "numbered decision",
    "source": "harness parity-discussion.md, question 99",
-   "text": "A .feature.md without a Feature declaration is an error both for an explicit binding and for automatic discovery."
+   "text": "A .feature.md without a Feature declaration is an error both for an explicit binding and for automatic discovery.",
+   "covers": [
+    199
+   ]
   },
   {
    "id": "105",
    "kind": "numbered decision",
    "source": "harness parity-discussion.md, question 105",
-   "text": "Every step marked @not_implemented is an error by default; skip mode is selected explicitly. A marked step must not succeed in error mode. The previous success-without-execution mode is not restored."
+   "text": "Every step marked @not_implemented is an error by default; skip mode is selected explicitly. A marked step must not succeed in error mode. The previous success-without-execution mode is not restored.",
+   "covers": [
+    188
+   ]
   },
   {
    "id": "106",
    "kind": "numbered decision",
    "source": "harness parity-discussion.md, question 106",
-   "text": "A plain .feature file without a Feature declaration is an error. An empty directory and a Feature header with no scenarios are separate cases."
+   "text": "A plain .feature file without a Feature declaration is an error. An empty directory and a Feature header with no scenarios are separate cases.",
+   "covers": [
+    199
+   ]
   },
   {
    "id": "107",
    "kind": "numbered decision",
    "source": "harness parity-discussion.md, question 107",
-   "text": "In error mode the body of a @not_implemented step is not executed and the scenario fails immediately with a clear error; in skip mode the body is also not executed."
+   "text": "In error mode the body of a @not_implemented step is not executed and the scenario fails immediately with a clear error; in skip mode the body is also not executed.",
+   "covers": [
+    188
+   ]
   },
   {
    "id": "109",
    "kind": "numbered decision",
    "source": "harness parity-discussion.md, question 109",
-   "text": "A scenario-local tolerant policy takes precedence over the global setting, including the CLI. An explicitly allowed error stays visible and the scenario may continue."
+   "text": "A scenario-local tolerant policy takes precedence over the global setting, including the CLI. An explicitly allowed error stays visible and the scenario may continue.",
+   "covers": [
+    189
+   ]
   },
   {
    "id": "119",
    "kind": "numbered decision",
    "source": "harness parity-discussion.md, question 119",
-   "text": "Allure compatibility is defined by the supported format and verified against real Allure 2/3; the old design schema is not a separate mandatory contract and is updated or replaced when it conflicts with actual compatibility."
+   "text": "Allure compatibility is defined by the supported format and verified against real Allure 2/3; the old design schema is not a separate mandatory contract and is updated or replaced when it conflicts with actual compatibility.",
+   "covers": [
+    175,
+    176,
+    177
+   ]
   },
   {
    "id": "121",
    "kind": "numbered decision",
    "source": "harness parity-discussion.md, owner change recorded with answer 121",
-   "text": "Source-code architecture evaluation, its prose descriptions, and the entity-to-score mapping belong to the Development Harness; they are stored there and updated on request. Architecture scores and score descriptions are not stored next to product sources."
+   "text": "Source-code architecture evaluation, its prose descriptions, and the entity-to-score mapping belong to the Development Harness; they are stored there and updated on request. Architecture scores and score descriptions are not stored next to product sources.",
+   "covers": [
+    211,
+    212
+   ]
   },
   {
    "id": "125",
    "kind": "numbered decision",
    "source": "harness parity-discussion.md, question 125",
-   "text": "The architecture mapping with scores and score descriptions is versioned in the private harness repository, not a separate score-history system; only current scores are authoritative."
+   "text": "The architecture mapping with scores and score descriptions is versioned in the private harness repository, not a separate score-history system; only current scores are authoritative.",
+   "covers": [
+    211,
+    212
+   ]
   }
  ],
  "rows": [
@@ -443,7 +487,11 @@
    "result": "1 passed",
    "note": "installed pure wheel; tutorial runs in its own pytest project",
    "evidence_file": "installed-tutorial-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/installed-tutorial-evidence.md",
+    "sha256": "d8389e8aabbd5b15be20de96d04a4178c7f967d6874a03a8f0dd5bc93f63f142"
+   }
   },
   {
    "id": 2,
@@ -462,7 +510,11 @@
    "result": "2 passed",
    "note": "",
    "evidence_file": "non-strict-gherkin-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/non-strict-gherkin-evidence.md",
+    "sha256": "92940032c17c076bbe858893248db9018f5b769b5ad6c666e50ced7bef00c8d7"
+   }
   },
   {
    "id": 3,
@@ -481,7 +533,11 @@
    "result": "1 passed, 3 deselected",
    "note": "",
    "evidence_file": "tag-conversion-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/tag-conversion-evidence.md",
+    "sha256": "b9c218dddb3ff818e5ec0cadafa37e1bd1fbad867e6a9839ec606510061bc8cc"
+   }
   },
   {
    "id": 4,
@@ -500,7 +556,11 @@
    "result": "1 passed",
    "note": "",
    "evidence_file": "markdown-execution-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/markdown-execution-evidence.md",
+    "sha256": "5dd1673cb8c6fde8d97da3cceb531e6439dd7ad57c0f433196733c0be0256fe7"
+   }
   },
   {
    "id": 5,
@@ -519,7 +579,11 @@
    "result": "1 passed",
    "note": "Portuguese keywords",
    "evidence_file": "localization-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/localization-evidence.md",
+    "sha256": "6729eb3fb0b448b1bf4c36c9f2f436d94d54ac7d754bade99d430dd270329f47"
+   }
   },
   {
    "id": 6,
@@ -538,7 +602,11 @@
    "result": "8 passed",
    "note": "rules and nested rules",
    "evidence_file": "rule-discovery-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/rule-discovery-evidence.md",
+    "sha256": "682944003c75eb789f7f387b585ef18fc0d91a6ed98cef51540bd708d63d3267"
+   }
   },
   {
    "id": 7,
@@ -557,7 +625,11 @@
    "result": "1 passed, 3 deselected",
    "note": "",
    "evidence_file": "feature-tag-matrix-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/feature-tag-matrix-evidence.md",
+    "sha256": "7bcc94ed752d69b21feb95536582d8fdccf869a6522bace1da97046be243669f"
+   }
   },
   {
    "id": 8,
@@ -576,7 +648,11 @@
    "result": "1 failed, 3 deselected",
    "note": "intentional failure",
    "evidence_file": "feature-tag-matrix-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/feature-tag-matrix-evidence.md",
+    "sha256": "7bcc94ed752d69b21feb95536582d8fdccf869a6522bace1da97046be243669f"
+   }
   },
   {
    "id": 9,
@@ -595,7 +671,11 @@
    "result": "1 passed, 1 failed, 2 deselected",
    "note": "intentional failure",
    "evidence_file": "feature-tag-matrix-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/feature-tag-matrix-evidence.md",
+    "sha256": "7bcc94ed752d69b21feb95536582d8fdccf869a6522bace1da97046be243669f"
+   }
   },
   {
    "id": 10,
@@ -614,7 +694,11 @@
    "result": "1 passed, 1 failed, 2 deselected",
    "note": "intentional failure",
    "evidence_file": "feature-tag-matrix-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/feature-tag-matrix-evidence.md",
+    "sha256": "7bcc94ed752d69b21feb95536582d8fdccf869a6522bace1da97046be243669f"
+   }
   },
   {
    "id": 11,
@@ -633,7 +717,11 @@
    "result": "1 passed, 1 failed, 2 deselected",
    "note": "intentional failure",
    "evidence_file": "feature-tag-matrix-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/feature-tag-matrix-evidence.md",
+    "sha256": "7bcc94ed752d69b21feb95536582d8fdccf869a6522bace1da97046be243669f"
+   }
   },
   {
    "id": 12,
@@ -652,7 +740,11 @@
    "result": "2 passed, 2 failed",
    "note": "feature tags select the four scenarios; failures are intentional",
    "evidence_file": "feature-tag-matrix-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/feature-tag-matrix-evidence.md",
+    "sha256": "7bcc94ed752d69b21feb95536582d8fdccf869a6522bace1da97046be243669f"
+   }
   },
   {
    "id": 13,
@@ -671,7 +763,11 @@
    "result": "1 passed",
    "note": "scenario description kept",
    "evidence_file": "description-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/description-evidence.md",
+    "sha256": "7755c0912be0d126848f9fad2481dce3857b32930e162b1da3bae4411f0b09fe"
+   }
   },
   {
    "id": 14,
@@ -690,7 +786,11 @@
    "result": "1 error",
    "note": "duplicate Feature rejected",
    "evidence_file": "duplicate-feature-declaration-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/duplicate-feature-declaration-evidence.md",
+    "sha256": "ab7403bf3167946a44a46beb0a36846bcfb53272102ff2df0f4fee4deb27ebb5"
+   }
   },
   {
    "id": 15,
@@ -709,7 +809,11 @@
    "result": "1 error",
    "note": "Feature without Scenario rejected",
    "evidence_file": "naked-steps-error-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/naked-steps-error-evidence.md",
+    "sha256": "f069c512b310436846332442159062a292fdf2ffb4c3d1b478e8ffc84ebb8231"
+   }
   },
   {
    "id": 16,
@@ -728,7 +832,11 @@
    "result": "1 passed; GET /remote.feature and /rows.csv",
    "note": "HTTP URL source and remote CSV Examples",
    "evidence_file": "http-named-scenario-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/http-named-scenario-evidence.md",
+    "sha256": "2eef050f3b48df4b811d8acfa9e0635faf45c3a5f465dd63e4efa9d51f3e9ae5"
+   }
   },
   {
    "id": 17,
@@ -747,7 +855,11 @@
    "result": "4 passed",
    "note": "scenario/scenarios decorator and registration forms",
    "evidence_file": "scenario-loader-forms-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/scenario-loader-forms-evidence.md",
+    "sha256": "eccec3dd36ec13436ff00bef61d82bdc4e49498623dc0d857d1b565832e71bda"
+   }
   },
   {
    "id": 18,
@@ -766,7 +878,11 @@
    "result": "4 passed",
    "note": "scenario/scenarios decorator and registration forms",
    "evidence_file": "scenario-loader-forms-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/scenario-loader-forms-evidence.md",
+    "sha256": "eccec3dd36ec13436ff00bef61d82bdc4e49498623dc0d857d1b565832e71bda"
+   }
   },
   {
    "id": 19,
@@ -785,7 +901,11 @@
    "result": "4 passed",
    "note": "scenario/scenarios decorator and registration forms",
    "evidence_file": "scenario-loader-forms-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/scenario-loader-forms-evidence.md",
+    "sha256": "eccec3dd36ec13436ff00bef61d82bdc4e49498623dc0d857d1b565832e71bda"
+   }
   },
   {
    "id": 20,
@@ -804,7 +924,11 @@
    "result": "4 passed",
    "note": "scenario/scenarios decorator and registration forms",
    "evidence_file": "scenario-loader-forms-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/scenario-loader-forms-evidence.md",
+    "sha256": "eccec3dd36ec13436ff00bef61d82bdc4e49498623dc0d857d1b565832e71bda"
+   }
   },
   {
    "id": 21,
@@ -855,7 +979,11 @@
    "result": "1 passed; GET /remote.feature and /rows.csv",
    "note": "inline features_base_url with HTTP source",
    "evidence_file": "http-named-scenario-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/http-named-scenario-evidence.md",
+    "sha256": "2eef050f3b48df4b811d8acfa9e0635faf45c3a5f465dd63e4efa9d51f3e9ae5"
+   }
   },
   {
    "id": 23,
@@ -874,7 +1002,11 @@
    "result": "6 single-scenario runs, all 1 passed, exit 0; broken links exit 2",
    "note": "",
    "evidence_file": "shortcut-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/shortcut-evidence.md",
+    "sha256": "5424b7e825471557c21037b12aa4c4a86af47ce0467bdf3a26bfbbffec67b2be"
+   }
   },
   {
    "id": 24,
@@ -893,7 +1025,11 @@
    "result": "6 single-scenario runs, all 1 passed, exit 0; broken links exit 2",
    "note": "",
    "evidence_file": "shortcut-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/shortcut-evidence.md",
+    "sha256": "5424b7e825471557c21037b12aa4c4a86af47ce0467bdf3a26bfbbffec67b2be"
+   }
   },
   {
    "id": 25,
@@ -912,7 +1048,11 @@
    "result": "6 single-scenario runs, all 1 passed, exit 0; broken links exit 2",
    "note": "",
    "evidence_file": "shortcut-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/shortcut-evidence.md",
+    "sha256": "5424b7e825471557c21037b12aa4c4a86af47ce0467bdf3a26bfbbffec67b2be"
+   }
   },
   {
    "id": 26,
@@ -932,12 +1072,9 @@
    "note": "Local consumer probe on the wheel built from 8ea8a5fd: an HTTP server serves application/x.struct_bdd+yaml and the test binds it with features_mimetype=Mimetype.struct_bdd_yaml and features_path_type='url'. The #406 contract feature covers only Mimetype.gherkin_plain, so this probe is the evidence for the StructBDD enum.",
    "evidence_file": "http-struct-mimetype-evidence.md",
    "evidence": {
-    "kind": "local-probe",
-    "sha": "8ea8a5fd5b48a25f9c8d395b388858fefa107676",
-    "wheel": "pytest_cuke-2.3.1-py3-none-any.whl",
-    "wheel_sha256": "9746d9afbd656698c48be18a3f5a4b5371a1ea8be3f3c0bdc51fe653dc437a8e",
-    "date": "2026-11-25",
-    "result": "1 passed, exit 0"
+    "kind": "receipt",
+    "path": "docs/parity/evidence/http-struct-mimetype-evidence.md",
+    "sha256": "7f7cf9a86578fac0f992f9236a8f53d701dfdf92d9745064e26b46eacf206978"
    }
   },
   {
@@ -989,7 +1126,11 @@
    "result": "1 passed; no feature collected",
    "note": "",
    "evidence_file": "autoload-default-root-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/autoload-default-root-evidence.md",
+    "sha256": "31c25d6143747555b5e32495f1848b130ed831fd5387507bb49f7a44b57e754d"
+   }
   },
   {
    "id": 29,
@@ -1008,7 +1149,11 @@
    "result": "2 passed (explicit binding + regular test); no autoload",
    "note": "",
    "evidence_file": "autoload-default-root-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/autoload-default-root-evidence.md",
+    "sha256": "31c25d6143747555b5e32495f1848b130ed831fd5387507bb49f7a44b57e754d"
+   }
   },
   {
    "id": 30,
@@ -1027,7 +1172,11 @@
    "result": "1 passed",
    "note": "features_base_dir='tests'",
    "evidence_file": "autoload-default-root-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/autoload-default-root-evidence.md",
+    "sha256": "31c25d6143747555b5e32495f1848b130ed831fd5387507bb49f7a44b57e754d"
+   }
   },
   {
    "id": 31,
@@ -1046,7 +1195,11 @@
    "result": "1 passed",
    "note": "features_base_dir='tests'",
    "evidence_file": "autoload-default-root-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/autoload-default-root-evidence.md",
+    "sha256": "31c25d6143747555b5e32495f1848b130ed831fd5387507bb49f7a44b57e754d"
+   }
   },
   {
    "id": 32,
@@ -1065,7 +1218,11 @@
    "result": "2 passed",
    "note": "pytest.ini sets testpaths and cuke_features_dir to tests",
    "evidence_file": "autoload-default-root-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/autoload-default-root-evidence.md",
+    "sha256": "31c25d6143747555b5e32495f1848b130ed831fd5387507bb49f7a44b57e754d"
+   }
   },
   {
    "id": 33,
@@ -1084,7 +1241,11 @@
    "result": "1 passed",
    "note": "CLI root overrides invalid ini root",
    "evidence_file": "autoload-default-root-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/autoload-default-root-evidence.md",
+    "sha256": "31c25d6143747555b5e32495f1848b130ed831fd5387507bb49f7a44b57e754d"
+   }
   },
   {
    "id": 34,
@@ -1103,7 +1264,11 @@
    "result": "2 passed",
    "note": "pytest.ini sets testpaths and cuke_features_dir to tests",
    "evidence_file": "autoload-default-root-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/autoload-default-root-evidence.md",
+    "sha256": "31c25d6143747555b5e32495f1848b130ed831fd5387507bb49f7a44b57e754d"
+   }
   },
   {
    "id": 35,
@@ -1122,7 +1287,11 @@
    "result": "3 passed",
    "note": "",
    "evidence_file": "batch-unit-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/batch-unit-evidence.md",
+    "sha256": "2c1189b160bc4bcd1985a288eed115a92985b99abee67af6e9662860267d7905"
+   }
   },
   {
    "id": 36,
@@ -1141,7 +1310,11 @@
    "result": "3 passed",
    "note": "",
    "evidence_file": "batch-unit-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/batch-unit-evidence.md",
+    "sha256": "2c1189b160bc4bcd1985a288eed115a92985b99abee67af6e9662860267d7905"
+   }
   },
   {
    "id": 37,
@@ -1160,7 +1333,11 @@
    "result": "3 passed",
    "note": "pytest.ini has cuke_disable_batch_collection=true",
    "evidence_file": "batch-unit-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/batch-unit-evidence.md",
+    "sha256": "2c1189b160bc4bcd1985a288eed115a92985b99abee67af6e9662860267d7905"
+   }
   },
   {
    "id": 38,
@@ -1179,7 +1356,11 @@
    "result": "3 passed",
    "note": "pytest.ini cuke_batch_mode=threshold, cuke_batch_threshold=1",
    "evidence_file": "batch-unit-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/batch-unit-evidence.md",
+    "sha256": "2c1189b160bc4bcd1985a288eed115a92985b99abee67af6e9662860267d7905"
+   }
   },
   {
    "id": 39,
@@ -1198,7 +1379,11 @@
    "result": "1 passed",
    "note": "explicit @scenario binding with batch off",
    "evidence_file": "batch-unit-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/batch-unit-evidence.md",
+    "sha256": "2c1189b160bc4bcd1985a288eed115a92985b99abee67af6e9662860267d7905"
+   }
   },
   {
    "id": 40,
@@ -1217,7 +1402,11 @@
    "result": "2 passed",
    "note": "explicit binding and pytest fixture in a step",
    "evidence_file": "fixture-flow-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/fixture-flow-evidence.md",
+    "sha256": "f8fb01e1e7bca5b8cf6214ef86c88f7d4ca1a18ce5d2d6cd3c37aaf13c21d24a"
+   }
   },
   {
    "id": 41,
@@ -1236,7 +1425,11 @@
    "result": "1 skipped",
    "note": "missing bound scenario is skipped",
    "evidence_file": "missing-scenario-binding-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/missing-scenario-binding-evidence.md",
+    "sha256": "d081c818699c9d73402b83a90d995061cb4f6001ae76adeb9dc74cab4dbdb822"
+   }
   },
   {
    "id": 42,
@@ -1255,7 +1448,11 @@
    "result": "1 passed, 3 deselected",
    "note": "",
    "evidence_file": "scenario-tag-rule-matrix-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/scenario-tag-rule-matrix-evidence.md",
+    "sha256": "ea7f5f1e02700c4953735eb78d0be9b724afad59ff2ffd267644cad74db7ef3f"
+   }
   },
   {
    "id": 43,
@@ -1274,7 +1471,11 @@
    "result": "1 failed, 3 deselected",
    "note": "intentional failure",
    "evidence_file": "scenario-tag-rule-matrix-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/scenario-tag-rule-matrix-evidence.md",
+    "sha256": "ea7f5f1e02700c4953735eb78d0be9b724afad59ff2ffd267644cad74db7ef3f"
+   }
   },
   {
    "id": 44,
@@ -1293,7 +1494,11 @@
    "result": "1 passed, 1 failed, 2 deselected",
    "note": "intentional failure",
    "evidence_file": "scenario-tag-rule-matrix-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/scenario-tag-rule-matrix-evidence.md",
+    "sha256": "ea7f5f1e02700c4953735eb78d0be9b724afad59ff2ffd267644cad74db7ef3f"
+   }
   },
   {
    "id": 45,
@@ -1312,7 +1517,11 @@
    "result": "1 passed, 1 failed, 2 deselected",
    "note": "intentional failure",
    "evidence_file": "scenario-tag-rule-matrix-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/scenario-tag-rule-matrix-evidence.md",
+    "sha256": "ea7f5f1e02700c4953735eb78d0be9b724afad59ff2ffd267644cad74db7ef3f"
+   }
   },
   {
    "id": 46,
@@ -1331,7 +1540,11 @@
    "result": "1 passed, 1 failed, 2 deselected",
    "note": "intentional failure",
    "evidence_file": "scenario-tag-rule-matrix-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/scenario-tag-rule-matrix-evidence.md",
+    "sha256": "ea7f5f1e02700c4953735eb78d0be9b724afad59ff2ffd267644cad74db7ef3f"
+   }
   },
   {
    "id": 47,
@@ -1350,7 +1563,11 @@
    "result": "2 passed, 2 failed",
    "note": "intentional failures",
    "evidence_file": "scenario-tag-rule-matrix-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/scenario-tag-rule-matrix-evidence.md",
+    "sha256": "ea7f5f1e02700c4953735eb78d0be9b724afad59ff2ffd267644cad74db7ef3f"
+   }
   },
   {
    "id": 48,
@@ -1369,7 +1586,11 @@
    "result": "1 passed",
    "note": "scenario description kept",
    "evidence_file": "description-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/description-evidence.md",
+    "sha256": "7755c0912be0d126848f9fad2481dce3857b32930e162b1da3bae4411f0b09fe"
+   }
   },
   {
    "id": 49,
@@ -1388,7 +1609,11 @@
    "result": "2 passed, 1 deselected",
    "note": "",
    "evidence_file": "tag-filter-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/tag-filter-evidence.md",
+    "sha256": "24164f092d3264d0a70f706feeb01331b30066938eaa7be17da11ebb3d63e2dd"
+   }
   },
   {
    "id": 50,
@@ -1407,7 +1632,11 @@
    "result": "1 passed, 1 deselected",
    "note": "tag still selects after a Background",
    "evidence_file": "tag-after-background-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/tag-after-background-evidence.md",
+    "sha256": "48589953f6c4a0232ad59f9d2075241b2b4e5fca9f1c265d5e5f15a22391e623"
+   }
   },
   {
    "id": 51,
@@ -1426,7 +1655,11 @@
    "result": "1 passed",
    "note": "one function, two aliases",
    "evidence_file": "step-alias-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/step-alias-evidence.md",
+    "sha256": "5ed3e433a0cd05103dee69aa4accb16725fa1b1f754442a20d7594219071bff9"
+   }
   },
   {
    "id": 52,
@@ -1445,7 +1678,11 @@
    "result": "4 passed",
    "note": "scenario/scenarios decorator and registration forms",
    "evidence_file": "scenario-loader-forms-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/scenario-loader-forms-evidence.md",
+    "sha256": "eccec3dd36ec13436ff00bef61d82bdc4e49498623dc0d857d1b565832e71bda"
+   }
   },
   {
    "id": 53,
@@ -1464,7 +1701,11 @@
    "result": "1 skipped",
    "note": "scenarios() with no files is skipped",
    "evidence_file": "missing-scenario-binding-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/missing-scenario-binding-evidence.md",
+    "sha256": "d081c818699c9d73402b83a90d995061cb4f6001ae76adeb9dc74cab4dbdb822"
+   }
   },
   {
    "id": 54,
@@ -1483,7 +1724,11 @@
    "result": "2 passed",
    "note": "",
    "evidence_file": "background-order-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/background-order-evidence.md",
+    "sha256": "bc6f17fe018e387a18eb94e7c2fe8b8b5bac9c049f1f5999031f18e094f48b27"
+   }
   },
   {
    "id": 55,
@@ -1502,7 +1747,11 @@
    "result": "2 passed",
    "note": "",
    "evidence_file": "outline-pytest-parameters-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/outline-pytest-parameters-evidence.md",
+    "sha256": "af09c2d1e990790e97bfdf8681144cc6446ce84818595c77ff0b7314a9c1bc4f"
+   }
   },
   {
    "id": 56,
@@ -1521,7 +1770,11 @@
    "result": "1 error",
    "note": "invalid Examples table rejected",
    "evidence_file": "invalid-outline-table-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/invalid-outline-table-evidence.md",
+    "sha256": "3262a4941d29f3d5d69f3040b4740ccba22a15789bbb66d7c812b33ba8905b42"
+   }
   },
   {
    "id": 57,
@@ -1540,7 +1793,11 @@
    "result": "1 passed, 3 deselected",
    "note": "",
    "evidence_file": "examples-tag-matrix-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/examples-tag-matrix-evidence.md",
+    "sha256": "b52b4b5d31b03a046e3814d2b9b50f8f1477acef0a929d751c7b2b61e4aff4c5"
+   }
   },
   {
    "id": 58,
@@ -1559,7 +1816,11 @@
    "result": "2 passed, 2 failed",
    "note": "intentional failures",
    "evidence_file": "examples-tag-matrix-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/examples-tag-matrix-evidence.md",
+    "sha256": "b52b4b5d31b03a046e3814d2b9b50f8f1477acef0a929d751c7b2b61e4aff4c5"
+   }
   },
   {
    "id": 59,
@@ -1578,7 +1839,11 @@
    "result": "1 passed, 1 failed, 2 deselected",
    "note": "intentional failure",
    "evidence_file": "examples-tag-matrix-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/examples-tag-matrix-evidence.md",
+    "sha256": "b52b4b5d31b03a046e3814d2b9b50f8f1477acef0a929d751c7b2b61e4aff4c5"
+   }
   },
   {
    "id": 60,
@@ -1597,7 +1862,11 @@
    "result": "1 passed, 1 failed, 2 deselected",
    "note": "intentional failure",
    "evidence_file": "examples-tag-matrix-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/examples-tag-matrix-evidence.md",
+    "sha256": "b52b4b5d31b03a046e3814d2b9b50f8f1477acef0a929d751c7b2b61e4aff4c5"
+   }
   },
   {
    "id": 61,
@@ -1616,7 +1885,11 @@
    "result": "1 passed, 1 failed, 2 deselected",
    "note": "intentional failure",
    "evidence_file": "examples-tag-matrix-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/examples-tag-matrix-evidence.md",
+    "sha256": "b52b4b5d31b03a046e3814d2b9b50f8f1477acef0a929d751c7b2b61e4aff4c5"
+   }
   },
   {
    "id": 62,
@@ -1635,7 +1908,11 @@
    "result": "2 passed, 2 failed",
    "note": "intentional failures",
    "evidence_file": "examples-tag-matrix-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/examples-tag-matrix-evidence.md",
+    "sha256": "b52b4b5d31b03a046e3814d2b9b50f8f1477acef0a929d751c7b2b61e4aff4c5"
+   }
   },
   {
    "id": 63,
@@ -1654,7 +1931,11 @@
    "result": "2 passed",
    "note": "",
    "evidence_file": "examples-tag-filter-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/examples-tag-filter-evidence.md",
+    "sha256": "22b943a1300b5c6764fe71e3683ec7a7f49580449d1abd26053e96740ab99454"
+   }
   },
   {
    "id": 64,
@@ -1673,7 +1954,11 @@
    "result": "1 passed, 1 deselected",
    "note": "",
    "evidence_file": "examples-tag-filter-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/examples-tag-filter-evidence.md",
+    "sha256": "22b943a1300b5c6764fe71e3683ec7a7f49580449d1abd26053e96740ab99454"
+   }
   },
   {
    "id": 65,
@@ -1692,7 +1977,11 @@
    "result": "2 deselected",
    "note": "no selection",
    "evidence_file": "examples-tag-filter-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/examples-tag-filter-evidence.md",
+    "sha256": "22b943a1300b5c6764fe71e3683ec7a7f49580449d1abd26053e96740ab99454"
+   }
   },
   {
    "id": 66,
@@ -1711,7 +2000,11 @@
    "result": "1 passed, 1 deselected",
    "note": "",
    "evidence_file": "examples-tag-filter-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/examples-tag-filter-evidence.md",
+    "sha256": "22b943a1300b5c6764fe71e3683ec7a7f49580449d1abd26053e96740ab99454"
+   }
   },
   {
    "id": 67,
@@ -1730,7 +2023,11 @@
    "result": "2 tests collected",
    "note": "",
    "evidence_file": "examples-tag-filter-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/examples-tag-filter-evidence.md",
+    "sha256": "22b943a1300b5c6764fe71e3683ec7a7f49580449d1abd26053e96740ab99454"
+   }
   },
   {
    "id": 68,
@@ -1749,7 +2046,11 @@
    "result": "1/2 tests collected (1 deselected)",
    "note": "",
    "evidence_file": "examples-tag-filter-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/examples-tag-filter-evidence.md",
+    "sha256": "22b943a1300b5c6764fe71e3683ec7a7f49580449d1abd26053e96740ab99454"
+   }
   },
   {
    "id": 69,
@@ -1768,7 +2069,11 @@
    "result": "no tests collected (2 deselected)",
    "note": "",
    "evidence_file": "examples-tag-filter-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/examples-tag-filter-evidence.md",
+    "sha256": "22b943a1300b5c6764fe71e3683ec7a7f49580449d1abd26053e96740ab99454"
+   }
   },
   {
    "id": 70,
@@ -1787,7 +2092,11 @@
    "result": "1/2 tests collected (1 deselected)",
    "note": "",
    "evidence_file": "examples-tag-filter-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/examples-tag-filter-evidence.md",
+    "sha256": "22b943a1300b5c6764fe71e3683ec7a7f49580449d1abd26053e96740ab99454"
+   }
   },
   {
    "id": 71,
@@ -1806,7 +2115,11 @@
    "result": "1 passed",
    "note": "",
    "evidence_file": "outline-empty-values-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/outline-empty-values-evidence.md",
+    "sha256": "50ab74429b352719ae24599053ae2f8916e3ae0be6c0bb3ea8500563cd190849"
+   }
   },
   {
    "id": 72,
@@ -1825,7 +2138,11 @@
    "result": "2 passed",
    "note": "DocString.content and DataTable.raw",
    "evidence_file": "installed-step-data-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/installed-step-data-evidence.md",
+    "sha256": "eb8aa488a112dc9ed1cf3b61241b6896fd0c26c6d68c5c3672ce60e6f528ba47"
+   }
   },
   {
    "id": 73,
@@ -1844,7 +2161,11 @@
    "result": "2 passed",
    "note": "DocString.content and DataTable.raw",
    "evidence_file": "installed-step-data-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/installed-step-data-evidence.md",
+    "sha256": "eb8aa488a112dc9ed1cf3b61241b6896fd0c26c6d68c5c3672ce60e6f528ba47"
+   }
   },
   {
    "id": 74,
@@ -1863,7 +2184,11 @@
    "result": "1 passed",
    "note": "keyword-specific decorators",
    "evidence_file": "liberal-steps-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/liberal-steps-evidence.md",
+    "sha256": "72efabe3ec25012aed1a525b6c888c6216fa4c549f4d123dc455adae8b9a5797"
+   }
   },
   {
    "id": 75,
@@ -1882,7 +2207,11 @@
    "result": "1 passed",
    "note": "aliased decorators",
    "evidence_file": "liberal-steps-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/liberal-steps-evidence.md",
+    "sha256": "72efabe3ec25012aed1a525b6c888c6216fa4c549f4d123dc455adae8b9a5797"
+   }
   },
   {
    "id": 76,
@@ -1901,7 +2230,11 @@
    "result": "1 passed",
    "note": "local liberal=True",
    "evidence_file": "liberal-steps-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/liberal-steps-evidence.md",
+    "sha256": "72efabe3ec25012aed1a525b6c888c6216fa4c549f4d123dc455adae8b9a5797"
+   }
   },
   {
    "id": 77,
@@ -1920,7 +2253,11 @@
    "result": "1 passed",
    "note": "global liberal CLI flag",
    "evidence_file": "liberal-steps-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/liberal-steps-evidence.md",
+    "sha256": "72efabe3ec25012aed1a525b6c888c6216fa4c549f4d123dc455adae8b9a5797"
+   }
   },
   {
    "id": 78,
@@ -1939,7 +2276,11 @@
    "result": "1 failed; Python snippet for the missing step",
    "note": "#385 adds the Python snippet; failure is clear",
    "evidence_file": "missing-steps-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/missing-steps-evidence.md",
+    "sha256": "9115691e1c17ba0159d88cbb3f310a98283c4ccc878050da4355af777ff824b8"
+   }
   },
   {
    "id": 79,
@@ -1958,7 +2299,11 @@
    "result": "1 passed",
    "note": "one function, two aliases",
    "evidence_file": "step-alias-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/step-alias-evidence.md",
+    "sha256": "5ed3e433a0cd05103dee69aa4accb16725fa1b1f754442a20d7594219071bff9"
+   }
   },
   {
    "id": 80,
@@ -1977,7 +2322,11 @@
    "result": "1 passed",
    "note": "generic @step for an unknown first keyword",
    "evidence_file": "generic-first-step-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/generic-first-step-evidence.md",
+    "sha256": "fac4ac840f9e99e03df38adfd84667e4d5505fd8bd3ed4158ea19cd8b6001faa"
+   }
   },
   {
    "id": 81,
@@ -1996,7 +2345,11 @@
    "result": "2 passed",
    "note": "explicit binding and pytest fixture in a step",
    "evidence_file": "fixture-flow-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/fixture-flow-evidence.md",
+    "sha256": "f8fb01e1e7bca5b8cf6214ef86c88f7d4ca1a18ce5d2d6cd3c37aaf13c21d24a"
+   }
   },
   {
    "id": 82,
@@ -2015,7 +2368,11 @@
    "result": "2 passed",
    "note": "single fixture injection",
    "evidence_file": "step-contract-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/step-contract-evidence.md",
+    "sha256": "b1876209a7643ecc5d915a6736e928de913d985f36ae33ddcb2211f0d660e43c"
+   }
   },
   {
    "id": 83,
@@ -2034,7 +2391,11 @@
    "result": "2 passed",
    "note": "multiple fixtures injection",
    "evidence_file": "step-contract-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/step-contract-evidence.md",
+    "sha256": "b1876209a7643ecc5d915a6736e928de913d985f36ae33ddcb2211f0d660e43c"
+   }
   },
   {
    "id": 84,
@@ -2053,7 +2414,11 @@
    "result": "1 passed",
    "note": "non-anonymous groups",
    "evidence_file": "anonymous-parameter-conversion-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/anonymous-parameter-conversion-evidence.md",
+    "sha256": "5d64879a30cf02e15b3ca1fbe8a459a1100553d619364916f0c99b53e389dd66"
+   }
   },
   {
    "id": 85,
@@ -2072,7 +2437,11 @@
    "result": "1 passed",
    "note": "anonymous groups with named mapping",
    "evidence_file": "anonymous-parameter-conversion-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/anonymous-parameter-conversion-evidence.md",
+    "sha256": "5d64879a30cf02e15b3ca1fbe8a459a1100553d619364916f0c99b53e389dd66"
+   }
   },
   {
    "id": 86,
@@ -2091,7 +2460,11 @@
    "result": "1 passed",
    "note": "Cucumber Expressions conversion",
    "evidence_file": "anonymous-parameter-conversion-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/anonymous-parameter-conversion-evidence.md",
+    "sha256": "5d64879a30cf02e15b3ca1fbe8a459a1100553d619364916f0c99b53e389dd66"
+   }
   },
   {
    "id": 87,
@@ -2110,7 +2483,11 @@
    "result": "3 passed",
    "note": "custom parser, defaults, generator cleanup",
    "evidence_file": "step-contract-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/step-contract-evidence.md",
+    "sha256": "b1876209a7643ecc5d915a6736e928de913d985f36ae33ddcb2211f0d660e43c"
+   }
   },
   {
    "id": 88,
@@ -2129,7 +2506,11 @@
    "result": "3 passed",
    "note": "parameters injected as fixtures by default",
    "evidence_file": "parameter-injection-isolation-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/parameter-injection-isolation-evidence.md",
+    "sha256": "8b706a21524cec2e7832268b14446b4f1a82607bb77b60e0ebe15fcdca3fdbba"
+   }
   },
   {
    "id": 89,
@@ -2148,7 +2529,11 @@
    "result": "2 passed",
    "note": "injection disabled",
    "evidence_file": "parameter-injection-isolation-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/parameter-injection-isolation-evidence.md",
+    "sha256": "8b706a21524cec2e7832268b14446b4f1a82607bb77b60e0ebe15fcdca3fdbba"
+   }
   },
   {
    "id": 90,
@@ -2167,7 +2552,11 @@
    "result": "2 passed",
    "note": "renamed injection",
    "evidence_file": "parameter-injection-isolation-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/parameter-injection-isolation-evidence.md",
+    "sha256": "8b706a21524cec2e7832268b14446b4f1a82607bb77b60e0ebe15fcdca3fdbba"
+   }
   },
   {
    "id": 91,
@@ -2186,7 +2575,11 @@
    "result": "2 passed",
    "note": "only allowed parameters",
    "evidence_file": "parameter-injection-isolation-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/parameter-injection-isolation-evidence.md",
+    "sha256": "8b706a21524cec2e7832268b14446b4f1a82607bb77b60e0ebe15fcdca3fdbba"
+   }
   },
   {
    "id": 92,
@@ -2205,7 +2598,11 @@
    "result": "1 passed",
    "note": "heuristic parser",
    "evidence_file": "step-parser-matrix-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/step-parser-matrix-evidence.md",
+    "sha256": "210b17699d29beaf73794de9762334f5d9731b4539fb7656d4332752dfc8ac49"
+   }
   },
   {
    "id": 93,
@@ -2224,7 +2621,11 @@
    "result": "1 passed",
    "note": "parse",
    "evidence_file": "step-parser-matrix-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/step-parser-matrix-evidence.md",
+    "sha256": "210b17699d29beaf73794de9762334f5d9731b4539fb7656d4332752dfc8ac49"
+   }
   },
   {
    "id": 94,
@@ -2243,7 +2644,11 @@
    "result": "1 passed",
    "note": "cfparse",
    "evidence_file": "step-parser-matrix-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/step-parser-matrix-evidence.md",
+    "sha256": "210b17699d29beaf73794de9762334f5d9731b4539fb7656d4332752dfc8ac49"
+   }
   },
   {
    "id": 95,
@@ -2262,7 +2667,11 @@
    "result": "1 passed",
    "note": "cucumber-expressions",
    "evidence_file": "step-parser-matrix-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/step-parser-matrix-evidence.md",
+    "sha256": "210b17699d29beaf73794de9762334f5d9731b4539fb7656d4332752dfc8ac49"
+   }
   },
   {
    "id": 96,
@@ -2281,7 +2690,11 @@
    "result": "1 passed",
    "note": "cucumber regular expression",
    "evidence_file": "step-parser-matrix-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/step-parser-matrix-evidence.md",
+    "sha256": "210b17699d29beaf73794de9762334f5d9731b4539fb7656d4332752dfc8ac49"
+   }
   },
   {
    "id": 97,
@@ -2300,7 +2713,11 @@
    "result": "1 passed",
    "note": "regular expressions",
    "evidence_file": "step-parser-matrix-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/step-parser-matrix-evidence.md",
+    "sha256": "210b17699d29beaf73794de9762334f5d9731b4539fb7656d4332752dfc8ac49"
+   }
   },
   {
    "id": 98,
@@ -2319,7 +2736,11 @@
    "result": "3 passed",
    "note": "custom parser, defaults, generator cleanup",
    "evidence_file": "step-contract-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/step-contract-evidence.md",
+    "sha256": "b1876209a7643ecc5d915a6736e928de913d985f36ae33ddcb2211f0d660e43c"
+   }
   },
   {
    "id": 99,
@@ -2338,7 +2759,11 @@
    "result": "8 passed",
    "note": "yaml/yml/bdd/json/json5/hjson/hocon/toml",
    "evidence_file": "struct-bdd-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/struct-bdd-evidence.md",
+    "sha256": "e0a971ca0201a7a717810b2f10bc72b859f643812b59913a9e4775dc817ddf56"
+   }
   },
   {
    "id": 100,
@@ -2357,7 +2782,11 @@
    "result": "4 passed; DEDUPE_COUNTS 4 4",
    "note": "joined 2x2 tables execute all four combinations",
    "evidence_file": "struct-bdd-joined-examples-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/struct-bdd-joined-examples-evidence.md",
+    "sha256": "6eaf1bf926008741e0290d8bb080803d09c36f09a1e4e8e20bc1bdd511f44ac5"
+   }
   },
   {
    "id": 101,
@@ -2376,7 +2805,11 @@
    "result": "8 passed",
    "note": "yaml/yml/bdd/json/json5/hjson/hocon/toml",
    "evidence_file": "struct-bdd-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/struct-bdd-evidence.md",
+    "sha256": "e0a971ca0201a7a717810b2f10bc72b859f643812b59913a9e4775dc817ddf56"
+   }
   },
   {
    "id": 102,
@@ -2395,7 +2828,11 @@
    "result": "8 passed",
    "note": "yaml/yml/bdd/json/json5/hjson/hocon/toml",
    "evidence_file": "struct-bdd-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/struct-bdd-evidence.md",
+    "sha256": "e0a971ca0201a7a717810b2f10bc72b859f643812b59913a9e4775dc817ddf56"
+   }
   },
   {
    "id": 103,
@@ -2414,7 +2851,11 @@
    "result": "1 error",
    "note": "malformed StructBDD is a collection error",
    "evidence_file": "struct-bdd-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/struct-bdd-evidence.md",
+    "sha256": "e0a971ca0201a7a717810b2f10bc72b859f643812b59913a9e4775dc817ddf56"
+   }
   },
   {
    "id": 104,
@@ -2433,7 +2874,11 @@
    "result": "5 passed",
    "note": "PyPy 3.12.15; includes optional-dependency diagnostics",
    "evidence_file": "struct-bdd-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/struct-bdd-evidence.md",
+    "sha256": "e0a971ca0201a7a717810b2f10bc72b859f643812b59913a9e4775dc817ddf56"
+   }
   },
   {
    "id": 105,
@@ -2452,7 +2897,11 @@
    "result": "8 passed",
    "note": "minimal StructBDD documents exercise Node/Table/Step defaults",
    "evidence_file": "struct-bdd-joined-examples-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/struct-bdd-joined-examples-evidence.md",
+    "sha256": "6eaf1bf926008741e0290d8bb080803d09c36f09a1e4e8e20bc1bdd511f44ac5"
+   }
   },
   {
    "id": 106,
@@ -2471,7 +2920,11 @@
    "result": "4 passed; DEDUPE_COUNTS 4 4",
    "note": "joined 2x2 tables execute all four combinations",
    "evidence_file": "struct-bdd-joined-examples-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/struct-bdd-joined-examples-evidence.md",
+    "sha256": "6eaf1bf926008741e0290d8bb080803d09c36f09a1e4e8e20bc1bdd511f44ac5"
+   }
   },
   {
    "id": 107,
@@ -2490,7 +2943,11 @@
    "result": "3 passed; DEDUPE_COUNTS 3 3",
    "note": "nested alternative routes",
    "evidence_file": "struct-bdd-joined-examples-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/struct-bdd-joined-examples-evidence.md",
+    "sha256": "6eaf1bf926008741e0290d8bb080803d09c36f09a1e4e8e20bc1bdd511f44ac5"
+   }
   },
   {
    "id": 108,
@@ -2573,7 +3030,11 @@
    "result": "1 failed, 1 passed, 1 skipped; 42 envelopes",
    "note": "intentional failure",
    "evidence_file": "incomplete-allure-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/incomplete-allure-evidence.md",
+    "sha256": "07a50492948af5e71089650880bdf76dcdca4ff51394c26832755a9cdce4fbaa"
+   }
   },
   {
    "id": 111,
@@ -2592,7 +3053,11 @@
    "result": "1 failed, 1 passed, 1 skipped; 933 KB HTML",
    "note": "intentional failure",
    "evidence_file": "cucumber-html-browser-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/cucumber-html-browser-evidence.md",
+    "sha256": "ef26e8804383b38a09486f7c79737907e485a996f286d66d3533998787624de2"
+   }
   },
   {
    "id": 112,
@@ -2611,7 +3076,11 @@
    "result": "1 passed",
    "note": "Point converter and Alien parameter visible",
    "evidence_file": "complex-parameters-report-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/complex-parameters-report-evidence.md",
+    "sha256": "d8e773a478b98892310002ceb73dff0da7a9c1406760004da126f4666b8b9ff4"
+   }
   },
   {
    "id": 113,
@@ -2630,7 +3099,11 @@
    "result": "2 passed, 2 failed; 4 result JSON with names, statuses and steps",
    "note": "intentional failures",
    "evidence_file": "report-outcomes-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/report-outcomes-evidence.md",
+    "sha256": "6a5c767ca9e5f36f77e0208a8cf1273d2c6ea760e12608b5beb0527419545968"
+   }
   },
   {
    "id": 114,
@@ -2649,7 +3122,11 @@
    "result": "2 passed, 2 failed; 4 result JSON with names, statuses and steps",
    "note": "intentional failures",
    "evidence_file": "incomplete-allure-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/incomplete-allure-evidence.md",
+    "sha256": "07a50492948af5e71089650880bdf76dcdca4ff51394c26832755a9cdce4fbaa"
+   }
   },
   {
    "id": 115,
@@ -2668,7 +3145,11 @@
    "result": "1 failed, 1 passed, 1 skipped",
    "note": "mixed outcomes; intentional failure",
    "evidence_file": "report-outcomes-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/report-outcomes-evidence.md",
+    "sha256": "6a5c767ca9e5f36f77e0208a8cf1273d2c6ea760e12608b5beb0527419545968"
+   }
   },
   {
    "id": 116,
@@ -2687,7 +3168,11 @@
    "result": "2 passed; JSON has two separate elements with substituted steps",
    "note": "",
    "evidence_file": "outline-json-report-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/outline-json-report-evidence.md",
+    "sha256": "867d7a7c7b9e43bdaae0095bfa98f4537c836c74bc4a59f94c06dcc600f0eef8"
+   }
   },
   {
    "id": 117,
@@ -2706,7 +3191,11 @@
    "result": "1 passed, 1 skipped; skipped-by-tag status in JSON",
    "note": "",
    "evidence_file": "report-outcomes-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/report-outcomes-evidence.md",
+    "sha256": "6a5c767ca9e5f36f77e0208a8cf1273d2c6ea760e12608b5beb0527419545968"
+   }
   },
   {
    "id": 118,
@@ -2725,7 +3214,11 @@
    "result": "1 failed, 1 passed, 1 skipped",
    "note": "mixed outcomes; intentional failure",
    "evidence_file": "report-outcomes-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/report-outcomes-evidence.md",
+    "sha256": "6a5c767ca9e5f36f77e0208a8cf1273d2c6ea760e12608b5beb0527419545968"
+   }
   },
   {
    "id": 119,
@@ -2744,7 +3237,11 @@
    "result": "2 passed, 2 failed; 4 result JSON with names, statuses and steps",
    "note": "intentional failures",
    "evidence_file": "allure-full-surface-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/allure-full-surface-evidence.md",
+    "sha256": "6c4ef588fcd108f3ba2c381d6aa7386996878e0bd0f9e419b5e38dcd344f2a63"
+   }
   },
   {
    "id": 120,
@@ -2763,7 +3260,11 @@
    "result": "2 passed, 2 failed; 4 result JSON with names, statuses and steps",
    "note": "intentional failures",
    "evidence_file": "allure-full-surface-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/allure-full-surface-evidence.md",
+    "sha256": "6c4ef588fcd108f3ba2c381d6aa7386996878e0bd0f9e419b5e38dcd344f2a63"
+   }
   },
   {
    "id": 121,
@@ -2782,7 +3283,11 @@
    "result": "1 failed, 1 passed, 1 skipped; one HTML with gw0/gw1 stages",
    "note": "intentional failure",
    "evidence_file": "cucumber-html-browser-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/cucumber-html-browser-evidence.md",
+    "sha256": "ef26e8804383b38a09486f7c79737907e485a996f286d66d3533998787624de2"
+   }
   },
   {
    "id": 122,
@@ -2814,6 +3319,13 @@
     "outcome": "passed",
     "result": "cell passed: 6 selected, 6 passed",
     "scenario": "test_remote_xdist_report_preserves_worker_contract[complete/worker-interrupted]"
+   },
+   "superseded_by": {
+    "run": "45279198666",
+    "attempt": 2,
+    "job": "Remote xdist acceptance (remote-socket)",
+    "receipt": "remote-reporting-evidence.md",
+    "reason": "the receipt records that the socket scenario was not executed on the audited revision"
    }
   },
   {
@@ -2846,6 +3358,13 @@
     "outcome": "passed",
     "result": "cell passed: 6 selected, 6 passed",
     "scenario": "test_remote_xdist_report_preserves_worker_contract[complete/worker-interrupted]"
+   },
+   "superseded_by": {
+    "run": "45279198666",
+    "attempt": 2,
+    "job": "Remote xdist acceptance (remote-via)",
+    "receipt": "remote-reporting-evidence.md",
+    "reason": "the receipt records that the relay scenario was not executed on the audited revision"
    }
   },
   {
@@ -2878,6 +3397,13 @@
     "outcome": "passed",
     "result": "cell passed: 6 selected, 6 passed",
     "scenario": "test_remote_xdist_report_preserves_worker_contract[complete/worker-interrupted]"
+   },
+   "superseded_by": {
+    "run": "45279198666",
+    "attempt": 2,
+    "job": "Remote xdist acceptance (remote-ssh)",
+    "receipt": "remote-reporting-evidence.md",
+    "reason": "the receipt records that the SSH scenario was not executed on the audited revision"
    }
   },
   {
@@ -2897,7 +3423,11 @@
    "result": "1 failed, 1 passed, 1 skipped; 3 scenarios, duration",
    "note": "intentional failure",
    "evidence_file": "installed-examples-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/installed-examples-evidence.md",
+    "sha256": "760eef9a37d5dfd405baaff5f3a344d561f3289be8d9f58b9c4078f5eaddaa00"
+   }
   },
   {
    "id": 126,
@@ -2916,7 +3446,11 @@
    "result": "1 failed, 1 passed, 1 skipped; tests=3 failures=1",
    "note": "valid XML",
    "evidence_file": "installed-examples-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/installed-examples-evidence.md",
+    "sha256": "760eef9a37d5dfd405baaff5f3a344d561f3289be8d9f58b9c4078f5eaddaa00"
+   }
   },
   {
    "id": 127,
@@ -2935,7 +3469,11 @@
    "result": "1 failed, 1 passed; all three outputs produced",
    "note": "intentional failure",
    "evidence_file": "installed-examples-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/installed-examples-evidence.md",
+    "sha256": "760eef9a37d5dfd405baaff5f3a344d561f3289be8d9f58b9c4078f5eaddaa00"
+   }
   },
   {
    "id": 128,
@@ -2954,7 +3492,11 @@
    "result": "JUnit XML and usage JSON produced",
    "note": "",
    "evidence_file": "installed-examples-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/installed-examples-evidence.md",
+    "sha256": "760eef9a37d5dfd405baaff5f3a344d561f3289be8d9f58b9c4078f5eaddaa00"
+   }
   },
   {
    "id": 129,
@@ -2973,7 +3515,12 @@
    "result": "ERROR: requires npm package '@cucumber/cucumber'; install it with npm install",
    "note": "#385 Out of Scope: automatic Node/npm installation; the product must not auto-install formatter packages",
    "evidence_file": "parity-discussion.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/parity-discussion.md",
+    "sha256": "975da370f54d2eb50f07c0b3bc21a226ba6c76265ccdc2e03fb620b757218665"
+   },
+   "decision_note": "US-27 Out of Scope excludes automatic Node/npm installation, so installing formatter packages on demand is an agreed exclusion."
   },
   {
    "id": 130,
@@ -3028,7 +3575,11 @@
    "result": "Go parser unavailable warning; Python fallback executed",
    "note": "Go unavailable warning; Python parser executed the scenario",
    "evidence_file": "pytest-scenario-report-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/pytest-scenario-report-evidence.md",
+    "sha256": "d77721566b6d4c33388401055ee713c2de482c631145732fc75a5cc06ec5b9b7"
+   }
   },
   {
    "id": 132,
@@ -3063,6 +3614,13 @@
     "also_passed": [
      "Native Go parser acceptance (native-linux)"
     ]
+   },
+   "superseded_by": {
+    "run": "45279198666",
+    "attempt": 2,
+    "job": "Full runtime matrix (cpython-314-linux / py314-pytestlatest-coverage-lin)",
+    "receipt": "native-go-parity-evidence.md",
+    "reason": "the receipt records that real Go version logging was not reproduced; the proof-run unit test asserts the log"
    }
   },
   {
@@ -3082,7 +3640,12 @@
    "result": null,
    "note": "#385 user story 4 + Out of Scope: the product selects the backend through the cuke_parser CLI/ini setting (auto|go|python); the old PYTEST_BDD_GHERKIN_BACKEND name is intentionally not restored.",
    "evidence_file": "native-go-parity-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/native-go-parity-evidence.md",
+    "sha256": "87cd4821313f69eb08096c15b241a55f7416b7b36c1f305f826eafa7063dddc6"
+   },
+   "decision_note": "US-4 replaces the old environment-variable switch with the cuke_parser CLI/ini setting (auto|go|python)."
   },
   {
    "id": 134,
@@ -3101,7 +3664,11 @@
    "result": "18/18 truth checks across 8 scenarios",
    "note": "",
    "evidence_file": "tag-expression-unit-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/tag-expression-unit-evidence.md",
+    "sha256": "49116f9667978c8ee9eb72de85f4e0bba20352277e36157884fa1e5fdae9e693"
+   }
   },
   {
    "id": 135,
@@ -3120,7 +3687,11 @@
    "result": "18/18 truth checks across 8 scenarios",
    "note": "",
    "evidence_file": "tag-expression-unit-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/tag-expression-unit-evidence.md",
+    "sha256": "49116f9667978c8ee9eb72de85f4e0bba20352277e36157884fa1e5fdae9e693"
+   }
   },
   {
    "id": 136,
@@ -3139,7 +3710,11 @@
    "result": "18/18 truth checks across 8 scenarios",
    "note": "",
    "evidence_file": "tag-expression-unit-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/tag-expression-unit-evidence.md",
+    "sha256": "49116f9667978c8ee9eb72de85f4e0bba20352277e36157884fa1e5fdae9e693"
+   }
   },
   {
    "id": 137,
@@ -3158,7 +3733,11 @@
    "result": "18/18 truth checks across 8 scenarios",
    "note": "",
    "evidence_file": "tag-expression-unit-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/tag-expression-unit-evidence.md",
+    "sha256": "49116f9667978c8ee9eb72de85f4e0bba20352277e36157884fa1e5fdae9e693"
+   }
   },
   {
    "id": 138,
@@ -3177,7 +3756,11 @@
    "result": "18/18 truth checks across 8 scenarios",
    "note": "",
    "evidence_file": "tag-expression-unit-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/tag-expression-unit-evidence.md",
+    "sha256": "49116f9667978c8ee9eb72de85f4e0bba20352277e36157884fa1e5fdae9e693"
+   }
   },
   {
    "id": 139,
@@ -3196,7 +3779,11 @@
    "result": "18/18 truth checks across 8 scenarios",
    "note": "",
    "evidence_file": "tag-expression-unit-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/tag-expression-unit-evidence.md",
+    "sha256": "49116f9667978c8ee9eb72de85f4e0bba20352277e36157884fa1e5fdae9e693"
+   }
   },
   {
    "id": 140,
@@ -3215,7 +3802,11 @@
    "result": "18/18 truth checks across 8 scenarios",
    "note": "",
    "evidence_file": "tag-expression-unit-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/tag-expression-unit-evidence.md",
+    "sha256": "49116f9667978c8ee9eb72de85f4e0bba20352277e36157884fa1e5fdae9e693"
+   }
   },
   {
    "id": 141,
@@ -3234,7 +3825,11 @@
    "result": "18/18 truth checks across 8 scenarios",
    "note": "",
    "evidence_file": "tag-expression-unit-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/tag-expression-unit-evidence.md",
+    "sha256": "49116f9667978c8ee9eb72de85f4e0bba20352277e36157884fa1e5fdae9e693"
+   }
   },
   {
    "id": 142,
@@ -3253,7 +3848,11 @@
    "result": "EMPTY_HEADING_TITLE, heading_type=feature",
    "note": "",
    "evidence_file": "heading-validator-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/heading-validator-evidence.md",
+    "sha256": "3d0f7fb488f4e7c0293568394ba86d71e989bd6759de1752a431169b01f64b6b"
+   }
   },
   {
    "id": 143,
@@ -3272,7 +3871,11 @@
    "result": "EMPTY_HEADING_TITLE, heading_type=scenario",
    "note": "French localized heading",
    "evidence_file": "heading-validator-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/heading-validator-evidence.md",
+    "sha256": "3d0f7fb488f4e7c0293568394ba86d71e989bd6759de1752a431169b01f64b6b"
+   }
   },
   {
    "id": 144,
@@ -3291,7 +3894,11 @@
    "result": "status=pass, violations=[]",
    "note": "",
    "evidence_file": "heading-validator-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/heading-validator-evidence.md",
+    "sha256": "3d0f7fb488f4e7c0293568394ba86d71e989bd6759de1752a431169b01f64b6b"
+   }
   },
   {
    "id": 145,
@@ -3310,7 +3917,11 @@
    "result": "gherkin_plain, gherkin_markdown, struct_bdd_yaml/hjson/json5/toml/hocon",
    "note": "direct installed-package hook calls",
    "evidence_file": "mimetype-basic-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/mimetype-basic-evidence.md",
+    "sha256": "6e198aa8b6b357dcb4d5eec4c2fa30002735cddf7cb4b53e6e39f81bfd4d4212"
+   }
   },
   {
    "id": 146,
@@ -3329,7 +3940,11 @@
    "result": "gherkin_plain, gherkin_markdown, struct_bdd_yaml/hjson/json5/toml/hocon",
    "note": "direct installed-package hook calls",
    "evidence_file": "mimetype-basic-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/mimetype-basic-evidence.md",
+    "sha256": "6e198aa8b6b357dcb4d5eec4c2fa30002735cddf7cb4b53e6e39f81bfd4d4212"
+   }
   },
   {
    "id": 147,
@@ -3348,7 +3963,11 @@
    "result": "gherkin_plain, gherkin_markdown, struct_bdd_yaml/hjson/json5/toml/hocon",
    "note": "direct installed-package hook calls",
    "evidence_file": "mimetype-basic-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/mimetype-basic-evidence.md",
+    "sha256": "6e198aa8b6b357dcb4d5eec4c2fa30002735cddf7cb4b53e6e39f81bfd4d4212"
+   }
   },
   {
    "id": 148,
@@ -3367,7 +3986,11 @@
    "result": "1 passed",
    "note": "custom MIME hook routes .feature to the legacy parser",
    "evidence_file": "installed-examples-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/installed-examples-evidence.md",
+    "sha256": "760eef9a37d5dfd405baaff5f3a344d561f3289be8d9f58b9c4078f5eaddaa00"
+   }
   },
   {
    "id": 149,
@@ -3386,7 +4009,11 @@
    "result": "gherkin_plain, gherkin_markdown, struct_bdd_yaml/hjson/json5/toml/hocon",
    "note": "direct installed-package hook calls",
    "evidence_file": "struct-bdd-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/struct-bdd-evidence.md",
+    "sha256": "e0a971ca0201a7a717810b2f10bc72b859f643812b59913a9e4775dc817ddf56"
+   }
   },
   {
    "id": 150,
@@ -3405,7 +4032,11 @@
    "result": "1 failed, 1 passed, 1 skipped; tests=3 failures=1",
    "note": "valid XML",
    "evidence_file": "installed-examples-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/installed-examples-evidence.md",
+    "sha256": "760eef9a37d5dfd405baaff5f3a344d561f3289be8d9f58b9c4078f5eaddaa00"
+   }
   },
   {
    "id": 151,
@@ -3424,7 +4055,11 @@
    "result": "1 failed, 1 passed, 1 skipped; tests=3 failures=1",
    "note": "valid XML",
    "evidence_file": "installed-examples-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/installed-examples-evidence.md",
+    "sha256": "760eef9a37d5dfd405baaff5f3a344d561f3289be8d9f58b9c4078f5eaddaa00"
+   }
   },
   {
    "id": 152,
@@ -3443,7 +4078,11 @@
    "result": "1 failed, 1 passed, 1 skipped; tests=3 failures=1",
    "note": "valid XML",
    "evidence_file": "installed-examples-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/installed-examples-evidence.md",
+    "sha256": "760eef9a37d5dfd405baaff5f3a344d561f3289be8d9f58b9c4078f5eaddaa00"
+   }
   },
   {
    "id": 153,
@@ -3462,7 +4101,11 @@
    "result": "1 failed, 1 passed, 1 skipped; tests=3 failures=1",
    "note": "valid XML",
    "evidence_file": "installed-examples-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/installed-examples-evidence.md",
+    "sha256": "760eef9a37d5dfd405baaff5f3a344d561f3289be8d9f58b9c4078f5eaddaa00"
+   }
   },
   {
    "id": 154,
@@ -3481,7 +4124,11 @@
    "result": "1 failed, 1 passed, 1 skipped",
    "note": "intentional failure",
    "evidence_file": "progress-formatters-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/progress-formatters-evidence.md",
+    "sha256": "e3d6ca79b7962718da7d0a895c1ae611c0c86c84b5df1949affa626dd38ed57a"
+   }
   },
   {
    "id": 155,
@@ -3500,7 +4147,11 @@
    "result": "1 failed, 1 passed, 1 skipped",
    "note": "intentional failure",
    "evidence_file": "progress-formatters-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/progress-formatters-evidence.md",
+    "sha256": "e3d6ca79b7962718da7d0a895c1ae611c0c86c84b5df1949affa626dd38ed57a"
+   }
   },
   {
    "id": 156,
@@ -3583,7 +4234,12 @@
    "result": "1 failed; Python snippet for the missing step",
    "note": "#385 agrees a Python snippet without Node; the original JS snippets formatter is not required",
    "evidence_file": "installed-examples-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/installed-examples-evidence.md",
+    "sha256": "760eef9a37d5dfd405baaff5f3a344d561f3289be8d9f58b9c4078f5eaddaa00"
+   },
+   "decision_note": "US-15 replaces the JavaScript snippets formatter with a usable pytest-cuke Python stub."
   },
   {
    "id": 159,
@@ -3602,7 +4258,12 @@
    "result": "1 failed; Python snippet for the missing step",
    "note": "#385 agrees the Python snippet shape; the JS template is replaced",
    "evidence_file": "installed-examples-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/installed-examples-evidence.md",
+    "sha256": "760eef9a37d5dfd405baaff5f3a344d561f3289be8d9f58b9c4078f5eaddaa00"
+   },
+   "decision_note": "US-15 fixes the replacement hint as a Python stub, so the original JavaScript template shape is not required."
   },
   {
    "id": 160,
@@ -3621,7 +4282,11 @@
    "result": "1 failed, 1 passed, 1 skipped; 3 scenarios, duration",
    "note": "intentional failure",
    "evidence_file": "installed-examples-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/installed-examples-evidence.md",
+    "sha256": "760eef9a37d5dfd405baaff5f3a344d561f3289be8d9f58b9c4078f5eaddaa00"
+   }
   },
   {
    "id": 161,
@@ -3640,7 +4305,11 @@
    "result": "1 failed, 1 passed, 1 skipped; 3 scenarios, duration",
    "note": "intentional failure",
    "evidence_file": "installed-examples-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/installed-examples-evidence.md",
+    "sha256": "760eef9a37d5dfd405baaff5f3a344d561f3289be8d9f58b9c4078f5eaddaa00"
+   }
   },
   {
    "id": 162,
@@ -3659,7 +4328,11 @@
    "result": "1 failed, 1 passed, 1 skipped; 3 scenarios, duration",
    "note": "intentional failure",
    "evidence_file": "installed-examples-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/installed-examples-evidence.md",
+    "sha256": "760eef9a37d5dfd405baaff5f3a344d561f3289be8d9f58b9c4078f5eaddaa00"
+   }
   },
   {
    "id": 163,
@@ -3710,7 +4383,11 @@
    "result": "1 failed, 1 passed, 1 skipped; valid JSON with matches arrays",
    "note": "intentional failure",
    "evidence_file": "installed-examples-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/installed-examples-evidence.md",
+    "sha256": "760eef9a37d5dfd405baaff5f3a344d561f3289be8d9f58b9c4078f5eaddaa00"
+   }
   },
   {
    "id": 165,
@@ -3729,7 +4406,11 @@
    "result": "1 passed; usage table lists one match and UNUSED for the unused step",
    "note": "the unused definition is shown as UNUSED",
    "evidence_file": "installed-examples-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/installed-examples-evidence.md",
+    "sha256": "760eef9a37d5dfd405baaff5f3a344d561f3289be8d9f58b9c4078f5eaddaa00"
+   }
   },
   {
    "id": 166,
@@ -3748,7 +4429,11 @@
    "result": "1 failed, 1 passed, 1 skipped; valid JSON with matches arrays",
    "note": "valid JSON with matches arrays; the original assertion only required valid JSON",
    "evidence_file": "installed-examples-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/installed-examples-evidence.md",
+    "sha256": "760eef9a37d5dfd405baaff5f3a344d561f3289be8d9f58b9c4078f5eaddaa00"
+   }
   },
   {
    "id": 167,
@@ -3767,7 +4452,11 @@
    "result": "8 files written for 3 scenarios",
    "note": "",
    "evidence_file": "allure-converter-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/allure-converter-evidence.md",
+    "sha256": "ba87a5f1a8d1eafa43b7bdbac572f9bcbc3ebf1d7d4a279466a0e78cd663f890"
+   }
   },
   {
    "id": 168,
@@ -3786,7 +4475,11 @@
    "result": "8 files written for 3 scenarios",
    "note": "",
    "evidence_file": "incomplete-allure-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/incomplete-allure-evidence.md",
+    "sha256": "07a50492948af5e71089650880bdf76dcdca4ff51394c26832755a9cdce4fbaa"
+   }
   },
   {
    "id": 169,
@@ -3805,7 +4498,12 @@
    "result": "input contains no Cucumber messages",
    "note": "Decisions 89-92: a completely empty NDJSON stream is an error (exit 2). The previous note cited only decision 91; 91 is the .feature.md missing-Feature clause, so the citation is corrected to the grouped range.",
    "evidence_file": "incomplete-allure-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/incomplete-allure-evidence.md",
+    "sha256": "07a50492948af5e71089650880bdf76dcdca4ff51394c26832755a9cdce4fbaa"
+   },
+   "decision_note": "Decision 89-92 makes a completely empty NDJSON stream an error, replacing the reference success."
   },
   {
    "id": 170,
@@ -3824,7 +4522,11 @@
    "result": "cannot read input",
    "note": "nonexistent input rejected",
    "evidence_file": "allure-converter-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/allure-converter-evidence.md",
+    "sha256": "ba87a5f1a8d1eafa43b7bdbac572f9bcbc3ebf1d7d4a279466a0e78cd663f890"
+   }
   },
   {
    "id": 171,
@@ -3843,7 +4545,11 @@
    "result": "1 failed, 1 passed, 1 skipped; 3 result JSON",
    "note": "intentional failure",
    "evidence_file": "report-outcomes-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/report-outcomes-evidence.md",
+    "sha256": "6a5c767ca9e5f36f77e0208a8cf1273d2c6ea760e12608b5beb0527419545968"
+   }
   },
   {
    "id": 172,
@@ -3862,7 +4568,11 @@
    "result": "1 failed, 1 passed, 1 skipped; 3 result JSON",
    "note": "intentional failure",
    "evidence_file": "report-outcomes-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/report-outcomes-evidence.md",
+    "sha256": "6a5c767ca9e5f36f77e0208a8cf1273d2c6ea760e12608b5beb0527419545968"
+   }
   },
   {
    "id": 173,
@@ -3881,7 +4591,11 @@
    "result": "2 passed, 2 failed; 4 result JSON with names, statuses and steps",
    "note": "intentional failures",
    "evidence_file": "allure-full-surface-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/allure-full-surface-evidence.md",
+    "sha256": "6c4ef588fcd108f3ba2c381d6aa7386996878e0bd0f9e419b5e38dcd344f2a63"
+   }
   },
   {
    "id": 174,
@@ -3900,7 +4614,11 @@
    "result": "8 files written for 3 scenarios",
    "note": "",
    "evidence_file": "allure-converter-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/allure-converter-evidence.md",
+    "sha256": "ba87a5f1a8d1eafa43b7bdbac572f9bcbc3ebf1d7d4a279466a0e78cd663f890"
+   }
   },
   {
    "id": 175,
@@ -3919,7 +4637,12 @@
    "result": "2 passed, 2 failed; 4 result JSON with names, statuses and steps",
    "note": "#385 decision 119: the old design schema is superseded by real Allure 2/3 compatibility; result fields and statuses are generated",
    "evidence_file": "allure-live-schema-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/allure-live-schema-evidence.md",
+    "sha256": "2099132a55ac511c38ef027134459f28600ae1f4afb40ab5e3e2672873242dbf"
+   },
+   "decision_note": "Decision 119 replaces the old design schema with compatibility verified against real Allure 2/3."
   },
   {
    "id": 176,
@@ -3938,7 +4661,12 @@
    "result": "8 files written for 3 scenarios",
    "note": "#385 decision 119: old schema is not a separate mandatory contract",
    "evidence_file": "allure-live-schema-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/allure-live-schema-evidence.md",
+    "sha256": "2099132a55ac511c38ef027134459f28600ae1f4afb40ab5e3e2672873242dbf"
+   },
+   "decision_note": "Decision 119 makes the old design schema non-mandatory, so post-hoc field names are not a contract."
   },
   {
    "id": 177,
@@ -3957,7 +4685,12 @@
    "result": "summary.json: 2 passed, 2 failed, 0 broken",
    "note": "#385 decision 119: container schema is evaluated by real Allure; generated summary has 0 broken",
    "evidence_file": "allure-container-semantics-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/allure-container-semantics-evidence.md",
+    "sha256": "1bb62d60c1f65db160b189d902b993f8a8c90a9d8365d84269c0f42a5a6ef6f5"
+   },
+   "decision_note": "Decision 119 evaluates container fields against real Allure, not the old design schema."
   },
   {
    "id": 178,
@@ -3976,7 +4709,11 @@
    "result": "1 passed",
    "note": "Chromium shows the scenario name in a real Allure 3 report",
    "evidence_file": "allure-container-semantics-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/allure-container-semantics-evidence.md",
+    "sha256": "1bb62d60c1f65db160b189d902b993f8a8c90a9d8365d84269c0f42a5a6ef6f5"
+   }
   },
   {
    "id": 179,
@@ -4027,7 +4764,11 @@
    "result": "1 passed",
    "note": "Chromium shows the passed status",
    "evidence_file": "allure-container-semantics-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/allure-container-semantics-evidence.md",
+    "sha256": "1bb62d60c1f65db160b189d902b993f8a8c90a9d8365d84269c0f42a5a6ef6f5"
+   }
   },
   {
    "id": 181,
@@ -4046,7 +4787,11 @@
    "result": "missing_scenario_binding + missing_step_definition JSON",
    "note": "setup/teardown autouse fixtures ran; no step bodies",
    "evidence_file": "gather-missing-ndjson-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/gather-missing-ndjson-evidence.md",
+    "sha256": "5ad749069b5f02a6aa0169e5a0650ca3369ff0458af62f87628533b3d8004a53"
+   }
   },
   {
    "id": 182,
@@ -4065,7 +4810,11 @@
    "result": "status=unchanged; target byte-identical; pytest 1 passed",
    "note": "",
    "evidence_file": "binding-generator-idempotence-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/binding-generator-idempotence-evidence.md",
+    "sha256": "a3b4550302f75385be465d063d93669737aa79b9e89fa1049d6dbc66c86c31ff"
+   }
   },
   {
    "id": 183,
@@ -4084,7 +4833,11 @@
    "result": "status=changed, steps_added=1",
    "note": "",
    "evidence_file": "generation-result-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/generation-result-evidence.md",
+    "sha256": "9295563fd31fd692aebafcd069a6ff94f1516800afbe8c84b635c39b365cb24a"
+   }
   },
   {
    "id": 184,
@@ -4103,7 +4856,11 @@
    "result": "2 passed; no body-*.txt or step-executed.txt; duplicate-bindings diagnostic",
    "note": "",
    "evidence_file": "mock-binding-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/mock-binding-evidence.md",
+    "sha256": "0fa415ea848ece8c8238f03623ff20fd5de9e82ca0ec4624af2361af889fdc27"
+   }
   },
   {
    "id": 185,
@@ -4122,7 +4879,11 @@
    "result": "1 passed; launch+step-binding attachments; body not run",
    "note": "",
    "evidence_file": "mock-binding-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/mock-binding-evidence.md",
+    "sha256": "0fa415ea848ece8c8238f03623ff20fd5de9e82ca0ec4624af2361af889fdc27"
+   }
   },
   {
    "id": 186,
@@ -4141,7 +4902,11 @@
    "result": "1 failed; launch+diagnostic attachments with missing step",
    "note": "",
    "evidence_file": "mock-binding-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/mock-binding-evidence.md",
+    "sha256": "0fa415ea848ece8c8238f03623ff20fd5de9e82ca0ec4624af2361af889fdc27"
+   }
   },
   {
    "id": 187,
@@ -4160,7 +4925,11 @@
    "result": "2 passed; no body-*.txt or step-executed.txt; duplicate-bindings diagnostic",
    "note": "",
    "evidence_file": "mock-binding-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/mock-binding-evidence.md",
+    "sha256": "0fa415ea848ece8c8238f03623ff20fd5de9e82ca0ec4624af2361af889fdc27"
+   }
   },
   {
    "id": 188,
@@ -4179,10 +4948,15 @@
    "result": "1 failed; Not-implemented step failed by policy; body not run",
    "note": "Decisions 105 and 107: error by default, explicit skip mode, body not executed; the previous success-without-execution mode is not restored.",
    "evidence_file": "wip-policy-evidence.md",
-   "evidence": null,
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/wip-policy-evidence.md",
+    "sha256": "9f6f5aa47b73560e7bb3f9483211964f3403406e0c9b82865a1e2fb57ae38d31"
+   },
    "also": [
     "107"
-   ]
+   ],
+   "decision_note": "Decisions 105 and 107 make a not-implemented step fail by default and never execute its body."
   },
   {
    "id": 189,
@@ -4201,7 +4975,12 @@
    "result": "1 passed; continued.txt written",
    "note": "Corrected citation: the tolerant-policy decision is 109 (local policy precedence and visible allowed error). The previous ledger cited 131, which is the custom MIME-hook decision.",
    "evidence_file": "tolerant-report-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/tolerant-report-evidence.md",
+    "sha256": "94e300eb12a7ec64bccda01d36fef309f7893ba83ca027118365067a885abfbb"
+   },
+   "decision_note": "Decision 109 gives the scenario-local tolerant policy precedence over the global setting."
   },
   {
    "id": 190,
@@ -4220,7 +4999,11 @@
    "result": "2 passed; jsonl has scenario name and attachment scenario",
    "note": "",
    "evidence_file": "pytest-scenario-report-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/pytest-scenario-report-evidence.md",
+    "sha256": "d77721566b6d4c33388401055ee713c2de482c631145732fc75a5cc06ec5b9b7"
+   }
   },
   {
    "id": 191,
@@ -4239,7 +5022,11 @@
    "result": "2 passed; jsonl has scenario name and attachment scenario",
    "note": "",
    "evidence_file": "pytest-scenario-report-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/pytest-scenario-report-evidence.md",
+    "sha256": "d77721566b6d4c33388401055ee713c2de482c631145732fc75a5cc06ec5b9b7"
+   }
   },
   {
    "id": 192,
@@ -4258,7 +5045,11 @@
    "result": "2 passed; jsonl has scenario name and attachment scenario",
    "note": "",
    "evidence_file": "pytest-scenario-report-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/pytest-scenario-report-evidence.md",
+    "sha256": "d77721566b6d4c33388401055ee713c2de482c631145732fc75a5cc06ec5b9b7"
+   }
   },
   {
    "id": 193,
@@ -4313,7 +5104,11 @@
    "result": "1 passed, 2 deselected",
    "note": "",
    "evidence_file": "feature-tag-matrix-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/feature-tag-matrix-evidence.md",
+    "sha256": "7bcc94ed752d69b21feb95536582d8fdccf869a6522bace1da97046be243669f"
+   }
   },
   {
    "id": 195,
@@ -4332,7 +5127,11 @@
    "result": "3 passed",
    "note": "",
    "evidence_file": "batch-unit-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/batch-unit-evidence.md",
+    "sha256": "2c1189b160bc4bcd1985a288eed115a92985b99abee67af6e9662860267d7905"
+   }
   },
   {
    "id": 196,
@@ -4351,7 +5150,11 @@
    "result": "3 passed, 1 skipped on both runs; .pytest_cache exists",
    "note": "the original scenario only checks two passing runs and .pytest_cache; it does not prove cross-run parser caching",
    "evidence_file": "batch-unit-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/batch-unit-evidence.md",
+    "sha256": "2c1189b160bc4bcd1985a288eed115a92985b99abee67af6e9662860267d7905"
+   }
   },
   {
    "id": 197,
@@ -4370,7 +5173,11 @@
    "result": "3 passed",
    "note": "",
    "evidence_file": "batch-unit-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/batch-unit-evidence.md",
+    "sha256": "2c1189b160bc4bcd1985a288eed115a92985b99abee67af6e9662860267d7905"
+   }
   },
   {
    "id": 198,
@@ -4389,7 +5196,11 @@
    "result": "3 passed, 1 skipped",
    "note": "the empty-directory binding is skipped; the three real features still pass",
    "evidence_file": "batch-unit-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/batch-unit-evidence.md",
+    "sha256": "2c1189b160bc4bcd1985a288eed115a92985b99abee67af6e9662860267d7905"
+   }
   },
   {
    "id": 199,
@@ -4424,7 +5235,8 @@
    },
    "also": [
     "106"
-   ]
+   ],
+   "decision_note": "Decisions 99 and 106 make a missing Feature declaration an error, so the malformed-file scenario is replaced."
   },
   {
    "id": 200,
@@ -4443,7 +5255,11 @@
    "result": "3 passed",
    "note": "",
    "evidence_file": "batch-unit-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/batch-unit-evidence.md",
+    "sha256": "2c1189b160bc4bcd1985a288eed115a92985b99abee67af6e9662860267d7905"
+   }
   },
   {
    "id": 201,
@@ -4654,7 +5470,11 @@
    "result": "8 files written for 3 scenarios",
    "note": "",
    "evidence_file": "allure-converter-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/allure-converter-evidence.md",
+    "sha256": "ba87a5f1a8d1eafa43b7bdbac572f9bcbc3ebf1d7d4a279466a0e78cd663f890"
+   }
   },
   {
    "id": 208,
@@ -4673,7 +5493,11 @@
    "result": "cannot read input",
    "note": "nonexistent input rejected",
    "evidence_file": "allure-converter-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/allure-converter-evidence.md",
+    "sha256": "ba87a5f1a8d1eafa43b7bdbac572f9bcbc3ebf1d7d4a279466a0e78cd663f890"
+   }
   },
   {
    "id": 209,
@@ -4692,7 +5516,11 @@
    "result": "status=pass, violations=[]",
    "note": "",
    "evidence_file": "heading-validator-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/heading-validator-evidence.md",
+    "sha256": "3d0f7fb488f4e7c0293568394ba86d71e989bd6759de1752a431169b01f64b6b"
+   }
   },
   {
    "id": 210,
@@ -4711,7 +5539,11 @@
    "result": "EMPTY_HEADING_TITLE, heading_type=feature",
    "note": "",
    "evidence_file": "heading-validator-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/heading-validator-evidence.md",
+    "sha256": "3d0f7fb488f4e7c0293568394ba86d71e989bd6759de1752a431169b01f64b6b"
+   }
   },
   {
    "id": 211,
@@ -4730,10 +5562,15 @@
    "result": "commands: compatibility, convert, generate, messages, replay, sync, validate; no architecture command",
    "note": "#385 moved architecture evaluation/tooling out of the product interface",
    "evidence_file": "development-workflows-evidence.md",
-   "evidence": null,
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/development-workflows-evidence.md",
+    "sha256": "2e6b0a743bee0d7c2ee2fce562d3878f50fbf3a96336a36b2688b13dd8a52c19"
+   },
    "also": [
     "125"
-   ]
+   ],
+   "decision_note": "Decisions 121 and 125 move architecture evaluation and its scores to the harness."
   },
   {
    "id": 212,
@@ -4752,10 +5589,15 @@
    "result": "commands: compatibility, convert, generate, messages, replay, sync, validate; no architecture command",
    "note": "#385 moved architecture scores and their mapping to the harness; not product functionality",
    "evidence_file": "development-workflows-evidence.md",
-   "evidence": null,
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/development-workflows-evidence.md",
+    "sha256": "2e6b0a743bee0d7c2ee2fce562d3878f50fbf3a96336a36b2688b13dd8a52c19"
+   },
    "also": [
     "125"
-   ]
+   ],
+   "decision_note": "Decisions 121 and 125 move architecture scores and descriptions out of the product."
   },
   {
    "id": 213,
@@ -4774,7 +5616,11 @@
    "result": "supported (compatible)",
    "note": "",
    "evidence_file": "compatibility-cli-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/compatibility-cli-evidence.md",
+    "sha256": "a1d2fdffd3488ca1ddef046d1e6a6473416280844b99ecc852d81c76935a18dc"
+   }
   },
   {
    "id": 214,
@@ -4793,7 +5639,11 @@
    "result": "compatible but unsupported by the project (eol_python)",
    "note": "",
    "evidence_file": "compatibility-cli-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/compatibility-cli-evidence.md",
+    "sha256": "a1d2fdffd3488ca1ddef046d1e6a6473416280844b99ecc852d81c76935a18dc"
+   }
   },
   {
    "id": 215,
@@ -4812,7 +5662,11 @@
    "result": "py311-pytest80 / py314-pytestlatest",
    "note": "",
    "evidence_file": "compatibility-cli-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/compatibility-cli-evidence.md",
+    "sha256": "a1d2fdffd3488ca1ddef046d1e6a6473416280844b99ecc852d81c76935a18dc"
+   }
   },
   {
    "id": 216,
@@ -4831,7 +5685,11 @@
    "result": "schemas are up to date",
    "note": "before mutating the source copy",
    "evidence_file": "schema-sync-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/schema-sync-evidence.md",
+    "sha256": "9c42f13aeff6398690fdd6fd5ca41735245475764329ec509a2b4a2537c5f62d"
+   }
   },
   {
    "id": 217,
@@ -4850,7 +5708,11 @@
    "result": "changed: Attachment.schema.json; schema drift detected",
    "note": "source copy was mutated; output untouched",
    "evidence_file": "schema-sync-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/schema-sync-evidence.md",
+    "sha256": "9c42f13aeff6398690fdd6fd5ca41735245475764329ec509a2b4a2537c5f62d"
+   }
   },
   {
    "id": 218,
@@ -4869,7 +5731,11 @@
    "result": "3 scenarios (1 failed, 1 skipped, 1 passed)",
    "note": "",
    "evidence_file": "installed-examples-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/installed-examples-evidence.md",
+    "sha256": "760eef9a37d5dfd405baaff5f3a344d561f3289be8d9f58b9c4078f5eaddaa00"
+   }
   },
   {
    "id": 219,
@@ -4888,7 +5754,12 @@
    "result": "runtime capability report with observed fields; exit 120 signals ungoverned fields",
    "note": "#385: the full reproducible Messages audit belongs to the product; a shell-script presence check is replaced",
    "evidence_file": "group-source-evidence.md",
-   "evidence": null
+   "evidence": {
+    "kind": "receipt",
+    "path": "docs/parity/evidence/group-source-evidence.md",
+    "sha256": "de5e4ff268fab074a0a34f92b423ddbbc9bdb93f7086277ca028de7987ad0830"
+   },
+   "decision_note": "Decision 93-94 keeps the reproducible Messages audit in the product and lets the harness invoke it."
   }
  ],
  "nested_docstring_rows": [
@@ -5094,8 +5965,9 @@
  "sources": {
   "classification": "Development Harness tasks/branch-audit/results/refactoring-transfer-research-2026-11-03/parity-classification-2026-11-20.json (219 rows at e063e53f)",
   "inventory": "Development Harness tasks/branch-audit/results/refactoring-transfer-research-2026-11-03/original-scenario-inventory.md",
-  "row_evidence": "Development Harness tasks/branch-audit/results/refactoring-transfer-research-2026-11-03/*-evidence.md unless the row names a CI run",
+  "row_evidence": "product docs/parity/evidence/<evidence_file> (published receipts)",
   "decisions": "Development Harness parity-discussion.md and product #385",
   "unproven_audit": "product #418 close comments name claims no proof-run job exercises"
- }
+ },
+ "parity_status": "pending_audit"
 }

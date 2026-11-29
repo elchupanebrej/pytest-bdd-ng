@@ -1,0 +1,5 @@
+# Сценарий в pytest report
+
+Эталон: `origin/refactoring` `fb5f16f`, `features/14 Scenario Reporter/01 Scenario reporting.feature.md`. Установленный pure Python wheel `ad7335d4`, Python 3.11 / pytest 8.0: Markdown feature с двумя сценариями, второй вызывает `attach("scenario evidence", media_type="text/plain")`; hook `pytest_runtest_logreport` сериализует `report.scenario` для call. `pytest -q --cuke-autoload test.feature.md`: 2 passed; в JSONL обе записи содержат имена `Test scenario`, `With attach` и статусы шагов `passed`. Сама сериализованная структура `report.scenario` не содержит текста вложения; исходный тест под названием об attachment проверяет наличие имени сценария, а не содержимое attachment. Отдельный контракт передачи вложения через Cucumber Messages этой пробой не проверяется.
+
+В этой сборке отсутствует native Go shared library; при автоматическом выборе backend запуск сообщил о fallback на Python и успешно выполнил оба сценария. Это подтверждает только конкретный fallback без Go, не работоспособность нативного backend.

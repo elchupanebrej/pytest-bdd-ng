@@ -1,0 +1,5 @@
+# Парсеры параметров шагов: потребительская матрица
+
+Эталон `origin/refactoring` `fb5f16f`, `features/05 Step definition/03 Parameters/04 Parsing.feature.md`. Установленный pure Python wheel `ad7335d4`, Python 3.11 / pytest 8.0: шесть разных сценариев используют `parse`, `cfparse` с пользовательским типом, Cucumber Expression, Cucumber Regular Expression, обычный regex и эвристический parser. Каждый обрабатывает число 42, шаг проверяет полученное целое; для анонимных групп используются имена и конвертеры. `pytest -v --cuke-autoload steps.feature`: 6 passed. Это по одному положительному случаю на тип и не полное воспроизведение многошаговых исходных примеров.
+
+Дополнительно из исходного `04 Parsing.feature.md` автоматически извлечены общий Gherkin feature и шесть полных `conftest.py`; в каждом заменён только импорт фасада `pytest_bdd` на `pytest_cuke`. Каждый вариант запущен отдельно через autoload на установленном wheel, Python 3.11 / pytest 8.0: heuristic, parse, cfparse, Cucumber Expression, Cucumber regex и обычный regex дали по 1 passed. Это воспроизводит все исходные шаги и проверки списка значений для шести примеров; старые имена фасада не требуются.

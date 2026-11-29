@@ -1,0 +1,3 @@
+# Progress и progress-bar formatters
+
+Эталон `origin/refactoring` `fb5f16f`, `features/12 Formatters/02 Progress formatters.feature.md`. На установленном pure Python wheel `ad7335d4`, Linux, Python 3.13 / pytest 9, с Node и заранее установленным локальным `@cucumber/cucumber` выполнены два проходящих сценария в четырёх режимах: `--cuke-progress`, `--cuke-progress-bar`, `--cuke-progress -q`, `--cuke-progress -v`. Каждый запуск вернул 0 и 2 passed; записанный stdout содержит строки с точками (`..` или отдельные `.`). Это покрывает проверку знаков из исходного примера, но не доказывает момент появления в терминале и не проверяет визуальную полосу в интерактивном TTY.

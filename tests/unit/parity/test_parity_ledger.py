@@ -11,15 +11,26 @@ from pathlib import Path
 
 import pytest
 
-LEDGER = Path(__file__).resolve().parents[3] / "docs" / "parity" / "ledger.json"
+REPO_ROOT = Path(__file__).resolve().parents[3]
+LEDGER = REPO_ROOT / "docs" / "parity" / "ledger.json"
 LEDGER_MD = LEDGER.with_suffix(".md")
-REPO_ROOT = LEDGER.parents[2]
+EVIDENCE_PREFIX = "docs/parity/evidence/"
+RUN_JOBS = Path(__file__).resolve().parent / "ci-run-jobs.json"
 CATEGORIES = {
     "proven analogue",
     "agreed replacement/addition",
     "agreed exclusion",
     "unproven gap",
 }
+# Receipts whose published text still records that the row was not executed on
+# the audited revision.  The row must name the CI proof that supersedes them.
+NON_EXECUTION_SUPERSEDED = {
+    122: "remote-reporting-evidence.md",
+    123: "remote-reporting-evidence.md",
+    124: "remote-reporting-evidence.md",
+    132: "native-go-parity-evidence.md",
+}
+
 # The external Outline declarations in the reference revision and their table sizes.
 REFERENCE_EXAMPLES = {
     ("11 Mimetype/02 Edge cases.feature.md", 4): 4,
@@ -29,6 +40,82 @@ REFERENCE_EXAMPLES = {
 
 def _ledger() -> dict:
     return json.loads(LEDGER.read_text(encoding="utf-8"))
+
+
+def _runs() -> dict:
+    return json.loads(RUN_JOBS.read_text(encoding="utf-8"))["runs"]
+
+
+def check_receipt_evidence(row: dict, repo_root: Path) -> None:
+    """A receipt locator resolves inside docs/parity/evidence and hashes to the row."""
+    evidence = row["evidence"]
+    assert evidence.get("kind") == "receipt", row["id"]
+    locator = evidence.get("path") or ""
+    assert locator.startswith(EVIDENCE_PREFIX), (
+        f"row {row['id']} receipt is not published: {locator!r}"
+    )
+    assert ".." not in Path(locator).parts, f"row {row['id']} locator escapes: {locator}"
+    target = repo_root / locator
+    assert target.is_file(), f"row {row['id']} receipt missing: {locator}"
+    assert evidence.get("sha256") == hashlib.sha256(target.read_bytes()).hexdigest(), (
+        f"row {row['id']} receipt hash mismatch: {locator}"
+    )
+
+
+def check_ci_evidence(row: dict, runs: dict) -> None:
+    """A CI locator names an existing, successful job from the successful attempt."""
+    evidence = row["evidence"]
+    assert evidence.get("kind") == "ci-run", row["id"]
+    run = runs.get(evidence.get("run"))
+    assert run is not None, f"row {row['id']} cites an unknown run {evidence.get('run')}"
+    assert run.get("conclusion") == "success", f"run {evidence['run']} did not succeed"
+    assert evidence.get("attempt") == run.get("attempt"), (
+        f"row {row['id']} attempt {evidence.get('attempt')} "
+        f"does not match successful attempt {run.get('attempt')}"
+    )
+    assert evidence.get("cell"), f"row {row['id']} CI evidence has no cell"
+    assert evidence.get("artifact"), f"row {row['id']} CI evidence has no artifact"
+    assert evidence.get("outcome") == "passed", f"row {row['id']} outcome did not pass"
+    conclusion = run.get("jobs", {}).get(evidence.get("job"))
+    assert conclusion is not None, (
+        f"row {row['id']} job absent from run {evidence['run']}: {evidence.get('job')}"
+    )
+    assert conclusion == "success", (
+        f"row {row['id']} job did not succeed: {evidence.get('job')} -> {conclusion}"
+    )
+
+
+def check_agreed_row(row: dict, decisions: dict) -> None:
+    """An agreed row is covered by its decision text and by the decision's row list."""
+    decision = decisions.get(row.get("decision"))
+    assert decision is not None, f"row {row['id']} cites unknown decision {row.get('decision')}"
+    assert (decision.get("text") or "").strip(), f"decision {decision['id']} has no text"
+    assert row["id"] in decision.get("covers", []), (
+        f"decision {decision['id']} does not cover row {row['id']}"
+    )
+    note = (row.get("decision_note") or "").strip()
+    assert note, f"row {row['id']} has no decision_note"
+    assert "\n" not in note, f"row {row['id']} decision_note is not one line"
+    for extra in row.get("also", []):
+        other = decisions.get(extra)
+        assert other is not None, f"row {row['id']} cites unknown decision {extra}"
+        assert row["id"] in other.get("covers", []), (
+            f"decision {extra} does not cover row {row['id']}"
+        )
+
+
+def check_superseded_row(row: dict, runs: dict) -> None:
+    """A superseded receipt names the successful CI proof that replaces it."""
+    superseded = row["superseded_by"]
+    assert superseded.get("run") == row["evidence"]["run"], row["id"]
+    assert superseded.get("attempt") == row["evidence"]["attempt"], row["id"]
+    assert superseded.get("job") == row["evidence"]["job"], row["id"]
+    assert (superseded.get("reason") or "").strip(), f"row {row['id']} has no supersede reason"
+    run = runs.get(superseded["run"])
+    assert run is not None, f"row {row['id']} cites an unknown superseding run"
+    assert run["jobs"].get(superseded["job"]) == "success", (
+        f"row {row['id']} superseding job did not succeed"
+    )
 
 
 def _validate_examples(ledger: dict) -> None:
@@ -80,13 +167,11 @@ def test_row_identities_and_category_counts_match() -> None:
 
 def test_agreed_rows_cite_a_resolvable_numbered_decision() -> None:
     ledger = _ledger()
-    decisions = {decision["id"] for decision in ledger["decisions"]}
+    decisions = {decision["id"]: decision for decision in ledger["decisions"]}
     agreed = [row for row in ledger["rows"] if row["category"].startswith("agreed")]
     assert agreed
     for row in agreed:
-        assert row["decision"] in decisions, row["path"]
-        for extra in row.get("also", []):
-            assert extra in decisions, row["path"]
+        check_agreed_row(row, decisions)
 
 
 def test_unproven_rows_carry_a_reason_and_no_borrowed_evidence() -> None:
@@ -241,6 +326,12 @@ def test_markdown_projection_matches_the_json() -> None:
         assert f"| {row['category']} |" in line, row["id"]
         if row["category"].startswith("agreed"):
             assert f"decision {row['decision']}" in line, row["id"]
+        evidence = row.get("evidence") or {}
+        if evidence.get("kind") == "receipt":
+            assert f"receipt: `{evidence['path']}`" in line, row["id"]
+        elif evidence.get("kind") == "ci-run":
+            assert evidence["run"] in line, row["id"]
+            assert evidence["cell"] in line, row["id"]
 
     examples = ledger["examples"]
     assert f"## Examples rows ({examples['execution_count']})" in markdown
@@ -261,7 +352,7 @@ def test_evidence_is_declared_in_proof_runs() -> None:
     declared_runs = {run["run"] for run in proof_runs}
     for row in ledger["rows"]:
         evidence = row.get("evidence")
-        if not evidence:
+        if not evidence or evidence.get("kind") != "ci-run":
             continue
         assert evidence["sha"] in declared_shas, (row["id"], evidence["sha"])
         if evidence.get("run") is not None:
@@ -273,3 +364,222 @@ def test_evidence_is_declared_in_proof_runs() -> None:
         and run.get("sha") == final_sha
         for run in proof_runs
     ), f"no successful proof run for final_revision {final_sha}"
+
+
+def test_published_receipts_have_no_private_paths() -> None:
+    references = {
+        row["evidence_file"] for row in _ledger()["rows"] if row.get("evidence_file")
+    }
+    assert len(references) == 69
+    forbidden = re.compile(
+        r"(/mnt/[a-z]|(?<![A-Za-z])[A-Za-z]:[\\/]|/home/|/tmp/|"
+        r"pytest-bdd-ng-harness|\.\./pytest-bdd-ng)"
+    )
+    for name in references:
+        text = (REPO_ROOT / EVIDENCE_PREFIX / name).read_text(encoding="utf-8")
+        assert not forbidden.search(text), name
+
+
+def test_ledger_is_pending_audit() -> None:
+    ledger = _ledger()
+    assert ledger["parity_status"] == "pending_audit"
+
+
+def test_every_proven_row_has_machine_verifiable_evidence() -> None:
+    ledger = _ledger()
+    runs = _runs()
+    proven = [row for row in ledger["rows"] if row["category"] == "proven analogue"]
+    assert len(proven) == 205
+    for row in proven:
+        evidence = row.get("evidence")
+        assert evidence, f"row {row['id']} has no evidence"
+        if evidence.get("kind") == "ci-run":
+            check_ci_evidence(row, runs)
+        else:
+            check_receipt_evidence(row, REPO_ROOT)
+
+
+def test_published_receipts_hash_to_their_rows() -> None:
+    ledger = _ledger()
+    references = {
+        row["evidence_file"] for row in ledger["rows"] if row.get("evidence_file")
+    }
+    assert len(references) == 69
+    evidence_dir = REPO_ROOT / EVIDENCE_PREFIX
+    assert {path.name for path in evidence_dir.iterdir() if path.is_file()} == references
+    manifest = json.loads((REPO_ROOT / "docs/parity/evidence-manifest.json").read_text("utf-8"))
+    assert set(manifest["receipts"]) == references
+    for name in references:
+        data = (evidence_dir / name).read_bytes()
+        entry = manifest["receipts"][name]
+        assert entry["path"] == f"{EVIDENCE_PREFIX}{name}"
+        assert entry["sha256"] == hashlib.sha256(data).hexdigest(), name
+    for row in ledger["rows"]:
+        if (row.get("evidence") or {}).get("kind") == "receipt":
+            check_receipt_evidence(row, REPO_ROOT)
+
+
+def test_ci_evidence_names_a_successful_attempt_and_job() -> None:
+    ledger = _ledger()
+    runs = _runs()
+    cited = [row for row in ledger["rows"] if (row.get("evidence") or {}).get("kind") == "ci-run"]
+    assert len(cited) == 21
+    for row in cited:
+        check_ci_evidence(row, runs)
+
+
+def test_receipts_that_admit_non_execution_are_superseded() -> None:
+    ledger = _ledger()
+    runs = _runs()
+    rows = {row["id"]: row for row in ledger["rows"]}
+    for row_id, receipt in NON_EXECUTION_SUPERSEDED.items():
+        row = rows[row_id]
+        assert row["evidence_file"] == receipt, row_id
+        assert row.get("superseded_by"), f"row {row_id} leaves a not-executed receipt unreplaced"
+        check_superseded_row(row, runs)
+    superseded = {row["id"] for row in ledger["rows"] if row.get("superseded_by")}
+    assert superseded == set(NON_EXECUTION_SUPERSEDED)
+
+
+def test_receipt_validation_rejects_a_missing_locator(tmp_path: Path) -> None:
+    row = {
+        "id": 1,
+        "evidence": {
+            "kind": "receipt",
+            "path": f"{EVIDENCE_PREFIX}absent.md",
+            "sha256": "0" * 64,
+        },
+    }
+    with pytest.raises(AssertionError, match="receipt missing"):
+        check_receipt_evidence(row, tmp_path)
+
+
+def test_receipt_validation_rejects_a_mismatched_hash(tmp_path: Path) -> None:
+    target = tmp_path / EVIDENCE_PREFIX / "receipt.md"
+    target.parent.mkdir(parents=True)
+    target.write_text("evidence\n", encoding="utf-8")
+    row = {
+        "id": 1,
+        "evidence": {"kind": "receipt", "path": f"{EVIDENCE_PREFIX}receipt.md", "sha256": "0" * 64},
+    }
+    with pytest.raises(AssertionError, match="hash mismatch"):
+        check_receipt_evidence(row, tmp_path)
+
+
+def test_receipt_validation_rejects_a_private_locator(tmp_path: Path) -> None:
+    row = {
+        "id": 1,
+        "evidence": {"kind": "receipt", "path": "/mnt/c/private/receipt.md", "sha256": "0" * 64},
+    }
+    with pytest.raises(AssertionError, match="not published"):
+        check_receipt_evidence(row, tmp_path)
+
+
+def test_receipt_validation_rejects_a_locator_that_escapes(tmp_path: Path) -> None:
+    row = {
+        "id": 1,
+        "evidence": {
+            "kind": "receipt",
+            "path": f"{EVIDENCE_PREFIX}../../ledger.json",
+            "sha256": "0" * 64,
+        },
+    }
+    with pytest.raises(AssertionError, match="escapes"):
+        check_receipt_evidence(row, tmp_path)
+
+
+RUNS_FIXTURE = {
+    "100": {"attempt": 2, "conclusion": "success", "jobs": {"cell": "success", "skipped": "skipped"}}
+}
+
+
+def _ci_row(**overrides) -> dict:
+    row = {
+        "id": 1,
+        "evidence": {
+            "kind": "ci-run",
+            "run": "100",
+            "attempt": 2,
+            "job": "cell",
+            "cell": "cell",
+            "artifact": "artifact",
+            "outcome": "passed",
+        },
+    }
+    row["evidence"].update(overrides)
+    return row
+
+
+def test_ci_validation_rejects_a_job_absent_from_the_run() -> None:
+    with pytest.raises(AssertionError, match="job absent"):
+        check_ci_evidence(_ci_row(job="other"), RUNS_FIXTURE)
+
+
+def test_ci_validation_rejects_a_job_that_did_not_succeed() -> None:
+    with pytest.raises(AssertionError, match="did not succeed"):
+        check_ci_evidence(_ci_row(job="skipped"), RUNS_FIXTURE)
+
+
+def test_ci_validation_rejects_a_mismatched_attempt() -> None:
+    with pytest.raises(AssertionError, match="does not match successful attempt"):
+        check_ci_evidence(_ci_row(attempt=1), RUNS_FIXTURE)
+
+
+def test_ci_validation_rejects_an_unknown_run() -> None:
+    with pytest.raises(AssertionError, match="unknown run"):
+        check_ci_evidence(_ci_row(run="999"), RUNS_FIXTURE)
+
+
+def test_ci_validation_rejects_a_missing_cell() -> None:
+    with pytest.raises(AssertionError, match="no cell"):
+        check_ci_evidence(_ci_row(cell=None), RUNS_FIXTURE)
+
+
+DECISIONS_FIXTURE = {"D1": {"id": "D1", "text": "A covering decision.", "covers": [1]}}
+
+
+def test_agreed_validation_rejects_an_unknown_decision() -> None:
+    row = {"id": 1, "decision": "D9", "decision_note": "note"}
+    with pytest.raises(AssertionError, match="unknown decision"):
+        check_agreed_row(row, DECISIONS_FIXTURE)
+
+
+def test_agreed_validation_rejects_an_empty_decision_text() -> None:
+    decisions = {"D1": {"id": "D1", "text": "  ", "covers": [1]}}
+    row = {"id": 1, "decision": "D1", "decision_note": "note"}
+    with pytest.raises(AssertionError, match="has no text"):
+        check_agreed_row(row, decisions)
+
+
+def test_agreed_validation_rejects_a_decision_that_does_not_cover_the_row() -> None:
+    decisions = {"D1": {"id": "D1", "text": "A covering decision.", "covers": [2]}}
+    row = {"id": 1, "decision": "D1", "decision_note": "note"}
+    with pytest.raises(AssertionError, match="does not cover row 1"):
+        check_agreed_row(row, decisions)
+
+
+def test_agreed_validation_rejects_a_missing_decision_note() -> None:
+    row = {"id": 1, "decision": "D1"}
+    with pytest.raises(AssertionError, match="no decision_note"):
+        check_agreed_row(row, DECISIONS_FIXTURE)
+
+
+def test_agreed_validation_rejects_a_multiline_decision_note() -> None:
+    row = {"id": 1, "decision": "D1", "decision_note": "line one\nline two"}
+    with pytest.raises(AssertionError, match="not one line"):
+        check_agreed_row(row, DECISIONS_FIXTURE)
+
+
+def test_superseded_validation_rejects_an_unproven_override() -> None:
+    row = {
+        "id": 1,
+        "evidence": {
+            "kind": "ci-run",
+            "run": "100",
+            "attempt": 2,
+            "job": "skipped",
+        },
+        "superseded_by": {"run": "100", "attempt": 2, "job": "skipped", "reason": "historical"},
+    }
+    with pytest.raises(AssertionError, match="superseding job did not succeed"):
+        check_superseded_row(row, RUNS_FIXTURE)
