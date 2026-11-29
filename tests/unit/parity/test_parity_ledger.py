@@ -17,11 +17,13 @@ LEDGER_MD = LEDGER.with_suffix(".md")
 EVIDENCE_PREFIX = "docs/parity/evidence/"
 RUN_JOBS = Path(__file__).resolve().parent / "ci-run-jobs.json"
 CATEGORIES = {
-    "proven analogue",
+    "exact analogue",
+    "semantic analogue",
     "agreed replacement/addition",
     "agreed exclusion",
-    "unproven gap",
+    "unverified",
 }
+ANALOGUE_CATEGORIES = {"exact analogue", "semantic analogue"}
 # Receipts whose published text still records that the row was not executed on
 # the audited revision.  The row must name the CI proof that supersedes them.
 NON_EXECUTION_SUPERSEDED = {
@@ -163,6 +165,24 @@ def test_row_identities_and_category_counts_match() -> None:
     assert {row["category"] for row in rows} <= CATEGORIES
     counts = Counter(row["category"] for row in rows)
     assert ledger["counts"] == {"total": 219, **{category: counts[category] for category in CATEGORIES}}
+    assert ledger["counts"] == {
+        "total": 219,
+        "exact analogue": 155,
+        "semantic analogue": 50,
+        "agreed replacement/addition": 11,
+        "agreed exclusion": 3,
+        "unverified": 0,
+    }
+
+
+def test_every_row_records_fidelity_reason_and_analogue() -> None:
+    ledger = _ledger()
+    for row in ledger["rows"]:
+        reason = (row.get("fidelity_reason") or "").strip()
+        assert reason, f"row {row['id']} has no fidelity_reason"
+        assert "\n" not in reason, f"row {row['id']} fidelity_reason is not one line"
+        assert (row.get("analogue") or "").strip(), f"row {row['id']} has no analogue"
+        assert row["category"] != "unverified", f"row {row['id']} is unverified"
 
 
 def test_agreed_rows_cite_a_resolvable_numbered_decision() -> None:
@@ -176,17 +196,17 @@ def test_agreed_rows_cite_a_resolvable_numbered_decision() -> None:
 
 def test_unproven_rows_carry_a_reason_and_no_borrowed_evidence() -> None:
     ledger = _ledger()
-    unproven = [row for row in ledger["rows"] if row["category"] == "unproven gap"]
+    unproven = [row for row in ledger["rows"] if row["category"] == "unverified"]
     for row in unproven:
         assert row["reason"] and row["reason"].strip(), row["path"]
         assert row["evidence"] is None
         assert row["probe"] is None
 
 
-def test_proven_rows_have_probe_and_observation() -> None:
+def test_analogue_rows_have_probe_and_observation() -> None:
     ledger = _ledger()
     for row in ledger["rows"]:
-        if row["category"] != "proven analogue":
+        if row["category"] not in ANALOGUE_CATEGORIES:
             continue
         assert row["probe"], row["path"]
         assert row["command"], row["path"]
@@ -194,13 +214,20 @@ def test_proven_rows_have_probe_and_observation() -> None:
         assert row["result"], row["path"]
 
 
-def test_parity_flag_agrees_with_the_statement() -> None:
+def test_parity_status_is_pending_audit_with_a_complete_statement() -> None:
     ledger = _ledger()
-    unproven = [row for row in ledger["rows"] if row["category"] == "unproven gap"]
-    assert ledger["full_parity_claimed"] is False
-    assert "No full parity is claimed" in ledger["parity_statement"]
-    for row in unproven:
-        assert str(row["id"]) in ledger["parity_statement"]
+    assert ledger["parity_status"] == "pending_audit"
+    assert "full_parity_claimed" not in ledger
+    statement = ledger["parity_statement"]
+    assert "\n" not in statement
+    assert "pending" in statement
+    for category, count in ledger["counts"].items():
+        if category == "total":
+            continue
+        assert category in statement, category
+        assert str(count) in statement, (category, count)
+    for ticket in ("#397", "#403", "#404", "#406", "#408"):
+        assert ticket in statement, ticket
 
 
 def test_ledger_binds_the_proof_ref_and_wheel() -> None:
@@ -290,7 +317,7 @@ def test_ledger_does_not_digest_itself() -> None:
 def test_row_179_records_the_native_allure_proof() -> None:
     ledger = _ledger()
     row = next(row for row in ledger["rows"] if row["id"] == 179)
-    assert row["category"] == "proven analogue"
+    assert row["category"] == "exact analogue"
     evidence = row["evidence"]
     assert evidence["run"] == "46046187337"
     assert evidence["attempt"] == 2
@@ -312,7 +339,7 @@ def test_markdown_projection_matches_the_json() -> None:
             continue
         assert re.search(rf"^\| {re.escape(category)} \| {count} \|$", markdown, re.MULTILINE), category
     agreed = counts["agreed replacement/addition"] + counts["agreed exclusion"]
-    assert f"## Unproven gaps ({counts['unproven gap']})" in markdown
+    assert f"## Unproven gaps ({counts['unverified']})" in markdown
     assert f"## Agreed replacements and exclusions ({agreed})" in markdown
 
     for decision in ledger["decisions"]:
@@ -388,7 +415,7 @@ def test_ledger_is_pending_audit() -> None:
 def test_every_proven_row_has_machine_verifiable_evidence() -> None:
     ledger = _ledger()
     runs = _runs()
-    proven = [row for row in ledger["rows"] if row["category"] == "proven analogue"]
+    proven = [row for row in ledger["rows"] if row["category"] in ANALOGUE_CATEGORIES]
     assert len(proven) == 205
     for row in proven:
         evidence = row.get("evidence")
