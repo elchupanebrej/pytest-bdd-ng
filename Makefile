@@ -27,7 +27,7 @@ test: develop
 # from a temporary working directory.
 .PHONY: check
 check:
-	@base=$$(git merge-base HEAD origin/parity/ledger 2>/dev/null || git merge-base HEAD origin/main 2>/dev/null || git rev-parse HEAD); \
+	@base=$$(git merge-base HEAD origin/parity/ledger 2>/dev/null || git merge-base HEAD origin/default 2>/dev/null || git merge-base HEAD origin/main 2>/dev/null || git rev-parse HEAD); \
 	changed=$$( { git diff --name-only "$$base"...HEAD; git diff --name-only HEAD; git ls-files --others --exclude-standard; } | sort -u ); \
 	if [ -z "$$changed" ]; then echo "make check: no changed files, nothing to check"; exit 0; fi; \
 	existing=$$(printf '%s\n' "$$changed" | while IFS= read -r f; do [ -f "$$f" ] && printf '%s\n' "$$f"; done); \
@@ -35,7 +35,7 @@ check:
 		command -v pre-commit >/dev/null 2>&1 || { echo "make check: pre-commit not found; run ./scripts/bootstrap-dev.sh"; exit 1; }; \
 		printf '%s\n' "$$existing" | xargs pre-commit run --files || exit 1; \
 	fi; \
-	zones_raw=$$(printf '%s\n' "$$changed" | scripts/suspect-zones.sh); \
+	zones_raw=$$(printf '%s\n' "$$changed" | scripts/suspect-zones.sh) || { echo "make check: suspect-zones lookup failed" >&2; exit 1; }; \
 	if printf '%s\n' "$$zones_raw" | grep -qx FULL; then \
 		echo "make check: shared config changed (FULL); no full-suite fallback here, run 'make test' for the full suite"; \
 	fi; \
