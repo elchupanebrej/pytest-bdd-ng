@@ -223,7 +223,7 @@ def test_published_feature_line_anchors_resolve_to_scenarios() -> None:
     )
     assert anchors == {
         "features/debug-mcp-failure-inspection.feature:48",
-        "features/debug-mcp-failure-inspection.feature:59",
+        "features/debug-mcp-failure-inspection.feature:58",
     }
     for anchor in sorted(anchors):
         check_feature_line_anchor(anchor)

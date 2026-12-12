@@ -45,9 +45,9 @@ Declarations: 2; examples executions: 7. The 219-declaration count above is sepa
 | 2 | `11 Mimetype/02 Edge cases.feature.md:4` | 8 | 2 | `.bdd.json5` -> `application/x.struct_bdd+json5` | probe-receipt: [mimetype-examples-evidence.md](evidence/mimetype-examples-evidence.md): `example.bdd.json5 application/x.struct_bdd+json5` |
 | 3 | `11 Mimetype/02 Edge cases.feature.md:4` | 8 | 3 | `.bdd.toml` -> `application/x.struct_bdd+toml` | probe-receipt: [mimetype-examples-evidence.md](evidence/mimetype-examples-evidence.md): `example.bdd.toml application/x.struct_bdd+toml` |
 | 4 | `11 Mimetype/02 Edge cases.feature.md:4` | 8 | 4 | `.bdd.hocon` -> `application/x.struct_bdd+hocon` | probe-receipt: [mimetype-examples-evidence.md](evidence/mimetype-examples-evidence.md): `example.bdd.hocon application/x.struct_bdd+hocon` |
-| 5 | `17 Debug MCP/01 Agentic debugging.feature.md:10` | 18 | 1 | `phase=setup` | `debug-mcp-py314-linux` passed; product `features/debug-mcp-failure-inspection.feature:59` outline row `setup` |
+| 5 | `17 Debug MCP/01 Agentic debugging.feature.md:10` | 18 | 1 | `phase=setup` | `debug-mcp-py314-linux` passed; product `features/debug-mcp-failure-inspection.feature:58` outline row `setup` |
 | 6 | `17 Debug MCP/01 Agentic debugging.feature.md:10` | 18 | 2 | `phase=call` | `debug-mcp-py314-linux` passed; product `features/debug-mcp-failure-inspection.feature:48` "A plain pytest call failure is held with explicit null BDD context" |
-| 7 | `17 Debug MCP/01 Agentic debugging.feature.md:10` | 18 | 3 | `phase=teardown` | `debug-mcp-py314-linux` passed; product `features/debug-mcp-failure-inspection.feature:59` outline row `teardown` |
+| 7 | `17 Debug MCP/01 Agentic debugging.feature.md:10` | 18 | 3 | `phase=teardown` | `debug-mcp-py314-linux` passed; product `features/debug-mcp-failure-inspection.feature:58` outline row `teardown` |
 
 ## Published evidence
 
