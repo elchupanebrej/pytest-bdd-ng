@@ -60,6 +60,30 @@ def test_markdown_feature_heading_passes_and_scenario_heading_fails(tmp_path: Pa
     assert "sample.feature.md:2" in violations[0]
 
 
+def test_group_tag_with_trailing_comment_above_scenario_fails(tmp_path: Path) -> None:
+    violations = _violations(tmp_path, "@e2e # @unit\nScenario: Example\n")
+
+    assert len(violations) == 1
+    assert "@e2e" in violations[0]
+    assert "@unit" not in violations[0]
+
+
+def test_group_tag_with_trailing_comment_above_feature_passes(tmp_path: Path) -> None:
+    assert _violations(tmp_path, "@e2e # comment\nFeature: Example\n") == []
+    assert _violations(tmp_path, "@slow # @e2e\nScenario: Example\n") == []
+
+
+def test_feature_comment_in_plain_feature_does_not_legitimize_scenario(tmp_path: Path) -> None:
+    violations = _violations(tmp_path, "@e2e\n# Feature: Example\nScenario: Example\n")
+
+    assert len(violations) == 1
+    assert "@e2e" in violations[0]
+
+
+def test_feature_heading_in_markdown_feature_still_passes(tmp_path: Path) -> None:
+    assert _violations(tmp_path, "@e2e\n# Feature: Example\n", name="sample.feature.md") == []
+
+
 def test_current_feature_files_have_no_misplaced_group_tags() -> None:
     features_root = REPO_ROOT / "features"
     paths = sorted(features_root.rglob("*.feature")) + sorted(features_root.rglob("*.feature.md"))
