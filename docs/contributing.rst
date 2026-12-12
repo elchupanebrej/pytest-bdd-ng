@@ -5,6 +5,36 @@ This page documents the reproducible documentation environment used by
 maintainers and CI. Feature pages are generated from the Gherkin files; all
 other pages are maintained directly in ``docs/``.
 
+Local quality gate
+------------------
+
+Install the repo's pre-commit hook once per clone, then run the fast local
+gate before pushing::
+
+    ./scripts/bootstrap-dev.sh
+    make check
+
+``bootstrap-dev.sh`` installs ``pre-commit`` when it is missing (via ``uv
+tool``, falling back to ``pip --user``) and installs the hook from
+``.pre-commit-config.yaml`` into the shared git dir. It is idempotent, so
+re-running it is safe.
+
+``make check`` runs ``pre-commit run --files`` on the files changed on your
+branch plus your working tree (including untracked files), then runs the
+suspect-zone tests for those files via ``scripts/suspect-zones.sh``. It
+never runs the full suite, which stays with ``make test`` (tox) and CI.
+
+Two decisions are settled here:
+
+- No full-suite fallback. When ``conftest.py``, ``pyproject.toml`` or
+  ``tox.ini`` changes, ``scripts/suspect-zones.sh`` reports ``FULL``.
+  ``make check`` drops that sentinel, still runs the hooks plus the zones
+  for the remaining changed files, and reminds you to run ``make test``
+  yourself. The full suite takes far too long to hide inside this target.
+- No coverage run. Touched tests are not run under ``coverage run`` here.
+  The coverage gate belongs to the CI coverage lanes (issue #325); keeping
+  ``make check`` coverage-free keeps it fast and orthogonal.
+
 Documentation environment
 -------------------------
 
