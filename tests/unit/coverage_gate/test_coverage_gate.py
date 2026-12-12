@@ -164,6 +164,16 @@ def test_posix_relative_source_scope(tmp_path: Path) -> None:
     ]
 
 
+def test_symlinked_root_attribution(tmp_path: Path) -> None:
+    real_root = tmp_path / "real"
+    canonical = real_root / "src" / "pytest_cuke"
+    canonical.mkdir(parents=True)
+    link_root = tmp_path / "link"
+    link_root.symlink_to(real_root, target_is_directory=True)
+    measured = link_root / "src" / "pytest_cuke" / "mod.py"
+    assert gate.is_under_canonical(str(measured), str(canonical), tmp_path)
+
+
 def test_build_paths_text_dedupes() -> None:
     text = gate.build_paths_text(["/repo/src/pytest_cuke", "/repo/src/pytest_cuke", "/venv/site-packages/pytest_cuke"])
     assert text.count("/repo/src/pytest_cuke") == 1
