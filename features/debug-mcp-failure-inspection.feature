@@ -1,3 +1,4 @@
+@e2e
 Feature: Debug MCP failure inspection
   An installed consumer can leave ordinary failures alone by default and opt in to a
   real MCP inspection session that retains BDD context until an external client releases it.
@@ -44,7 +45,6 @@ Feature: Debug MCP failure inspection
     And pytest output should include "invalid parse_port value: '70000'"
     And the consumer should report no MCP backend import or child process
 
-  @e2e
   Scenario: A plain pytest call failure is held with explicit null BDD context
     Given the pytest-cuke wheel built from this checkout is installed in a fresh consumer project
     And the installed consumer has the optional debug MCP extra installed
@@ -55,7 +55,6 @@ Feature: Debug MCP failure inspection
     And the plain pytest MCP observation should show a "call" failure with null BDD context
     And the MCP discovery record should no longer advertise a live endpoint
 
-  @e2e
   Scenario Outline: Setup and teardown failures use the consumer cache under an outer tox environment
     The test runner may have TOX_ENV_DIR set for its own tox environment. A child
     pytest process must publish setup-failure discovery in the installed consumer's
@@ -75,7 +74,6 @@ Feature: Debug MCP failure inspection
       | setup   |
       | teardown |
 
-  @e2e
   Scenario: A held failure releases on its overall timeout without an MCP client
     Given the pytest-cuke wheel built from this checkout is installed in a fresh consumer project
     And the installed consumer has the optional debug MCP extra installed
@@ -86,7 +84,6 @@ Feature: Debug MCP failure inspection
     And the MCP timeout observation should prove release from the current hold with reason "timeout"
     And the MCP discovery record should no longer advertise a live endpoint
 
-  @e2e
   Scenario: A single external heartbeat holds the failure only until its lease expires
     Given the pytest-cuke wheel built from this checkout is installed in a fresh consumer project
     And the installed consumer has the optional debug MCP extra installed
@@ -97,7 +94,6 @@ Feature: Debug MCP failure inspection
     And the MCP lease observation should prove bounded release from the current hold with reason "lease_expired"
     And the MCP discovery record should no longer advertise a live endpoint
 
-  @e2e
   Scenario: An external release after explicit release returns a controlled error
     Given the pytest-cuke wheel built from this checkout is installed in a fresh consumer project
     And the installed consumer has the optional debug MCP extra installed
@@ -109,7 +105,6 @@ Feature: Debug MCP failure inspection
     And the MCP repeated-release observation should report the controlled unavailable-failure error
     And the MCP discovery record should no longer advertise a live endpoint
 
-  @e2e
   Scenario: Cancelling pytest closes the held failure and debugger child
     Given the pytest-cuke wheel built from this checkout is installed in a fresh consumer project
     And the installed consumer has the optional debug MCP extra installed
@@ -129,7 +124,6 @@ Feature: Debug MCP failure inspection
     When I start installed pytest for MCP inspection with arguments "--rootdir=. --cuke-mcp-on-fail -q"
     Then the selected MCP launch should fail before advertising an endpoint or keeping a child alive
 
-  @e2e
   Scenario: An occupied fixed debugger port leaves no advertised endpoint or live child
     Given the pytest-cuke wheel built from this checkout is installed in a fresh consumer project
     And the installed consumer has the optional debug MCP extra installed
@@ -139,7 +133,6 @@ Feature: Debug MCP failure inspection
     When I start installed pytest for MCP inspection with arguments "--rootdir=. --cuke-mcp-on-fail --cuke-mcp-host=127.0.0.1 --cuke-mcp-port={mcp_occupied_port} -q"
     Then the selected MCP launch should fail before advertising an endpoint or keeping a child alive
 
-  @e2e
   Scenario: Stale client operations cannot affect the next held failure
     Given the pytest-cuke wheel built from this checkout is installed in a fresh consumer project
     And the installed consumer has the optional debug MCP extra installed
@@ -150,7 +143,6 @@ Feature: Debug MCP failure inspection
     And the MCP stale-operation observation should show client errors and preserve the next failure
     And the MCP discovery record should no longer advertise a live endpoint
 
-  @e2e
   Scenario: An external MCP SDK client inspects and releases a failed BDD step
     Given the pytest-cuke wheel built from this checkout is installed in a fresh consumer project
     And the installed consumer has the optional debug MCP extra installed
@@ -171,7 +163,6 @@ Feature: Debug MCP failure inspection
     And consumer artifact "report.json" should retain the failed debugger BDD scenario
     And consumer artifact "messages.ndjson" should retain the debugger failure evidence
 
-  @e2e
   Scenario: A non-loopback MCP bind emits the trust warning
     Given the pytest-cuke wheel built from this checkout is installed in a fresh consumer project
     And the installed consumer has the optional debug MCP extra installed
@@ -181,7 +172,6 @@ Feature: Debug MCP failure inspection
     Then pytest should exit with a non-zero code
     And pytest output should include "WARNING: Debug MCP is bound to a non-local host"
 
-  @e2e
   Scenario: An external MCP client validates and submits a structured investigation artifact
     Given the pytest-cuke wheel built from this checkout is installed in a fresh consumer project
     And the installed consumer has the optional debug MCP extra installed
@@ -196,7 +186,6 @@ Feature: Debug MCP failure inspection
     And consumer artifact "report.json" should retain the failed debugger BDD scenario
     And consumer artifact "messages.ndjson" should retain the debugger failure evidence
 
-  @e2e
   Scenario: Configured artifact directory is used without a CLI override
     Given the pytest-cuke wheel built from this checkout is installed in a fresh consumer project
     And the installed consumer has the optional debug MCP extra installed
@@ -214,7 +203,6 @@ Feature: Debug MCP failure inspection
     And the consumer artifact hook should report the active BDD failure and saved paths under "configured-artifacts"
     And the MCP discovery record should no longer advertise a live endpoint
 
-  @e2e
   Scenario: An external MCP client can submit an artifact for a plain pytest failure
     Given the pytest-cuke wheel built from this checkout is installed in a fresh consumer project
     And the installed consumer has the optional debug MCP extra installed
@@ -228,7 +216,6 @@ Feature: Debug MCP failure inspection
     And the consumer artifact hook should report the active BDD failure and saved paths under "plain-artifacts"
     And the MCP discovery record should no longer advertise a live endpoint
 
-  @e2e
   Scenario: A released failure sequence cannot attach an artifact to the next held failure
     Given the pytest-cuke wheel built from this checkout is installed in a fresh consumer project
     And the installed consumer has the optional debug MCP extra installed
@@ -239,7 +226,6 @@ Feature: Debug MCP failure inspection
     And the MCP artifact client observation should show the stale sequence did not affect the next failure
     And the MCP discovery record should no longer advertise a live endpoint
 
-  @e2e
   Scenario: Filesystem errors leave the held failure available for release
     Given the pytest-cuke wheel built from this checkout is installed in a fresh consumer project
     And the installed consumer has the optional debug MCP extra installed
@@ -252,7 +238,6 @@ Feature: Debug MCP failure inspection
     And consumer artifact "report.json" should retain the failed debugger BDD scenario
     And the MCP discovery record should no longer advertise a live endpoint
 
-  @e2e
   Scenario: Continuing the advertised debugger session releases the exact held failure
     Given the pytest-cuke wheel built from this checkout is installed in a fresh consumer project
     And the installed consumer has the optional debug MCP extra installed

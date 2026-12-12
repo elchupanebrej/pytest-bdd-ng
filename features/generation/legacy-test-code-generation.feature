@@ -1,7 +1,7 @@
+@e2e
 Feature: Legacy test code generation
   Generated source remains valid when Gherkin adds conjunction step types.
 
-  @e2e
   Scenario: Conjunctions and Unicode text produce valid Python bindings
     Given the pytest-cuke wheel built from this checkout is installed in a fresh step generation consumer project
     And consumer file "features/generated-source.feature" contains:
