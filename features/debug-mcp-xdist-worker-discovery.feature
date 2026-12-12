@@ -31,7 +31,6 @@ Feature: Debug MCP xdist worker discovery
     And both duplicate worker services should close while preserving the pytest failure
     And identical worker failures should produce separate artifact paths and written release status
 
-  @e2e
   Scenario: A controller registry carries worker holds without shared worker state
     Given the pytest-cuke wheel built from this checkout is installed in a fresh consumer project
     And the installed consumer has the optional debug MCP extra installed
