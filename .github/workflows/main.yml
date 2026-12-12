@@ -54,7 +54,7 @@ jobs:
         run: python scripts/env_matrix.py --job quality --github-output
 
   fast-pr:
-    if: github.event_name == 'pull_request' || (github.event_name == 'push' && !(github.ref_name == 'default' || startsWith(github.ref_name, 'integration/') || startsWith(github.ref_name, 'parity/')))
+    if: github.event_name == 'pull_request' || (github.event_name == 'push' && !(github.ref_type == 'tag' || github.ref_name == 'default' || startsWith(github.ref_name, 'integration/') || startsWith(github.ref_name, 'parity/')))
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -92,7 +92,7 @@ jobs:
         run: python -m pytest features/compatibility/environment-inventory.feature -m e2e -q
 
   live-formatters-acceptance:
-    if: github.event_name != 'push' || github.ref_name == 'default' || startsWith(github.ref_name, 'integration/') || startsWith(github.ref_name, 'parity/')
+    if: github.event_name != 'push' || github.ref_type == 'tag' || github.ref_name == 'default' || startsWith(github.ref_name, 'integration/') || startsWith(github.ref_name, 'parity/')
     name: Live formatter acceptance (${{ matrix.cell.id }})
     needs: matrix-select
     runs-on: ${{ matrix.cell.runner }}
@@ -140,7 +140,7 @@ jobs:
           cell: ${{ matrix.cell.id }}
 
   full-matrix:
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref_name == 'default' || startsWith(github.ref_name, 'integration/') || startsWith(github.ref_name, 'parity/')))
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref_type == 'tag' || github.ref_name == 'default' || startsWith(github.ref_name, 'integration/') || startsWith(github.ref_name, 'parity/')))
     name: Full runtime matrix (${{ matrix.cell.id }} / ${{ matrix.cell.tox_environment || 'all' }})
     needs: matrix-select
     runs-on: ${{ matrix.cell.runner }}
@@ -201,7 +201,7 @@ jobs:
           cell: ${{ matrix.cell.id }}
 
   optional-integrations:
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref_name == 'default' || startsWith(github.ref_name, 'integration/') || startsWith(github.ref_name, 'parity/')))
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref_type == 'tag' || github.ref_name == 'default' || startsWith(github.ref_name, 'integration/') || startsWith(github.ref_name, 'parity/')))
     name: Optional integration acceptance (${{ matrix.cell.id }} / ${{ matrix.cell.tox_environment || 'all' }})
     needs: matrix-select
     runs-on: ${{ matrix.cell.runner }}
@@ -254,7 +254,7 @@ jobs:
           cell: ${{ matrix.cell.id }}
 
   remote:
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref_name == 'default' || startsWith(github.ref_name, 'integration/') || startsWith(github.ref_name, 'parity/')))
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref_type == 'tag' || github.ref_name == 'default' || startsWith(github.ref_name, 'integration/') || startsWith(github.ref_name, 'parity/')))
     name: Remote xdist acceptance (${{ matrix.cell.id }})
     needs: matrix-select
     runs-on: ${{ matrix.cell.runner }}
@@ -299,7 +299,7 @@ jobs:
           cell: ${{ matrix.cell.id }}
 
   browser-report:
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref_name == 'default' || startsWith(github.ref_name, 'integration/') || startsWith(github.ref_name, 'parity/')))
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref_type == 'tag' || github.ref_name == 'default' || startsWith(github.ref_name, 'integration/') || startsWith(github.ref_name, 'parity/')))
     name: Browser report acceptance (${{ matrix.cell.id }})
     needs: matrix-select
     runs-on: ${{ matrix.cell.runner }}
@@ -354,7 +354,7 @@ jobs:
           cell: ${{ matrix.cell.id }}
 
   native-go-parser:
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref_name == 'default' || startsWith(github.ref_name, 'integration/') || startsWith(github.ref_name, 'parity/')))
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref_type == 'tag' || github.ref_name == 'default' || startsWith(github.ref_name, 'integration/') || startsWith(github.ref_name, 'parity/')))
     name: Native Go parser acceptance (${{ matrix.cell.id }})
     needs: matrix-select
     runs-on: ${{ matrix.cell.runner }}
@@ -448,7 +448,7 @@ jobs:
           cell: ${{ matrix.cell.id }}
 
   aggregate-proof:
-    if: always() && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref_name == 'default' || startsWith(github.ref_name, 'integration/') || startsWith(github.ref_name, 'parity/'))))
+    if: always() && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref_type == 'tag' || github.ref_name == 'default' || startsWith(github.ref_name, 'integration/') || startsWith(github.ref_name, 'parity/'))))
     needs: [matrix-select, full-matrix, optional-integrations, remote, browser-report, live-formatters-acceptance, native-go-parser, quality]
     runs-on: ubuntu-latest
     steps:
