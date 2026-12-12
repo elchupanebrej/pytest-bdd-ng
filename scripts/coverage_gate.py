@@ -346,6 +346,29 @@ def classify_fragments(
     return eligible, excluded
 
 
+def unreadable_fragments(eligible: list[Path]) -> list[Path]:
+    """Fragments coverage cannot read; combine would only warn and drop them."""
+    try:
+        from coverage import CoverageData  # noqa: PLC0415
+    except ImportError:
+        return list(eligible)
+    bad: list[Path] = []
+    for path in eligible:
+        try:
+            size = path.stat().st_size
+            if size == 0:
+                raise ValueError("empty fragment")
+            data = CoverageData(basename=str(path), read_only=True)
+            try:
+                data.read()
+                list(data.measured_files())
+            finally:
+                data.close()
+        except Exception:  # any read failure means unreadable evidence
+            bad.append(path)
+    return bad
+
+
 # --- Path normalization -----------------------------------------------------
 
 
@@ -1416,6 +1439,14 @@ def cmd_run(args: argparse.Namespace) -> int:  # noqa: PLR0911
         pid = fragment_pid(path.name)
         if pid is not None and pid not in fragments_by_pid:
             fragments_by_pid[pid] = path
+    corrupt_fragments = unreadable_fragments(eligible)
+    for path in corrupt_fragments:
+        diagnostics.append(
+            diagnostic("combine_failed", "error", f"coverage fragment unreadable: {path.name}", path.name)
+        )
+        pid = fragment_pid(path.name)
+        if pid is not None and fragments_by_pid.get(pid) == path:
+            del fragments_by_pid[pid]
     parent_fragment = fragments_by_pid.get(parent_pid)
 
     valid_witnesses, invalid_witnesses, witness_diags = validate_witnesses(witnesses_dir, token, manifest)
@@ -1476,7 +1507,9 @@ def cmd_run(args: argparse.Namespace) -> int:  # noqa: PLR0911
         ],
     }
 
-    has_run_incomplete = has_witness_error or promised_flags["not_launched"] or promised_flags["invalid"]
+    has_run_incomplete = (
+        has_witness_error or promised_flags["not_launched"] or promised_flags["invalid"] or bool(corrupt_fragments)
+    )
     if not eligible:
         diagnostics.append(diagnostic("run_no_fragments", "error", "no token fragments were produced"))
         has_run_incomplete = True
@@ -1498,16 +1531,23 @@ def cmd_run(args: argparse.Namespace) -> int:  # noqa: PLR0911
     overall_percent: float | None = None
     under_floor_flag = False
 
-    if eligible:
+    readable_fragments = [p for p in eligible if p not in corrupt_fragments]
+    if readable_fragments:
         receipt["run"]["phase"] = "combine"
-        combine_env_args = ["combine", "--rcfile", str(cfg_path), "--keep"] + [str(p) for p in eligible]
+        combine_env_args = ["combine", "--rcfile", str(cfg_path), "--keep"] + [str(p) for p in readable_fragments]
         combined_result = _run_coverage(repo, cfg_path, combined_base, combine_env_args, cwd=repo)
-        if combined_result.returncode != 0:
-            diagnostics.append(
-                diagnostic(
-                    "combine_failed", "error", f"coverage combine failed: {combined_result.stderr.strip()[:400]}"
+        combine_output = f"{combined_result.stdout or ''}\n{combined_result.stderr or ''}"
+        warned_fragments = [p for p in readable_fragments if p.name in combine_output]
+        if combined_result.returncode != 0 or warned_fragments:
+            detail = combined_result.stderr.strip()[:400]
+            for path in warned_fragments:
+                diagnostics.append(
+                    diagnostic(
+                        "combine_failed", "error", f"coverage combine warned on fragment: {path.name}", path.name
+                    )
                 )
-            )
+            if combined_result.returncode != 0:
+                diagnostics.append(diagnostic("combine_failed", "error", f"coverage combine failed: {detail}"))
             has_run_incomplete = True
         else:
             receipt["combined"]["data_file"] = f"combined/.coverage.{token}"

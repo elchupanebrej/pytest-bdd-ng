@@ -126,6 +126,16 @@ def test_parent_case():
         assert rc == 0, out
         return
 
+    if mode == "corrupt_child":
+        rc, out = launch_child(sys.executable, slot=slot)
+        assert rc == 0, out
+        fragdir = Path(os.environ["COVERAGE_FILE"]).parent
+        token = os.environ["PYTEST_CUKE_COVERAGE_TOKEN"]
+        for frag in fragdir.glob(f".coverage.{token}.*"):
+            if f".pid{os.getpid()}." not in frag.name:
+                frag.write_text("garbage not a coverage database", encoding="utf-8")
+        return
+
     if mode == "missing_child":
         rc, out = launch_child(os.environ["GATE_UNINSTRUMENTED_PYTHON"], slot=slot)
         assert rc == 0, out
@@ -294,6 +304,24 @@ def test_gate_measurement_missing_uninstrumented(fake_repo: Path, uninstrumented
     assert instance["status"] == "missing_fragment"
     assert instance["fragment"] is None
     assert receipt["promised_children"][0]["status"] == "missing_fragment"
+
+
+def test_gate_corrupt_child_fragment_not_measured(fake_repo: Path) -> None:
+    manifest = _manifest(fake_repo, slot="subprocess-component", kind="inherited", name="corrupt.json")
+    result, token_dir = run_gate(
+        fake_repo,
+        manifest=manifest,
+        case="corrupt_child",
+        extra_env={"GATE_SLOT": "subprocess-component"},
+    )
+    receipt = read_receipt(token_dir)
+    assert result.returncode == 2
+    assert receipt["outcome"] == "run_incomplete"
+    combine_diags = [d for d in receipt["diagnostics"] if d["code"] == "combine_failed"]
+    assert combine_diags
+    assert any(".coverage." in (d.get("subject") or d["message"]) for d in combine_diags)
+    assert receipt["promised_children"][0]["status"] != "measured"
+    assert receipt["promised_children"][0]["instances"][0]["status"] != "measured"
 
 
 def test_gate_child_not_launched(fake_repo: Path) -> None:

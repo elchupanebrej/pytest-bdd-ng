@@ -141,6 +141,14 @@ def test_fragment_classification(tmp_path: Path) -> None:
     assert reasons["random.txt"] == "foreign_token"
 
 
+def test_unreadable_fragments(tmp_path: Path) -> None:
+    garbage = tmp_path / ".coverage.tok.host.pid1.x"
+    garbage.write_text("garbage", encoding="utf-8")
+    empty = tmp_path / ".coverage.tok.host.pid2.x"
+    empty.write_bytes(b"")
+    assert gate.unreadable_fragments([garbage, empty]) == [garbage, empty]
+
+
 def test_fragment_pid() -> None:
     assert gate.fragment_pid(".coverage.tok.host.pid1234.rand") == 1234
     assert gate.fragment_pid(".coverage.tok") is None
@@ -341,7 +349,7 @@ def test_tox_proof_lanes_collect_primary_suite() -> None:
     assert len(proof_lines) == 2
     for line in proof_lines:
         assert "tests/integration/test_installed_consumer_coverage.py" not in line
-        assert 'not e2e and not external and not typecheck and not doc_gen' in line
+        assert "not e2e and not external and not typecheck and not doc_gen" in line
 
 
 def test_describe_payload_shape() -> None:
