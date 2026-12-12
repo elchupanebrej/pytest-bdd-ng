@@ -20,6 +20,7 @@ def _load_gate():
     spec = importlib.util.spec_from_file_location("coverage_gate_pdi", PROJECT_ROOT / "scripts" / "coverage_gate.py")
     assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
     spec.loader.exec_module(module)
     return module
 
