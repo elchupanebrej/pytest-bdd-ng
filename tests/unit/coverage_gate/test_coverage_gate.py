@@ -7,7 +7,10 @@ import csv
 import hashlib
 import importlib.util
 import json
+import shutil
+import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -366,6 +369,56 @@ def test_tox_proof_lanes_collect_primary_suite() -> None:
     for line in proof_lines:
         assert "tests/integration/test_installed_consumer_coverage.py" not in line
         assert "not e2e and not external and not typecheck and not doc_gen" in line
+
+
+def _cmd_run_args(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    shutil.copy2(PROJECT_ROOT / ".coveragerc", repo / ".coveragerc")
+    sha = "a" * 40
+    monkeypatch.setattr(gate, "repo_root", lambda: repo)
+    monkeypatch.setattr(gate, "resolve_revision", lambda repo_, expected: (sha, sha, sha, True))
+    monkeypatch.setattr(gate, "tracked_tree_clean", lambda repo_: True)
+    return repo, SimpleNamespace(
+        profile="py314-pytestlatest-coverage-lin",
+        revision="HEAD",
+        work_dir=".coverage-runs",
+        promised_children=None,
+        artifact_manifest=None,
+        command=[sys.executable, "-c", "pass"],
+    )
+
+
+def test_cmd_run_unexpected_run_exception_writes_receipt(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    repo, args = _cmd_run_args(tmp_path, monkeypatch)
+
+    def boom(*_args: object, **_kwargs: object) -> None:
+        raise RuntimeError("boom config write")
+
+    monkeypatch.setattr(gate, "write_per_run_coveragerc", boom)
+    assert gate.cmd_run(args) == 2
+    receipts = list((repo / ".coverage-runs").glob("*/receipt.json"))
+    assert len(receipts) == 1
+    receipt = json.loads(receipts[0].read_text(encoding="utf-8"))
+    assert receipt["outcome"] == "run_incomplete"
+    assert receipt["exit_code"] == 2
+    assert receipt["run"]["phase"] == "run"
+    diags = [d for d in receipt["diagnostics"] if d["code"] == "run_failed"]
+    assert diags and "boom config write" in diags[0]["message"]
+
+
+def test_cmd_run_unexpected_exception_unwritable_receipt_exits_2(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _repo, args = _cmd_run_args(tmp_path, monkeypatch)
+
+    def boom(cfg_path: Path, **_kwargs: object) -> None:
+        (cfg_path.parent / "receipt.json").mkdir()
+        raise RuntimeError("boom config write")
+
+    monkeypatch.setattr(gate, "write_per_run_coveragerc", boom)
+    assert gate.cmd_run(args) == 2
+    assert "cannot write receipt" in capsys.readouterr().err
 
 
 def test_describe_payload_shape() -> None:

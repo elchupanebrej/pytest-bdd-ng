@@ -41,6 +41,7 @@ TOKEN_ENV = "PYTEST_CUKE_COVERAGE_TOKEN"  # noqa: S105
 ARTIFACT_MANIFEST_ENV = "PYTEST_CUKE_COVERAGE_ARTIFACT_MANIFEST"
 INSTALLED_PROOF_ENV = "PYTEST_CUKE_INSTALLED_CONSUMER_PROOF"
 PROOF_SLOT = "installed-wheel-consumer"
+_ACTIVE_RUN: dict[str, Any] = {}
 
 GATED_PROFILES: tuple[str, ...] = tuple(
     [f"py{py}-pytestlatest-coverage-{suffix}" for py in (311, 312, 313, 314, 315) for suffix in ("lin", "mac", "win")]
@@ -1219,7 +1220,7 @@ def _parent_probe_total(
     return result
 
 
-def cmd_run(args: argparse.Namespace) -> int:  # noqa: PLR0911
+def _cmd_run_impl(args: argparse.Namespace) -> int:  # noqa: PLR0911
     repo = repo_root()
     started_at = now_iso()
     profile = args.profile or ""
@@ -1260,6 +1261,8 @@ def cmd_run(args: argparse.Namespace) -> int:  # noqa: PLR0911
         else f"{work_dir.name}/{token}/combined"
     )
     diagnostics: list[dict[str, Any]] = receipt["diagnostics"]
+    _ACTIVE_RUN["receipt_path"] = receipt_path
+    _ACTIVE_RUN["receipt"] = receipt
 
     try:
         for directory in (fragments_dir, combined_dir, witnesses_dir):
@@ -1428,6 +1431,7 @@ def cmd_run(args: argparse.Namespace) -> int:  # noqa: PLR0911
         print(f"coverage-gate: outcome=run_incomplete phase=preflight token={token}")
         return 2
 
+    receipt["run"]["phase"] = "run"
     canonical_root_abs = (repo / "src" / "pytest_cuke").resolve()
     cfg_path = token_dir / "coveragerc.ini"
     fragments_base = fragments_dir / f".coverage.{token}"
@@ -1715,6 +1719,25 @@ def cmd_run(args: argparse.Namespace) -> int:  # noqa: PLR0911
         return 2
     print(f"coverage-gate: outcome={outcome} token={token} receipt={receipt_path}")
     return EXIT_CODES[outcome]
+
+
+def cmd_run(args: argparse.Namespace) -> int:
+    _ACTIVE_RUN.clear()
+    try:
+        return _cmd_run_impl(args)
+    except Exception as error:  # unexpected run-phase failure must still leave a receipt
+        receipt_path = _ACTIVE_RUN.get("receipt_path")
+        receipt = _ACTIVE_RUN.get("receipt")
+        if receipt_path is None or receipt is None:
+            print(f"coverage-gate: unexpected failure: {type(error).__name__}: {error}", file=sys.stderr)
+            return 2
+        receipt["diagnostics"].append(diagnostic("run_failed", "error", f"unexpected {type(error).__name__}: {error}"))
+        receipt["outcome"] = "run_incomplete"
+        receipt["exit_code"] = 2
+        if not write_receipt(receipt_path, receipt):
+            return 2
+        print(f"coverage-gate: outcome=run_incomplete token={receipt['run']['token']} receipt={receipt_path}")
+        return 2
 
 
 def _is_relative_to(path: Path, parent: Path) -> bool:
