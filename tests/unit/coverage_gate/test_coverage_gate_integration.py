@@ -465,6 +465,30 @@ def test_gate_artifact_hash_mismatch(fake_repo: Path, tmp_path: Path) -> None:
     assert receipt["installed_consumers"][0]["slot"] == "installed-wheel-consumer"
 
 
+def test_gate_empty_artifact_manifest_missing_provisioned_spec(fake_repo: Path) -> None:
+    manifest = _manifest(fake_repo, slot="installed-wheel-consumer", kind="provisioned", name="emptyart.json")
+    revision = subprocess.run(
+        ["git", "-C", str(fake_repo), "rev-parse", "HEAD"], capture_output=True, text=True, check=True
+    ).stdout.strip()
+    artifact = fake_repo / "artifact-empty.json"
+    artifact.write_text(
+        json.dumps({"schema_version": 1, "revision": revision, "artifacts": {}}),
+        encoding="utf-8",
+    )
+    result, token_dir = run_gate(
+        fake_repo,
+        manifest=manifest,
+        artifact="artifact-empty.json",
+        case="identity_child",
+        extra_env={"GATE_SLOT": "installed-wheel-consumer", "GATE_SLOT_KIND": "provisioned"},
+    )
+    receipt = read_receipt(token_dir)
+    assert result.returncode == 2
+    assert receipt["outcome"] == "run_incomplete"
+    assert receipt["run"]["phase"] == "preflight"
+    assert "artifact_manifest_invalid" in codes(receipt)
+
+
 def test_gate_repeat_fresh_token_deterministic(fake_repo: Path) -> None:
     manifest = _manifest(fake_repo, slot="subprocess-component", kind="inherited", name="repeat.json")
     totals: list[dict] = []

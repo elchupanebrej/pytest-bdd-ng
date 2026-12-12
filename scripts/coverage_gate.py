@@ -967,6 +967,17 @@ def check_installed_consumers(
                     )
                 )
                 failed = True
+        for child in manifest.children:
+            if child.kind == "provisioned" and child.id not in specs:
+                diagnostics.append(
+                    diagnostic(
+                        "artifact_manifest_invalid",
+                        "error",
+                        f"artifact manifest missing spec for provisioned slot {child.id!r}",
+                        child.id,
+                    )
+                )
+                failed = True
     return entries, diagnostics, failed
 
 
@@ -1369,6 +1380,18 @@ def cmd_run(args: argparse.Namespace) -> int:  # noqa: PLR0911
                 "profile declares a provisioned slot and requires --artifact-manifest",
             )
         )
+    if manifest is not None and args.artifact_manifest:
+        for child in manifest.children:
+            if child.kind == "provisioned" and child.id not in artifact_specs:
+                has_preflight_error = True
+                diagnostics.append(
+                    diagnostic(
+                        "artifact_manifest_invalid",
+                        "error",
+                        f"artifact manifest missing spec for provisioned slot {child.id!r}",
+                        child.id,
+                    )
+                )
 
     # 6/7. token directory + command
     if token_existed:
