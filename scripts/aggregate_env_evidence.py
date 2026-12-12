@@ -907,11 +907,18 @@ def verify_coverage_receipts(root: Path, expected_sha: str) -> tuple[dict[str, A
             errors.append(f"missing coverage receipt for gated profile {profile}")
             profiles[profile] = None
             continue
+        if len(entries) != 1:
+            errors.append(f"duplicate coverage receipts for gated profile {profile}: {len(entries)}")
         for entry in entries:
             run = entry["run"]
             revision = run.get("revision") if isinstance(run, dict) else {}
             if entry.get("outcome") != "passed":
                 errors.append(f"coverage receipt for {profile} reports outcome {entry.get('outcome')!r}")
+            if entry.get("exit_code") != 0:
+                errors.append(f"coverage receipt for {profile} reports exit_code {entry.get('exit_code')!r}")
+            combined = entry.get("combined") if isinstance(entry.get("combined"), dict) else {}
+            if combined.get("floor") != 85:
+                errors.append(f"coverage receipt for {profile} reports floor {combined.get('floor')!r}; expected 85")
             if (
                 not isinstance(revision, dict)
                 or revision.get("observed") != expected_sha
