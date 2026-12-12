@@ -84,11 +84,24 @@ def test_installed_wheel_consumer_launches_measured_child(tmp_path: Path) -> Non
 
     child_dir = tmp_path / "consumer"
     child_dir.mkdir()
+    (child_dir / "pyproject.toml").write_text("[tool.pytest.ini_options]\ntestpaths = ['.']\n", encoding="utf-8")
     (child_dir / "test_child.py").write_text(CHILD_TEST, encoding="utf-8")
     child_env = os.environ.copy()
     child_env.pop("PYTHONPATH", None)
+    child_command = [
+        str(consumer_python),
+        "-m",
+        "pytest",
+        "-q",
+        "-s",
+        "-p",
+        "no:cacheprovider",
+        "-p",
+        "no:cuke",
+        str(child_dir / "test_child.py"),
+    ]
     process = subprocess.Popen(
-        [str(consumer_python), "-m", "pytest", "-q", "-s", "-p", "no:cacheprovider", str(child_dir / "test_child.py")],
+        child_command,
         cwd=str(child_dir),
         env=child_env,
         stdout=subprocess.PIPE,
@@ -106,7 +119,7 @@ def test_installed_wheel_consumer_launches_measured_child(tmp_path: Path) -> Non
         "instance": str(process.pid),
         "pid": process.pid,
         "kind": "provisioned",
-        "command": [str(consumer_python), "-m", "pytest", "-q", str(child_dir / "test_child.py")],
+        "command": child_command,
         "interpreter": str(consumer_python),
         "started_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "exit_code": process.returncode,

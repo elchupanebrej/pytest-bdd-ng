@@ -186,7 +186,11 @@ def coveragerc_values(parser: configparser.ConfigParser) -> dict[str, str]:
 def git_text(repo: Path, *args: str) -> str | None:
     try:
         result = subprocess.run(  # noqa: S603
-            ["git", "-C", str(repo), *args], capture_output=True, text=True, check=False, timeout=60  # noqa: S607
+            ["git", "-C", str(repo), *args],  # noqa: S607
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=60,
         )
     except (OSError, subprocess.TimeoutExpired):
         return None
@@ -790,7 +794,8 @@ def verify_record(root: Path, version: str) -> tuple[bool, str | None]:
                 if len(row) >= 2:
                     entries[row[0]] = row[1]
         for installed in sorted(root.rglob("*")):
-            if not installed.is_file():
+            # Runtime bytecode caches are generated on import, not installed files.
+            if not installed.is_file() or "__pycache__" in installed.parts or installed.suffix in (".pyc", ".pyo"):
                 continue
             rel = installed.relative_to(root.parent).as_posix()
             record_hash = entries.get(rel)
