@@ -359,6 +359,23 @@ def test_verify_record_blank_hash_fails_for_package_file(tmp_path: Path) -> None
     assert error is not None and "mod.py" in error
 
 
+def test_tox_gated_commands_use_envpython() -> None:
+    # Bare `python` relies on PATH/executable search, which does not reach the
+    # gate's nested child on Windows; gated lanes must pin {envpython} for both
+    # the gate launch and the gated test command.
+    lines = (PROJECT_ROOT / "tox.ini").read_text(encoding="utf-8").splitlines()
+    gated = [
+        line for line in lines if "coverage_gate.py run" in line or "coverage_gate.py prepare-artifact" in line
+    ]
+    assert len(gated) == 6
+    for line in gated:
+        command = line.split(": ", 1)[-1]
+        assert command.startswith("{envpython} scripts/coverage_gate.py"), line
+        assert "python" not in command.replace("{envpython}", "").split(), line
+        if " run " in command:
+            assert "-- {envpython} -m pytest" in command, line
+
+
 def test_tox_proof_lanes_collect_primary_suite() -> None:
     # Explicit path args replace testpaths, so proof lanes must rely on the
     # primary selector collecting tests/ (proof test is under testpaths and

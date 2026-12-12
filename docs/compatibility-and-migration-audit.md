@@ -219,8 +219,8 @@ platforms, and the older pytest lines have dedicated Linux lanes:
 
 The 16 gated coverage lanes (`py{311..315}-pytestlatest-coverage-{lin,mac,win}`
 and `pypy312-pytestlatest-coverage-lin`) run their primary suite through
-`python scripts/coverage_gate.py run --profile <tox-env> --revision HEAD
---work-dir .coverage-runs -- python -m pytest -m "not e2e and not external and
+`{envpython} scripts/coverage_gate.py run --profile <tox-env> --revision HEAD
+--work-dir .coverage-runs -- {envpython} -m pytest -m "not e2e and not external and
 not typecheck and not doc_gen" -q`, locally and in the pull-request
 `coverage-gate` CI job, which retains each lane's `receipt.json` and combined
 `coverage.json`/`coverage.xml`. The two CPython 3.15 Linux/Windows lanes also
