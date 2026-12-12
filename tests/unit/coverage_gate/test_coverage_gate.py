@@ -340,6 +340,22 @@ def test_verify_record_ok_and_tampered(tmp_path: Path) -> None:
     assert error is not None and "mod.py" in error
 
 
+def test_verify_record_blank_hash_fails_for_package_file(tmp_path: Path) -> None:
+    root = _make_installed(tmp_path)
+    record = root.parent / "pytest_cuke-2.3.1.dist-info" / "RECORD"
+    with record.open(encoding="utf-8", newline="") as handle:
+        rows = list(csv.reader(handle))
+    for row in rows:
+        if row and row[0] == "pytest_cuke/mod.py":
+            row[1] = ""
+    with record.open("w", encoding="utf-8", newline="") as handle:
+        csv.writer(handle).writerows(rows)
+    (root / "mod.py").write_text("X = 999\n", encoding="utf-8")
+    ok, error = gate.verify_record(root, "2.3.1")
+    assert not ok
+    assert error is not None and "mod.py" in error
+
+
 def test_tox_proof_lanes_collect_primary_suite() -> None:
     # Explicit path args replace testpaths, so proof lanes must rely on the
     # primary selector collecting tests/ (proof test is under testpaths and

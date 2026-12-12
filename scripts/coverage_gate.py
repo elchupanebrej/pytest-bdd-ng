@@ -825,7 +825,16 @@ def verify_record(root: Path, version: str) -> tuple[bool, str | None]:
             if record_hash is None:
                 error = f"installed file {rel} missing from RECORD"
                 break
-            if record_hash and not _record_hash_matches(record_hash, installed.read_bytes()):
+            # Blank hash is legitimate only for the .dist-info/RECORD entry itself.
+            is_record_entry = PurePosixPath(rel).name == "RECORD" and PurePosixPath(rel).parent.name.endswith(
+                ".dist-info"
+            )
+            if not record_hash:
+                if not is_record_entry:
+                    error = f"installed file {rel} has blank RECORD hash"
+                    break
+                continue
+            if not _record_hash_matches(record_hash, installed.read_bytes()):
                 error = f"installed file {rel} hash does not match RECORD"
                 break
     return error is None, error
