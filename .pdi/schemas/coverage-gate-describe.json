@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": ".pdi/schemas/coverage-gate-describe.json",
+  "type": "object",
+  "required": [
+    "capability",
+    "contract_schema",
+    "receipt_schema",
+    "describe_schema",
+    "product",
+    "command_template",
+    "outcomes",
+    "exit_codes",
+    "gated_profiles",
+    "proof_profiles",
+    "utility"
+  ],
+  "properties": {
+    "capability": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": {
+        "name": {"type": "string", "const": "coverage.gate"},
+        "version": {"type": "string", "const": "1.0"}
+      },
+      "additionalProperties": false
+    },
+    "contract_schema": {"type": "string", "const": "1.1"},
+    "receipt_schema": {"type": "string", "const": ".pdi/schemas/coverage-receipt.json"},
+    "describe_schema": {"type": "string", "const": ".pdi/schemas/coverage-gate-describe.json"},
+    "product": {
+      "type": "object",
+      "required": ["name", "display_name"],
+      "properties": {
+        "name": {"type": "string", "const": "pytest-cuke"},
+        "display_name": {"type": "string", "const": "pytest-bdd-ng"}
+      },
+      "additionalProperties": false
+    },
+    "command_template": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "outcomes": {
+      "type": "array",
+      "items": {"type": "string", "enum": ["passed", "test_failed", "run_incomplete", "foreign_or_stale_data", "measurement_missing", "under_floor"]},
+      "uniqueItems": true
+    },
+    "exit_codes": {
+      "type": "object",
+      "required": ["passed", "test_failed", "run_incomplete", "foreign_or_stale_data", "measurement_missing", "under_floor"],
+      "properties": {
+        "passed": {"type": "integer", "const": 0},
+        "test_failed": {"type": "integer", "const": 1},
+        "run_incomplete": {"type": "integer", "const": 2},
+        "foreign_or_stale_data": {"type": "integer", "const": 2},
+        "measurement_missing": {"type": "integer", "const": 2},
+        "under_floor": {"type": "integer", "const": 2}
+      },
+      "additionalProperties": false
+    },
+    "gated_profiles": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true},
+    "proof_profiles": {"type": "array", "items": {"type": "string"}},
+    "utility": {
+      "type": "object",
+      "required": ["name", "command"],
+      "properties": {
+        "name": {"type": "string", "const": "coverage.gate"},
+        "command": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
