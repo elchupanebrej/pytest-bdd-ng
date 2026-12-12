@@ -332,6 +332,18 @@ def test_verify_record_ok_and_tampered(tmp_path: Path) -> None:
     assert error is not None and "mod.py" in error
 
 
+def test_tox_proof_lanes_collect_primary_suite() -> None:
+    # Explicit path args replace testpaths, so proof lanes must rely on the
+    # primary selector collecting tests/ (proof test is under testpaths and
+    # self-skips outside gate mode).
+    lines = (PROJECT_ROOT / "tox.ini").read_text(encoding="utf-8").splitlines()
+    proof_lines = [line for line in lines if "coverage_gate.py run" in line and "--artifact-manifest" in line]
+    assert len(proof_lines) == 2
+    for line in proof_lines:
+        assert "tests/integration/test_installed_consumer_coverage.py" not in line
+        assert 'not e2e and not external and not typecheck and not doc_gen' in line
+
+
 def test_describe_payload_shape() -> None:
     payload = gate.describe_payload()
     assert payload["capability"] == {"name": "coverage.gate", "version": "1.0"}
