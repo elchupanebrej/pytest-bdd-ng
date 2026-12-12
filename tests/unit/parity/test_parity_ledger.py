@@ -20,6 +20,7 @@ PRIVATE_PATH = re.compile(
     r"(/mnt/[a-z]|(?<![A-Za-z])[A-Za-z]:[\\/]|/home/|/tmp/|"
     r"pytest-bdd-ng-harness|\.\./pytest-bdd-ng)"
 )
+FEATURE_LINE_ANCHOR = re.compile(r"features/[^\s`\"'|\[\]:]+:\d+")
 RUN_JOBS = Path(__file__).resolve().parent / "ci-run-jobs.json"
 CATEGORIES = {
     "exact analogue",
@@ -123,6 +124,27 @@ def check_superseded_row(row: dict, runs: dict) -> None:
     assert run["jobs"].get(superseded["job"]) == "success", f"row {row['id']} superseding job did not succeed"
 
 
+def check_feature_line_anchor(locator: str, repo_root: Path = REPO_ROOT) -> None:
+    """A published features/...:line anchor lands on a Scenario declaration."""
+    path_text, _, line_text = locator.rpartition(":")
+    line_no = int(line_text)
+    target = repo_root / path_text
+    assert target.is_file(), f"stale feature anchor {locator}: file missing"
+    lines = target.read_text(encoding="utf-8").splitlines()
+    assert 1 <= line_no <= len(lines), f"stale feature anchor {locator}: line out of range"
+    resolved = lines[line_no - 1].lstrip()
+    assert resolved.startswith(("Scenario:", "Scenario Outline:")), (
+        f"stale feature anchor {locator}: line is {resolved!r}"
+    )
+
+
+def _published_feature_line_anchors(*texts: str) -> set[str]:
+    anchors: set[str] = set()
+    for text in texts:
+        anchors.update(FEATURE_LINE_ANCHOR.findall(text))
+    return anchors
+
+
 def _validate_examples(ledger: dict, repo_root: Path = REPO_ROOT) -> None:
     examples = ledger["examples"]
     rows = examples["rows"]
@@ -192,6 +214,52 @@ def test_validate_examples_rejects_a_probe_row_without_a_receipt() -> None:
     row["evidence"].pop("receipt")
     with pytest.raises(AssertionError, match="no CI run or published receipt"):
         _validate_examples(broken)
+
+
+def test_published_feature_line_anchors_resolve_to_scenarios() -> None:
+    anchors = _published_feature_line_anchors(
+        LEDGER.read_text(encoding="utf-8"),
+        LEDGER_MD.read_text(encoding="utf-8"),
+    )
+    assert anchors == {
+        "features/debug-mcp-failure-inspection.feature:48",
+        "features/debug-mcp-failure-inspection.feature:59",
+    }
+    for anchor in sorted(anchors):
+        check_feature_line_anchor(anchor)
+
+
+def test_feature_line_anchor_accepts_a_scenario_line(tmp_path: Path) -> None:
+    target = tmp_path / "features" / "example.feature"
+    target.parent.mkdir()
+    target.write_text("Feature: x\n  Scenario: one\n\tScenario Outline: two\n", encoding="utf-8")
+    check_feature_line_anchor("features/example.feature:2", tmp_path)
+    check_feature_line_anchor("features/example.feature:3", tmp_path)
+
+
+def test_feature_line_anchor_rejects_a_stale_line(tmp_path: Path) -> None:
+    target = tmp_path / "features" / "example.feature"
+    target.parent.mkdir()
+    target.write_text("Feature: x\n  Given a step\n", encoding="utf-8")
+    with pytest.raises(AssertionError, match=re.escape("features/example.feature:2")):
+        check_feature_line_anchor("features/example.feature:2", tmp_path)
+
+
+def test_feature_line_anchor_rejects_a_line_past_eof(tmp_path: Path) -> None:
+    target = tmp_path / "features" / "example.feature"
+    target.parent.mkdir()
+    target.write_text("Scenario: only\n", encoding="utf-8")
+    with pytest.raises(AssertionError, match=re.escape("features/example.feature:9")):
+        check_feature_line_anchor("features/example.feature:9", tmp_path)
+
+
+def test_feature_line_anchor_collection_ignores_non_anchor_locators() -> None:
+    text = (
+        "features/example.feature tests/unit/test_example.py:12 "
+        "features/example.feature::test_scenarios[file:example.feature-One[table_rows:[line: 3]]] "
+        "features/example.feature:4"
+    )
+    assert _published_feature_line_anchors(text) == {"features/example.feature:4"}
 
 
 def test_row_identities_and_category_counts_match() -> None:
