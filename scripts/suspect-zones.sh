@@ -139,6 +139,10 @@ while IFS= read -r path; do
         emit "tests"
       fi ;;
 
+    # Dev-infra wiring has no narrower zone than the mapper's own tests.
+    Makefile|scripts/*.sh)
+      emit "tests/unit/test_suspect_zones.py" ;;
+
     docs/*|*.rst|*.md|README*|CHANGES*|AUTHORS*|LICENSE*)
       emit "tests/unit/docs" ;;
 

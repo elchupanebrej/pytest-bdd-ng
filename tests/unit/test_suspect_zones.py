@@ -163,6 +163,8 @@ def test_is_wsl_bash_detects_system32_launcher(monkeypatch) -> None:
             id="testdata",
         ),
         param("README.rst", ["tests/unit/docs"], id="docs-only"),
+        param("Makefile", ["tests/unit/test_suspect_zones.py"], id="makefile"),
+        param("scripts/bootstrap-dev.sh", ["tests/unit/test_suspect_zones.py"], id="shell-script"),
         param("conftest.py", ["FULL"], id="root-conftest-full"),
         param("tests/unit/conftest.py", ["FULL"], id="nested-conftest-full"),
         param("pyproject.toml", ["FULL"], id="pytest-config-full"),
