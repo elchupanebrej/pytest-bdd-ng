@@ -5,6 +5,10 @@ on:  # yamllint disable-line rule:truthy
   pull_request:
   workflow_dispatch:
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
   actions: read
@@ -50,7 +54,7 @@ jobs:
         run: python scripts/env_matrix.py --job quality --github-output
 
   fast-pr:
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' || (github.event_name == 'push' && !(github.ref_type == 'tag' || github.ref_name == 'default' || startsWith(github.ref_name, 'integration/') || startsWith(github.ref_name, 'parity/')))
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -60,6 +64,14 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.14"
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/uv
+            ~/.cache/pip
+          key: ${{ runner.os }}-pip-uv-${{ hashFiles('pyproject.toml', 'tox.ini', 'uv.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-uv-
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -80,6 +92,7 @@ jobs:
         run: python -m pytest features/compatibility/environment-inventory.feature -m e2e -q
 
   live-formatters-acceptance:
+    if: github.event_name != 'push' || github.ref_type == 'tag' || github.ref_name == 'default' || startsWith(github.ref_name, 'integration/') || startsWith(github.ref_name, 'parity/')
     name: Live formatter acceptance (${{ matrix.cell.id }})
     needs: matrix-select
     runs-on: ${{ matrix.cell.runner }}
@@ -93,6 +106,14 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.cell.python }}
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/uv
+            ~/.cache/pip
+          key: ${{ runner.os }}-pip-uv-${{ hashFiles('pyproject.toml', 'tox.ini', 'uv.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-uv-
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -119,7 +140,7 @@ jobs:
           cell: ${{ matrix.cell.id }}
 
   full-matrix:
-    if: github.event_name != 'pull_request'
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref_type == 'tag' || github.ref_name == 'default' || startsWith(github.ref_name, 'integration/') || startsWith(github.ref_name, 'parity/')))
     name: Full runtime matrix (${{ matrix.cell.id }} / ${{ matrix.cell.tox_environment || 'all' }})
     needs: matrix-select
     runs-on: ${{ matrix.cell.runner }}
@@ -137,6 +158,14 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.cell.setup_python_input }}
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/uv
+            ~/.cache/pip
+          key: ${{ runner.os }}-pip-uv-${{ hashFiles('pyproject.toml', 'tox.ini', 'uv.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-uv-
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -172,7 +201,7 @@ jobs:
           cell: ${{ matrix.cell.id }}
 
   optional-integrations:
-    if: github.event_name != 'pull_request'
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref_type == 'tag' || github.ref_name == 'default' || startsWith(github.ref_name, 'integration/') || startsWith(github.ref_name, 'parity/')))
     name: Optional integration acceptance (${{ matrix.cell.id }} / ${{ matrix.cell.tox_environment || 'all' }})
     needs: matrix-select
     runs-on: ${{ matrix.cell.runner }}
@@ -188,6 +217,14 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.cell.setup_python_input || matrix.cell.python }}
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/uv
+            ~/.cache/pip
+          key: ${{ runner.os }}-pip-uv-${{ hashFiles('pyproject.toml', 'tox.ini', 'uv.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-uv-
       - uses: actions/setup-node@v4
         if: contains(matrix.cell.tox_environment, 'allure')
         with:
@@ -217,7 +254,7 @@ jobs:
           cell: ${{ matrix.cell.id }}
 
   remote:
-    if: github.event_name != 'pull_request'
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref_type == 'tag' || github.ref_name == 'default' || startsWith(github.ref_name, 'integration/') || startsWith(github.ref_name, 'parity/')))
     name: Remote xdist acceptance (${{ matrix.cell.id }})
     needs: matrix-select
     runs-on: ${{ matrix.cell.runner }}
@@ -233,6 +270,14 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.cell.python }}
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/uv
+            ~/.cache/pip
+          key: ${{ runner.os }}-pip-uv-${{ hashFiles('pyproject.toml', 'tox.ini', 'uv.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-uv-
       - name: Verify Docker Compose and SSH prerequisites
         run: |
           docker info
@@ -254,7 +299,7 @@ jobs:
           cell: ${{ matrix.cell.id }}
 
   browser-report:
-    if: github.event_name != 'pull_request'
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref_type == 'tag' || github.ref_name == 'default' || startsWith(github.ref_name, 'integration/') || startsWith(github.ref_name, 'parity/')))
     name: Browser report acceptance (${{ matrix.cell.id }})
     needs: matrix-select
     runs-on: ${{ matrix.cell.runner }}
@@ -270,6 +315,14 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.cell.python }}
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/uv
+            ~/.cache/pip
+          key: ${{ runner.os }}-pip-uv-${{ hashFiles('pyproject.toml', 'tox.ini', 'uv.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-uv-
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -301,7 +354,7 @@ jobs:
           cell: ${{ matrix.cell.id }}
 
   native-go-parser:
-    if: github.event_name != 'pull_request'
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref_type == 'tag' || github.ref_name == 'default' || startsWith(github.ref_name, 'integration/') || startsWith(github.ref_name, 'parity/')))
     name: Native Go parser acceptance (${{ matrix.cell.id }})
     needs: matrix-select
     runs-on: ${{ matrix.cell.runner }}
@@ -317,6 +370,14 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.cell.python }}
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/uv
+            ~/.cache/pip
+          key: ${{ runner.os }}-pip-uv-${{ hashFiles('pyproject.toml', 'tox.ini', 'uv.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-uv-
       - name: Install MinGW C compiler
         if: runner.os == 'Windows'
         uses: msys2/setup-msys2@v2
@@ -358,6 +419,14 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.cell.python }}
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/uv
+            ~/.cache/pip
+          key: ${{ runner.os }}-pip-uv-${{ hashFiles('pyproject.toml', 'tox.ini', 'uv.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-uv-
       - name: Install Pandoc for documentation generation
         if: matrix.cell.id == 'doc-generation'
         uses: r-lib/actions/setup-pandoc@v2
@@ -379,7 +448,7 @@ jobs:
           cell: ${{ matrix.cell.id }}
 
   aggregate-proof:
-    if: always() && github.event_name != 'pull_request'
+    if: always() && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref_type == 'tag' || github.ref_name == 'default' || startsWith(github.ref_name, 'integration/') || startsWith(github.ref_name, 'parity/'))))
     needs: [matrix-select, full-matrix, optional-integrations, remote, browser-report, live-formatters-acceptance, native-go-parser, quality]
     runs-on: ubuntu-latest
     steps:
