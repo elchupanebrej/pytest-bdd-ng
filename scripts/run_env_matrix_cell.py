@@ -472,6 +472,7 @@ def main() -> int:
             "cell": args.cell,
             "group": environment_group,
             "tox_environment": env_name,
+            "profile": env_name,
             "command": command,
             "selected_tests": selected_tests,
             "passed_tests": passed_tests,

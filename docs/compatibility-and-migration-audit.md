@@ -215,7 +215,7 @@ For local exact-version reruns, CPython 3.15 uses the pinned interpreter on all
 platforms, and the older pytest lines have dedicated Linux lanes:
 
     tox run -e py315-pytestlatest-coverage-lin,py315-pytestlatest-coverage-mac,py315-pytestlatest-coverage-win
-    tox run -e py311-pytest80-coverage-lin,py312-pytest84-coverage-lin
+    tox run -e py311-pytest80-lin,py312-pytest84-lin
 
 For a full acceptance run, execute the inventory-selected jobs on a push or
 workflow dispatch. The `full-supported-proof-<sha>` artifact contains the
@@ -235,7 +235,7 @@ and interrupted runs.
 `tox run` executes the complete declared tox environment list. Optional Allure
 and xdist contracts can be rerun with their dedicated environments:
 
-    tox run -e py313-pytest84-allure-coverage-lin
+    tox run -e py313-pytest84-allure-lin
     tox run -e py314-pytestlatest-gherkin33-xdist-coverage-lin,py314-pytestlatest-gherkinlatest-xdist-coverage-lin
 
 The historical Windows remote-worker lanes also remain manually runnable:

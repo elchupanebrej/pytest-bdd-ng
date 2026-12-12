@@ -25,6 +25,19 @@ from environment_evidence import (
     system_tool_version_command,
 )
 
+GATED_PROFILES: tuple[str, ...] = tuple(
+    [
+        f"py{python}-pytestlatest-coverage-{suffix}"
+        for python in (311, 312, 313, 314, 315)
+        for suffix in ("lin", "mac", "win")
+    ]
+    + ["pypy312-pytestlatest-coverage-lin"]
+)
+PROOF_PROFILES: tuple[str, ...] = (
+    "py315-pytestlatest-coverage-lin",
+    "py315-pytestlatest-coverage-win",
+)
+
 
 def _version_pair(value: Any) -> tuple[int, int] | None:
     if not isinstance(value, str):
@@ -502,6 +515,11 @@ def collect_evidence(root: Path, expected_sha: str, inventory_path: Path) -> tup
                 errors.append(f"{path} environment {tox_environment!r} disagrees with its job/cell header")
             if environment.get("git_sha") != expected_sha:
                 errors.append(f"{path} environment {tox_environment!r} has a mismatched SHA")
+            if environment.get("profile") != tox_environment:
+                errors.append(
+                    f"{path} environment {tox_environment!r} reports profile {environment.get('profile')!r}; "
+                    f"expected profile {tox_environment!r}"
+                )
             if key not in expected:
                 errors.append(f"{path} contains unrequested environment {job}/{cell}/{tox_environment}")
             records.setdefault(key, []).append({**environment, "_payload_outcome": payload_outcome})
@@ -823,6 +841,7 @@ def collect_evidence(root: Path, expected_sha: str, inventory_path: Path) -> tup
                     "cell",
                     "group",
                     "tox_environment",
+                    "profile",
                     "runtime",
                     "python",
                     "architecture",
@@ -855,9 +874,76 @@ def collect_evidence(root: Path, expected_sha: str, inventory_path: Path) -> tup
     }, errors
 
 
+def verify_coverage_receipts(root: Path, expected_sha: str) -> tuple[dict[str, Any], list[str]]:
+    """Verify one passing coverage receipt for each gated profile at the exact SHA."""
+    errors: list[str] = []
+    by_profile: dict[str, list[dict[str, Any]]] = {}
+    receipt_files = sorted(root.rglob("receipt.json"))
+    if not receipt_files:
+        errors.append(f"no coverage receipt.json files found under {root}")
+    for receipt_path in receipt_files:
+        try:
+            payload = json.loads(receipt_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as error:
+            errors.append(f"cannot read coverage receipt {receipt_path}: {error}")
+            continue
+        run = payload.get("run") if isinstance(payload, dict) else None
+        profile = run.get("profile") if isinstance(run, dict) else None
+        if not isinstance(profile, str) or profile not in GATED_PROFILES:
+            errors.append(f"coverage receipt {receipt_path} has missing or ungated profile {profile!r}")
+            continue
+        if (
+            payload.get("capability", {}).get("name") != "coverage.gate"
+            if isinstance(payload.get("capability"), dict)
+            else True
+        ):
+            errors.append(f"coverage receipt {receipt_path} is not a coverage.gate receipt")
+            continue
+        by_profile.setdefault(profile, []).append(payload)
+    profiles: dict[str, Any] = {}
+    for profile in GATED_PROFILES:
+        entries = by_profile.get(profile, [])
+        if not entries:
+            errors.append(f"missing coverage receipt for gated profile {profile}")
+            profiles[profile] = None
+            continue
+        for entry in entries:
+            run = entry["run"]
+            revision = run.get("revision") if isinstance(run, dict) else {}
+            if entry.get("outcome") != "passed":
+                errors.append(f"coverage receipt for {profile} reports outcome {entry.get('outcome')!r}")
+            if (
+                not isinstance(revision, dict)
+                or revision.get("observed") != expected_sha
+                or revision.get("match") is not True
+            ):
+                errors.append(f"coverage receipt for {profile} has mismatched revision {revision!r}")
+        passed = [entry for entry in entries if entry.get("outcome") == "passed"]
+        profiles[profile] = passed[0].get("run", {}).get("token") if passed else None
+        if profile in PROOF_PROFILES:
+            measured = any(
+                child.get("id") == "installed-wheel-consumer" and child.get("status") == "measured"
+                for entry in passed
+                for child in (entry.get("promised_children") or [])
+                if isinstance(child, dict)
+            )
+            if not measured:
+                errors.append(
+                    f"coverage receipt for proof profile {profile} does not show installed-wheel-consumer measured"
+                )
+    return {
+        "schema_version": 1,
+        "git_sha": expected_sha,
+        "outcome": "failed" if errors else "passed",
+        "profiles": profiles,
+        "receipt_count": sum(len(v) for v in by_profile.values()),
+    }, errors
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input-dir", required=True, type=Path)
+    parser.add_argument("--input-dir", type=Path)
+    parser.add_argument("--coverage-receipts-dir", type=Path)
     parser.add_argument("--inventory", type=Path, default=Path("config/env-matrix.yaml"))
     parser.add_argument("--sha", required=True, help="expected full Git SHA for all evidence")
     parser.add_argument("--output", required=True, type=Path)
@@ -866,7 +952,12 @@ def main() -> int:
     if not re.fullmatch(r"[0-9a-fA-F]{40}|[0-9a-fA-F]{64}", args.sha):
         parser.error("--sha must be a full 40- or 64-character hexadecimal Git commit SHA")
 
-    summary, errors = collect_evidence(args.input_dir, args.sha, args.inventory)
+    if args.coverage_receipts_dir is not None:
+        summary, errors = verify_coverage_receipts(args.coverage_receipts_dir, args.sha)
+    elif args.input_dir is not None:
+        summary, errors = collect_evidence(args.input_dir, args.sha, args.inventory)
+    else:
+        parser.error("one of --input-dir or --coverage-receipts-dir is required")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=2, sort_keys=True))
