@@ -178,6 +178,7 @@ jobs:
             .coverage-runs/*/combined/coverage.json
             .coverage-runs/*/combined/coverage.xml
           if-no-files-found: warn
+          include-hidden-files: true
       - name: Retain fragments and witnesses for failed lanes
         if: failure()
         uses: actions/upload-artifact@v4
@@ -187,6 +188,7 @@ jobs:
             .coverage-runs/*/fragments/**
             .coverage-runs/*/witnesses/**
           if-no-files-found: ignore
+          include-hidden-files: true
 
   coverage-aggregate:
     if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
