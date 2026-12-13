@@ -1,7 +1,8 @@
 {
-  "contract_schema": "1.0",
+  "contract_schema": "1.1",
   "product": {
-    "name": "pytest-bdd-ng",
+    "name": "pytest-cuke",
+    "display_name": "pytest-bdd-ng",
     "version": "2.3.1"
   },
   "capabilities": [
@@ -19,6 +20,11 @@
       "name": "git.boundary",
       "version": "1.0",
       "status": "supported"
+    },
+    {
+      "name": "coverage.gate",
+      "version": "1.0",
+      "status": "supported"
     }
   ],
   "utilities": [
@@ -31,6 +37,12 @@
       ],
       "schema": ".pdi/schemas/workspace-describe.json",
       "acceptance": "passed"
+    },
+    {
+      "name": "coverage.gate",
+      "command": ["python3", "scripts/coverage_gate.py", "describe"],
+      "schema": ".pdi/schemas/coverage-gate-describe.json",
+      "acceptance": "pending"
     }
   ],
   "evidence": {

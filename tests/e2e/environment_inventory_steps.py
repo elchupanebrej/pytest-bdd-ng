@@ -1336,11 +1336,11 @@ def graalpy_253_acceptance_commands_and_ci_links_are_recorded(
     assert environment["git_sha"] == result["sha"], environment
     assert environment["run_url"] == result["expected_run_url"], environment
     assert environment["job_url"] == result["expected_job_url"], environment
-    assert environment["tox_environment"] == "graalpy-253-pytestlatest-coverage-lin", environment
+    assert environment["tox_environment"] == "graalpy-253-pytestlatest-lin", environment
     assert environment["command"] == result["tox_launch"]["command"], environment
     assert environment["command"][1:2] == ["run"], environment
     assert "--result-json" in environment["command"], environment
-    assert environment["command"][-2:] == ["-e", "graalpy-253-pytestlatest-coverage-lin"], environment
+    assert environment["command"][-2:] == ["-e", "graalpy-253-pytestlatest-lin"], environment
     assert environment["selected_tests"] == 1310, environment
     assert environment["passed_tests"] == 1261, environment
 
@@ -1683,8 +1683,8 @@ def required_cpython_cells_use_latest_and_compatible_floor_pytest(consumer: Any)
         assert cell is not None, key
         assert floor in cell.get("required_pytest_lines", []), (key, cell)
     expected_floor_environments = {
-        ("cpython", "3.14", "linux", "runner-native"): "py314-pytest842-coverage-lin",
-        ("cpython", "3.15", "linux", "runner-native"): "py315-pytest911-coverage-lin",
+        ("cpython", "3.14", "linux", "runner-native"): "py314-pytest842-lin",
+        ("cpython", "3.15", "linux", "runner-native"): "py315-pytest911-lin",
     }
     for key, tox_environment in expected_floor_environments.items():
         cell = by_key.get(key)
@@ -2040,7 +2040,7 @@ def first_required_runtime_row_has_complete_evidence(consumer: Any) -> None:
     assert isinstance(evidence, dict) and evidence, row
     assert evidence.get("job") == "full-matrix", evidence
     assert evidence.get("cell") == "cpython-311-linux", evidence
-    assert evidence.get("tox_environment") == "py311-pytest9-coverage-lin", evidence
+    assert evidence.get("tox_environment") == "py311-pytest9-lin", evidence
     assert isinstance(evidence.get("artifact_name"), str) and evidence["artifact_name"], evidence
     assert isinstance(evidence.get("artifact_path"), str) and evidence["artifact_path"], evidence
     required_fields = evidence.get("required_fields")
@@ -2059,7 +2059,7 @@ def first_required_runtime_row_has_complete_evidence(consumer: Any) -> None:
         "returncode",
     } <= set(required_fields), evidence
     evidence_text = json.dumps(evidence, ensure_ascii=False, sort_keys=True).casefold()
-    assert "py311-pytest9-coverage-lin" in evidence_text, evidence
+    assert "py311-pytest9-lin" in evidence_text, evidence
     assert "cpython-311-linux" in evidence_text, evidence
     assert row.get("exclusion_reason") is None, row
 
@@ -2468,7 +2468,7 @@ def optional_integration_cells_are_isolated_from_core_runtime_acceptance(consume
         for cell in context.document.get("workflow_cells", [])
         if isinstance(cell, dict) and cell.get("job") == "optional-integrations"
     ]
-    expected_environments = {"py313-pytest84-allure-coverage-lin", "py314-debug-mcp", "py314-struct-bdd"} | {
+    expected_environments = {"py313-pytest84-allure-lin", "py314-debug-mcp", "py314-struct-bdd"} | {
         f"py314-pytestlatest-{gherkin}-xdist-coverage-{platform_suffix}"
         for gherkin in ("gherkin33", "gherkinlatest")
         for platform_suffix in ("lin", "mac", "win")
@@ -3120,7 +3120,7 @@ def local_uv_evidence_matches_tox_acceptance_environments(
     expected_system_tools = {environment: {"tox"} for environment in tox_environments}
     for environment in expected_uv_environments:
         expected_system_tools[environment].add("uv")
-    expected_system_tools["py313-pytest84-allure-coverage-lin"].update({"node", "npm", "npx", "allure-cli"})
+    expected_system_tools["py313-pytest84-allure-lin"].update({"node", "npm", "npx", "allure-cli"})
     expected_system_tools["py314-pytestlatest-playwright-report"].update({"node", "npm", "npx", "allure-cli"})
     expected_system_tools["py314-doc-gen"].add("pandoc")
     expected_system_tools["native-go-parser"].update({"go", "native-compiler"})

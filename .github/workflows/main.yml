@@ -79,7 +79,7 @@ jobs:
         with:
           pandoc-version: '3.4'
       - name: Install project and inventory dependencies
-        run: python -m pip install -e ".[test,struct-bdd,env-matrix]" "pytest-xdist<4" "uv>=0.8"
+        run: python -m pip install -e ".[test,struct-bdd,env-matrix]" "pytest-xdist<4" "uv>=0.8" "coverage>=7.17,<8"
       - name: Install JavaScript formatters used by the test suite
         run: npm install --no-save --no-package-lock "@cucumber/cucumber@13.3.0" "@cucumber/gherkin" "@cucumber/html-formatter" cucumber-html-reporter
       - name: Verify tox and CI selectors against the inventory
@@ -90,6 +90,128 @@ jobs:
         run: python -m pytest -m "not e2e and not external and not slow and not typecheck and not doc_gen" -n4 -q
       - name: Run the environment inventory BDD acceptance
         run: python -m pytest features/compatibility/environment-inventory.feature -m e2e -q
+
+  coverage-gate:
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    name: Coverage gate (${{ matrix.profile }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - profile: py311-pytestlatest-coverage-lin
+            runner: ubuntu-latest
+            python: "3.11"
+          - profile: py311-pytestlatest-coverage-mac
+            runner: macos-latest
+            python: "3.11"
+          - profile: py311-pytestlatest-coverage-win
+            runner: windows-latest
+            python: "3.11"
+          - profile: py312-pytestlatest-coverage-lin
+            runner: ubuntu-latest
+            python: "3.12"
+          - profile: py312-pytestlatest-coverage-mac
+            runner: macos-latest
+            python: "3.12"
+          - profile: py312-pytestlatest-coverage-win
+            runner: windows-latest
+            python: "3.12"
+          - profile: py313-pytestlatest-coverage-lin
+            runner: ubuntu-latest
+            python: "3.13"
+          - profile: py313-pytestlatest-coverage-mac
+            runner: macos-latest
+            python: "3.13"
+          - profile: py313-pytestlatest-coverage-win
+            runner: windows-latest
+            python: "3.13"
+          - profile: py314-pytestlatest-coverage-lin
+            runner: ubuntu-latest
+            python: "3.14"
+          - profile: py314-pytestlatest-coverage-mac
+            runner: macos-latest
+            python: "3.14"
+          - profile: py314-pytestlatest-coverage-win
+            runner: windows-latest
+            python: "3.14"
+          - profile: py315-pytestlatest-coverage-lin
+            runner: ubuntu-latest
+            python: "3.15"
+          - profile: py315-pytestlatest-coverage-mac
+            runner: macos-latest
+            python: "3.15"
+          - profile: py315-pytestlatest-coverage-win
+            runner: windows-latest
+            python: "3.15"
+          - profile: pypy312-pytestlatest-coverage-lin
+            runner: ubuntu-latest
+            python: "pypy3.12"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: "recursive"
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: r-lib/actions/setup-pandoc@v2
+        with:
+          pandoc-version: '3.4'
+      - name: Install tox and the inventory reader
+        run: python -m pip install "tox>=4.2" "PyYAML==6.0.3" "uv>=0.8" "coverage>=7.17,<8"
+      - name: Install JavaScript formatters used by the test suite
+        run: npm install --no-save --no-package-lock "@cucumber/cucumber@13.3.0" "@cucumber/gherkin" "@cucumber/html-formatter" cucumber-html-reporter
+      - name: Run gated coverage lane
+        shell: bash
+        run: tox run -e "${{ matrix.profile }}"
+      - name: Retain coverage receipt and combined evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-${{ matrix.profile }}-${{ github.sha }}
+          path: |
+            .coverage-runs/*/receipt.json
+            .coverage-runs/*/combined/coverage.json
+            .coverage-runs/*/combined/coverage.xml
+          if-no-files-found: warn
+      - name: Retain fragments and witnesses for failed lanes
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-${{ matrix.profile }}-diagnostics-${{ github.sha }}
+          path: |
+            .coverage-runs/*/fragments/**
+            .coverage-runs/*/witnesses/**
+          if-no-files-found: ignore
+
+  coverage-aggregate:
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    name: Coverage aggregate proof
+    needs: coverage-gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+      - name: Install inventory reader
+        run: python -m pip install "PyYAML==6.0.3"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: coverage-py*-${{ github.sha }}
+          path: artifacts
+      - name: Verify one passing receipt for each gated profile
+        run: python scripts/aggregate_env_evidence.py --coverage-receipts-dir artifacts --sha "${{ github.sha }}" --output artifacts/coverage-proof-summary.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage-proof-${{ github.sha }}
+          path: artifacts/coverage-proof-summary.json
+          if-no-files-found: ignore
 
   live-formatters-acceptance:
     if: github.event_name != 'push' || github.ref_type == 'tag' || github.ref_name == 'default' || startsWith(github.ref_name, 'integration/') || startsWith(github.ref_name, 'parity/')
@@ -145,7 +267,7 @@ jobs:
     needs: matrix-select
     runs-on: ${{ matrix.cell.runner }}
     # GraalPy runs the same suite roughly ten times slower; the measured full accepted
-    # suite took 4h30m on graalpy-253-pytestlatest-coverage-lin.
+    # suite took 4h30m on graalpy-253-pytestlatest-lin.
     timeout-minutes: 480
     strategy:
       fail-fast: false

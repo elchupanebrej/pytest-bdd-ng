@@ -27,7 +27,7 @@ def _workflow_cells() -> list[dict[str, Any]]:
             "runtime": "CPython",
             "python": "3.14",
             "platform": "linux",
-            "tox_envs": ["py314-pytestlatest-coverage-lin", "py314-pytest842-coverage-lin"],
+            "tox_envs": ["py314-pytestlatest-coverage-lin", "py314-pytest842-lin"],
         },
         {
             "id": "remote-socket",
@@ -127,6 +127,7 @@ def _environment(
         "cell": cell,
         "group": group,
         "tox_environment": tox_environment,
+        "profile": tox_environment,
         "git_sha": _SHA,
         "command": ["/usr/bin/tox", "run", "--result-json", "tox-result.json", "-e", tox_environment],
         "runtime": "CPython",
@@ -265,7 +266,7 @@ def test_aggregation_rejects_a_pytest_patch_that_differs_from_the_exact_floor(
         _environment(
             job="full-matrix",
             cell="cpython-314-linux",
-            tox_environment="py314-pytest842-coverage-lin",
+            tox_environment="py314-pytest842-lin",
             group="serial",
             pytest_version="8.4.3",
         ),
@@ -333,7 +334,7 @@ def test_aggregation_accepts_the_exact_floor_versions(monkeypatch: pytest.Monkey
         _environment(
             job="full-matrix",
             cell="cpython-314-linux",
-            tox_environment="py314-pytest842-coverage-lin",
+            tox_environment="py314-pytest842-lin",
             group="serial",
             pytest_version="8.4.2",
         ),

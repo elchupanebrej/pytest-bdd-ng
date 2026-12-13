@@ -18,7 +18,7 @@ project:
     rationale: "Fast feedback only; it is not a full-matrix acceptance result."
   evidence:
     command: "tox run --result-json tox-result.json -e <environment>"
-    fields: [git_sha, job, cell, tox_environment, runtime, python, pytest, platform, platform_name, os_name, os_release, architecture, optional_versions, system_tool_versions, system_tool_commands, remote_worker_runs, command, selected_tests, passed_tests, outcome, returncode, job_url, run_url]
+    fields: [git_sha, job, cell, tox_environment, profile, runtime, python, pytest, platform, platform_name, os_name, os_release, architecture, optional_versions, system_tool_versions, system_tool_commands, remote_worker_runs, command, selected_tests, passed_tests, outcome, returncode, job_url, run_url]
     aggregate_groups: [serial, parallel, e2e, external, quality, optional]
 
 
@@ -43,7 +43,7 @@ runtime_policy:
       upstream_availability: *cpython_source
       installability: *core_installability
       product_support: *product_supported
-      required_ci: {status: required, workflow_cell: cpython-311-linux, tox_envs: [py311-pytestlatest-coverage-lin, py311-pytest80-coverage-lin, py311-pytest9-coverage-lin, py311-pytestlatest-xdist-coverage-lin]}
+      required_ci: {status: required, workflow_cell: cpython-311-linux, tox_envs: [py311-pytestlatest-coverage-lin, py311-pytest80-lin, py311-pytest9-lin, py311-pytestlatest-xdist-coverage-lin]}
       required_pytest_lines: ["9.x", "8.0.x"]
       measured_evidence: {status: per-run, fields: *runtime_evidence_fields}
     - id: cpython-311-macos
@@ -79,7 +79,7 @@ runtime_policy:
       upstream_availability: *cpython_source
       installability: *core_installability
       product_support: *product_supported
-      required_ci: {status: required, workflow_cell: cpython-312-linux, tox_envs: [py312-pytestlatest-coverage-lin, py312-pytest84-coverage-lin, py312-pytest80-coverage-lin, py312-pytest81-coverage-lin, py312-pytestlatest-xdist-coverage-lin]}
+      required_ci: {status: required, workflow_cell: cpython-312-linux, tox_envs: [py312-pytestlatest-coverage-lin, py312-pytest84-lin, py312-pytest80-lin, py312-pytest81-lin, py312-pytestlatest-xdist-coverage-lin]}
       required_pytest_lines: ["9.x", "8.4.x"]
       measured_evidence: {status: per-run, fields: *runtime_evidence_fields}
     - id: cpython-312-macos
@@ -115,7 +115,7 @@ runtime_policy:
       upstream_availability: *cpython_source
       installability: *core_installability
       product_support: *product_supported
-      required_ci: {status: required, workflow_cell: cpython-313-linux, tox_envs: [py313-pytestlatest-coverage-lin, py313-pytest82-coverage-lin, py313-pytest83-coverage-lin]}
+      required_ci: {status: required, workflow_cell: cpython-313-linux, tox_envs: [py313-pytestlatest-coverage-lin, py313-pytest82-lin, py313-pytest83-lin]}
       required_pytest_lines: ["9.x"]
       measured_evidence: {status: per-run, fields: *runtime_evidence_fields}
     - id: cpython-313-macos
@@ -127,7 +127,7 @@ runtime_policy:
       upstream_availability: *cpython_source
       installability: *core_installability
       product_support: *product_supported
-      required_ci: {status: required, workflow_cell: cpython-313-macos, tox_envs: [py313-pytestlatest-coverage-mac, py313-pytest82-coverage-mac, py313-pytest83-coverage-mac]}
+      required_ci: {status: required, workflow_cell: cpython-313-macos, tox_envs: [py313-pytestlatest-coverage-mac, py313-pytest82-mac, py313-pytest83-mac]}
       required_pytest_lines: ["9.x"]
       measured_evidence: {status: per-run, fields: *runtime_evidence_fields}
     - id: cpython-313-windows
@@ -139,7 +139,7 @@ runtime_policy:
       upstream_availability: *cpython_source
       installability: *core_installability
       product_support: *product_supported
-      required_ci: {status: required, workflow_cell: cpython-313-windows, tox_envs: [py313-pytestlatest-coverage-win, py313-pytest82-coverage-win, py313-pytest83-coverage-win]}
+      required_ci: {status: required, workflow_cell: cpython-313-windows, tox_envs: [py313-pytestlatest-coverage-win, py313-pytest82-win, py313-pytest83-win]}
       required_pytest_lines: ["9.x"]
       measured_evidence: {status: per-run, fields: *runtime_evidence_fields}
     - id: cpython-314-linux
@@ -151,7 +151,7 @@ runtime_policy:
       upstream_availability: *cpython_source
       installability: *core_installability
       product_support: *product_supported
-      required_ci: {status: required, workflow_cell: cpython-314-linux, tox_envs: [py314-pytestlatest-coverage-lin, py314-pytest842-coverage-lin]}
+      required_ci: {status: required, workflow_cell: cpython-314-linux, tox_envs: [py314-pytestlatest-coverage-lin, py314-pytest842-lin]}
       required_pytest_lines: ["9.x", "8.4.2"]
       measured_evidence: {status: per-run, fields: *runtime_evidence_fields}
     - id: cpython-314-macos
@@ -187,7 +187,7 @@ runtime_policy:
       upstream_availability: *cpython_source
       installability: *core_installability
       product_support: *product_supported
-      required_ci: {status: required, workflow_cell: cpython-315-linux, tox_envs: [py315-pytestlatest-coverage-lin, py315-pytest911-coverage-lin]}
+      required_ci: {status: required, workflow_cell: cpython-315-linux, tox_envs: [py315-pytestlatest-coverage-lin, py315-pytest911-lin]}
       required_pytest_lines: ["9.x", "9.1.1"]
       measured_evidence: {status: per-run, fields: *runtime_evidence_fields}
     - id: cpython-315-macos
@@ -238,7 +238,7 @@ runtime_policy:
       upstream_availability: *graalpy_source
       installability: *core_installability
       product_support: *product_supported
-      required_ci: {status: required, workflow_cell: graalpy-253-linux, tox_envs: [graalpy-253-pytestlatest-coverage-lin]}
+      required_ci: {status: required, workflow_cell: graalpy-253-linux, tox_envs: [graalpy-253-pytestlatest-lin]}
       required_pytest_lines: ["9.x"]
       measured_evidence: {status: per-run, fields: *runtime_evidence_fields}
   exclusions:
@@ -458,7 +458,7 @@ runtime_inventory:
       evidence:
         job: full-matrix
         cell: cpython-311-linux
-        tox_environment: py311-pytest9-coverage-lin
+        tox_environment: py311-pytest9-lin
         artifact_name: env-evidence-full-cpython-311-linux-all
         artifact_path: artifacts/evidence-full-matrix-cpython-311-linux-all.json
         required_fields: [git_sha, job, cell, tox_environment, runtime, python, pytest, platform, platform_name, os_name, os_release, architecture, command, selected_tests, passed_tests, outcome, returncode, job_url, run_url]
@@ -644,9 +644,9 @@ support_ledger:
     source_evidence:
     - https://github.com/elchupanebrej/pytest-bdd-ng/blob/fb5f16f11f3f66fce97a5eeb5f5a862ab71949ce/.github/workflows/main.yml#L17-L41
   lane_provenance:
-  - id: inventory-tox-graalpy-253-pytestlatest-coverage-lin
+  - id: inventory-tox-graalpy-253-pytestlatest-lin
     lane_id: graalpy-253-linux
-    tox_env: graalpy-253-pytestlatest-coverage-lin
+    tox_env: graalpy-253-pytestlatest-lin
     origin: added
     disposition: required
     source_evidence:
@@ -665,9 +665,9 @@ support_ledger:
     disposition: required
     source_evidence:
     - https://github.com/elchupanebrej/pytest-bdd-ng/issues/300
-  - id: inventory-tox-py311-pytest80-coverage-lin
+  - id: inventory-tox-py311-pytest80-lin
     lane_id: cpython-311-linux
-    tox_env: py311-pytest80-coverage-lin
+    tox_env: py311-pytest80-lin
     origin: added
     disposition: required
     source_evidence:
@@ -693,9 +693,9 @@ support_ledger:
     disposition: required
     source_evidence:
     - https://github.com/elchupanebrej/pytest-bdd-ng/issues/300
-  - id: inventory-tox-py312-pytest84-coverage-lin
+  - id: inventory-tox-py312-pytest84-lin
     lane_id: cpython-312-linux
-    tox_env: py312-pytest84-coverage-lin
+    tox_env: py312-pytest84-lin
     origin: added
     disposition: required
     source_evidence:
@@ -742,9 +742,9 @@ support_ledger:
     disposition: required
     source_evidence:
     - https://github.com/elchupanebrej/pytest-bdd-ng/issues/300
-  - id: added-tox-py311-pytest9-coverage-lin
+  - id: added-tox-py311-pytest9-lin
     lane_id: cpython-311-linux-coverage
-    tox_env: py311-pytest9-coverage-lin
+    tox_env: py311-pytest9-lin
     origin: added
     disposition: required
     source_evidence:
@@ -756,44 +756,44 @@ support_ledger:
     disposition: required
     source_evidence:
     - https://github.com/elchupanebrej/pytest-bdd-ng/blob/fb5f16f11f3f66fce97a5eeb5f5a862ab71949ce/tox.ini#L17
-  - id: added-tox-py312-pytest80-coverage-lin
+  - id: added-tox-py312-pytest80-lin
     lane_id: cpython-312-linux-pytest8-early
-    tox_env: py312-pytest80-coverage-lin
+    tox_env: py312-pytest80-lin
     origin: added
     disposition: required
     source_evidence:
     - https://github.com/elchupanebrej/pytest-bdd-ng/issues/300
-  - id: added-tox-py312-pytest80-coverage-mac
+  - id: added-tox-py312-pytest80-mac
     lane_id: py312-macos-manual
-    tox_env: py312-pytest80-coverage-mac
+    tox_env: py312-pytest80-mac
     origin: added
     disposition: manual
     source_evidence:
     - https://github.com/elchupanebrej/pytest-bdd-ng/issues/300
-  - id: added-tox-py312-pytest80-coverage-win
+  - id: added-tox-py312-pytest80-win
     lane_id: py312-windows-manual
-    tox_env: py312-pytest80-coverage-win
+    tox_env: py312-pytest80-win
     origin: added
     disposition: manual
     source_evidence:
     - https://github.com/elchupanebrej/pytest-bdd-ng/issues/300
-  - id: added-tox-py312-pytest81-coverage-lin
+  - id: added-tox-py312-pytest81-lin
     lane_id: cpython-312-linux-pytest8-early
-    tox_env: py312-pytest81-coverage-lin
+    tox_env: py312-pytest81-lin
     origin: added
     disposition: required
     source_evidence:
     - https://github.com/elchupanebrej/pytest-bdd-ng/issues/300
-  - id: added-tox-py312-pytest81-coverage-mac
+  - id: added-tox-py312-pytest81-mac
     lane_id: py312-macos-manual
-    tox_env: py312-pytest81-coverage-mac
+    tox_env: py312-pytest81-mac
     origin: added
     disposition: manual
     source_evidence:
     - https://github.com/elchupanebrej/pytest-bdd-ng/issues/300
-  - id: added-tox-py312-pytest81-coverage-win
+  - id: added-tox-py312-pytest81-win
     lane_id: py312-windows-manual
-    tox_env: py312-pytest81-coverage-win
+    tox_env: py312-pytest81-win
     origin: added
     disposition: manual
     source_evidence:
@@ -805,51 +805,51 @@ support_ledger:
     disposition: required
     source_evidence:
     - https://github.com/elchupanebrej/pytest-bdd-ng/blob/fb5f16f11f3f66fce97a5eeb5f5a862ab71949ce/tox.ini#L17
-  - id: r-tox-py313-pytest82-coverage-lin
+  - id: r-tox-py313-pytest82-lin
     lane_id: cpython-313-linux-coverage
-    tox_env: py313-pytest82-coverage-lin
+    tox_env: py313-pytest82-lin
     origin: historical
     disposition: required
     source_evidence:
     - https://github.com/elchupanebrej/pytest-bdd-ng/blob/fb5f16f11f3f66fce97a5eeb5f5a862ab71949ce/tox.ini#L13
-  - id: r-tox-py313-pytest82-coverage-mac
+  - id: r-tox-py313-pytest82-mac
     lane_id: cpython-313-macos-coverage
-    tox_env: py313-pytest82-coverage-mac
+    tox_env: py313-pytest82-mac
     origin: historical
     disposition: required
     source_evidence:
     - https://github.com/elchupanebrej/pytest-bdd-ng/blob/fb5f16f11f3f66fce97a5eeb5f5a862ab71949ce/tox.ini#L13
-  - id: r-tox-py313-pytest82-coverage-win
+  - id: r-tox-py313-pytest82-win
     lane_id: cpython-313-windows-coverage
-    tox_env: py313-pytest82-coverage-win
+    tox_env: py313-pytest82-win
     origin: historical
     disposition: required
     source_evidence:
     - https://github.com/elchupanebrej/pytest-bdd-ng/blob/fb5f16f11f3f66fce97a5eeb5f5a862ab71949ce/tox.ini#L13
-  - id: r-tox-py313-pytest83-coverage-lin
+  - id: r-tox-py313-pytest83-lin
     lane_id: cpython-313-linux-coverage
-    tox_env: py313-pytest83-coverage-lin
+    tox_env: py313-pytest83-lin
     origin: historical
     disposition: required
     source_evidence:
     - https://github.com/elchupanebrej/pytest-bdd-ng/blob/fb5f16f11f3f66fce97a5eeb5f5a862ab71949ce/tox.ini#L13
-  - id: r-tox-py313-pytest83-coverage-mac
+  - id: r-tox-py313-pytest83-mac
     lane_id: cpython-313-macos-coverage
-    tox_env: py313-pytest83-coverage-mac
+    tox_env: py313-pytest83-mac
     origin: historical
     disposition: required
     source_evidence:
     - https://github.com/elchupanebrej/pytest-bdd-ng/blob/fb5f16f11f3f66fce97a5eeb5f5a862ab71949ce/tox.ini#L13
-  - id: r-tox-py313-pytest83-coverage-win
+  - id: r-tox-py313-pytest83-win
     lane_id: cpython-313-windows-coverage
-    tox_env: py313-pytest83-coverage-win
+    tox_env: py313-pytest83-win
     origin: historical
     disposition: required
     source_evidence:
     - https://github.com/elchupanebrej/pytest-bdd-ng/blob/fb5f16f11f3f66fce97a5eeb5f5a862ab71949ce/tox.ini#L13
-  - id: inventory-tox-py313-pytest84-allure-coverage-lin
+  - id: inventory-tox-py313-pytest84-allure-lin
     lane_id: optional-allure-py313-linux
-    tox_env: py313-pytest84-allure-coverage-lin
+    tox_env: py313-pytest84-allure-lin
     origin: added
     disposition: required
     source_evidence:
@@ -918,9 +918,9 @@ support_ledger:
     disposition: required
     source_evidence:
     - https://github.com/elchupanebrej/pytest-bdd-ng/blob/fb5f16f11f3f66fce97a5eeb5f5a862ab71949ce/tox.ini#L10
-  - id: inventory-tox-py314-pytest842-coverage-lin
+  - id: inventory-tox-py314-pytest842-lin
     lane_id: cpython-314-linux-pytest842
-    tox_env: py314-pytest842-coverage-lin
+    tox_env: py314-pytest842-lin
     origin: added
     disposition: required
     source_evidence:
@@ -1058,9 +1058,9 @@ support_ledger:
     disposition: required
     source_evidence:
     - https://github.com/elchupanebrej/pytest-bdd-ng/issues/300
-  - id: inventory-tox-py315-pytest911-coverage-lin
+  - id: inventory-tox-py315-pytest911-lin
     lane_id: cpython-315-linux-pytest911
-    tox_env: py315-pytest911-coverage-lin
+    tox_env: py315-pytest911-lin
     origin: added
     disposition: required
     source_evidence:
@@ -1394,8 +1394,8 @@ workflow_cells:
   expected_interpreter: 3.11.*
   tox_envs:
   - py311-pytestlatest-coverage-lin
-  - py311-pytest80-coverage-lin
-  - py311-pytest9-coverage-lin
+  - py311-pytest80-lin
+  - py311-pytest9-lin
   - py311-pytestlatest-xdist-coverage-lin
 - id: cpython-311-macos
   job: full-matrix
@@ -1430,9 +1430,9 @@ workflow_cells:
   expected_interpreter: 3.12.*
   tox_envs:
   - py312-pytestlatest-coverage-lin
-  - py312-pytest84-coverage-lin
-  - py312-pytest80-coverage-lin
-  - py312-pytest81-coverage-lin
+  - py312-pytest84-lin
+  - py312-pytest80-lin
+  - py312-pytest81-lin
   - py312-pytestlatest-xdist-coverage-lin
 - id: cpython-312-macos
   job: full-matrix
@@ -1467,8 +1467,8 @@ workflow_cells:
   expected_interpreter: 3.13.*
   tox_envs:
   - py313-pytestlatest-coverage-lin
-  - py313-pytest82-coverage-lin
-  - py313-pytest83-coverage-lin
+  - py313-pytest82-lin
+  - py313-pytest83-lin
 - id: cpython-313-macos
   job: full-matrix
   runtime: CPython
@@ -1480,8 +1480,8 @@ workflow_cells:
   expected_interpreter: 3.13.*
   tox_envs:
   - py313-pytestlatest-coverage-mac
-  - py313-pytest82-coverage-mac
-  - py313-pytest83-coverage-mac
+  - py313-pytest82-mac
+  - py313-pytest83-mac
 - id: cpython-313-windows
   job: full-matrix
   runtime: CPython
@@ -1493,8 +1493,8 @@ workflow_cells:
   expected_interpreter: 3.13.*
   tox_envs:
   - py313-pytestlatest-coverage-win
-  - py313-pytest82-coverage-win
-  - py313-pytest83-coverage-win
+  - py313-pytest82-win
+  - py313-pytest83-win
 - id: cpython-314-linux
   job: full-matrix
   runtime: CPython
@@ -1506,7 +1506,7 @@ workflow_cells:
   expected_interpreter: '3.14.*'
   tox_envs:
   - py314-pytestlatest-coverage-lin
-  - py314-pytest842-coverage-lin
+  - py314-pytest842-lin
 - id: cpython-314-macos
   job: full-matrix
   runtime: CPython
@@ -1540,7 +1540,7 @@ workflow_cells:
   expected_interpreter: 3.15.0
   tox_envs:
   - py315-pytestlatest-coverage-lin
-  - py315-pytest911-coverage-lin
+  - py315-pytest911-lin
 - id: cpython-315-macos
   job: full-matrix
   runtime: CPython
@@ -1584,7 +1584,7 @@ workflow_cells:
   setup_python_input: graalpy-25.3
   expected_interpreter: 3.13.14
   tox_envs:
-  - graalpy-253-pytestlatest-coverage-lin
+  - graalpy-253-pytestlatest-lin
   runtime_version: '25.3'
 - id: allure-py313-linux
   job: optional-integrations
@@ -1596,7 +1596,7 @@ workflow_cells:
   setup_python_input: '3.13'
   expected_interpreter: 3.13.*
   tox_envs:
-  - py313-pytest84-allure-coverage-lin
+  - py313-pytest84-allure-lin
 - id: struct-bdd-py314-linux
   job: optional-integrations
   runtime: CPython
@@ -1693,9 +1693,9 @@ lanes:
   pytest: latest
   platform: linux
   capability: core-runtime-acceptance
-  tox_env: py311-pytestlatest-coverage-lin,py311-pytest80-coverage-lin
+  tox_env: py311-pytestlatest-coverage-lin,py311-pytest80-lin
   workflow_selector: cpython-311-linux
-  command: tox run -e py311-pytestlatest-coverage-lin,py311-pytest80-coverage-lin
+  command: tox run -e py311-pytestlatest-coverage-lin,py311-pytest80-lin
   prerequisites:
   - type: python-package
     name: pytest
@@ -1747,9 +1747,9 @@ lanes:
   pytest: latest
   platform: linux
   capability: core-runtime-acceptance
-  tox_env: py312-pytestlatest-coverage-lin,py312-pytest84-coverage-lin
+  tox_env: py312-pytestlatest-coverage-lin,py312-pytest84-lin
   workflow_selector: cpython-312-linux
-  command: tox run -e py312-pytestlatest-coverage-lin,py312-pytest84-coverage-lin
+  command: tox run -e py312-pytestlatest-coverage-lin,py312-pytest84-lin
   prerequisites:
   - type: python-package
     name: pytest
@@ -1873,9 +1873,9 @@ lanes:
   pytest: '8.4.2'
   platform: linux
   capability: pytest-floor-acceptance
-  tox_env: py314-pytest842-coverage-lin
+  tox_env: py314-pytest842-lin
   workflow_selector: cpython-314-linux
-  command: tox run -e py314-pytest842-coverage-lin
+  command: tox run -e py314-pytest842-lin
   prerequisites:
   - type: python-package
     name: pytest
@@ -1945,9 +1945,9 @@ lanes:
   pytest: '9.1.1'
   platform: linux
   capability: pytest-floor-acceptance
-  tox_env: py315-pytest911-coverage-lin
+  tox_env: py315-pytest911-lin
   workflow_selector: cpython-315-linux
-  command: tox run -e py315-pytest911-coverage-lin
+  command: tox run -e py315-pytest911-lin
   prerequisites:
   - type: python-package
     name: pytest
@@ -2017,9 +2017,9 @@ lanes:
   pytest: latest
   platform: linux
   capability: core-runtime-acceptance
-  tox_env: graalpy-253-pytestlatest-coverage-lin
+  tox_env: graalpy-253-pytestlatest-lin
   workflow_selector: graalpy-253-linux
-  command: tox run -e graalpy-253-pytestlatest-coverage-lin
+  command: tox run -e graalpy-253-pytestlatest-lin
   prerequisites:
   - type: python-package
     name: pytest
@@ -2035,9 +2035,9 @@ lanes:
   pytest: '8.4'
   platform: linux
   capability: allure-report
-  tox_env: py313-pytest84-allure-coverage-lin
+  tox_env: py313-pytest84-allure-lin
   workflow_selector: allure-py313-linux
-  command: tox run -e py313-pytest84-allure-coverage-lin
+  command: tox run -e py313-pytest84-allure-lin
   extras:
   - allure
   prerequisites:
@@ -2808,9 +2808,9 @@ lanes:
   pytest: ["8.0", "9", latest]
   platform: linux
   capability: serial-xdist-coverage
-  tox_env: "py311-pytest80-coverage-lin,py311-pytest9-coverage-lin,py311-pytestlatest-xdist-coverage-lin"
+  tox_env: "py311-pytest80-lin,py311-pytest9-lin,py311-pytestlatest-xdist-coverage-lin"
   workflow_selector: cpython-311-linux
-  command: "tox run -e py311-pytest80-coverage-lin,py311-pytest9-coverage-lin,py311-pytestlatest-xdist-coverage-lin"
+  command: "tox run -e py311-pytest80-lin,py311-pytest9-lin,py311-pytestlatest-xdist-coverage-lin"
   prerequisites: [{type: python-package, name: pytest, remedy: "install the tox environment dependencies"}]
   expected_carrier: {kind: pytest, path: tests/unit/compatibility/test_runtime_compat.py, command: "pytest tests/unit/compatibility/test_runtime_compat.py"}
 - id: cpython-312-linux-pytest8-early
@@ -2820,9 +2820,9 @@ lanes:
   pytest: ["8.0", "8.1"]
   platform: linux
   capability: pytest8-serial-coverage
-  tox_env: "py312-pytest80-coverage-lin,py312-pytest81-coverage-lin"
+  tox_env: "py312-pytest80-lin,py312-pytest81-lin"
   workflow_selector: cpython-312-linux
-  command: "tox run -e py312-pytest80-coverage-lin,py312-pytest81-coverage-lin"
+  command: "tox run -e py312-pytest80-lin,py312-pytest81-lin"
   prerequisites: [{type: python-package, name: pytest, remedy: "install the tox environment dependencies"}]
   expected_carrier: {kind: pytest, path: tests/unit/compatibility/test_runtime_compat.py, command: "pytest tests/unit/compatibility/test_runtime_compat.py"}
 - id: cpython-312-linux-xdist
@@ -2844,9 +2844,9 @@ lanes:
   pytest: ["8.2", "8.3"]
   platform: linux
   capability: pytest8-serial-coverage
-  tox_env: "py313-pytest82-coverage-lin,py313-pytest83-coverage-lin"
+  tox_env: "py313-pytest82-lin,py313-pytest83-lin"
   workflow_selector: cpython-313-linux
-  command: "tox run -e py313-pytest82-coverage-lin,py313-pytest83-coverage-lin"
+  command: "tox run -e py313-pytest82-lin,py313-pytest83-lin"
   prerequisites: [{type: python-package, name: pytest, remedy: "install the tox environment dependencies"}]
   expected_carrier: {kind: pytest, path: tests/unit/compatibility/test_runtime_compat.py, command: "pytest tests/unit/compatibility/test_runtime_compat.py"}
 - id: cpython-313-macos-coverage
@@ -2856,9 +2856,9 @@ lanes:
   pytest: ["8.2", "8.3"]
   platform: macos
   capability: pytest8-serial-coverage
-  tox_env: "py313-pytest82-coverage-mac,py313-pytest83-coverage-mac"
+  tox_env: "py313-pytest82-mac,py313-pytest83-mac"
   workflow_selector: cpython-313-macos
-  command: "tox run -e py313-pytest82-coverage-mac,py313-pytest83-coverage-mac"
+  command: "tox run -e py313-pytest82-mac,py313-pytest83-mac"
   prerequisites: [{type: python-package, name: pytest, remedy: "install the tox environment dependencies"}]
   expected_carrier: {kind: pytest, path: tests/unit/compatibility/test_runtime_compat.py, command: "pytest tests/unit/compatibility/test_runtime_compat.py"}
 - id: cpython-313-windows-coverage
@@ -2868,9 +2868,9 @@ lanes:
   pytest: ["8.2", "8.3"]
   platform: windows
   capability: pytest8-serial-coverage
-  tox_env: "py313-pytest82-coverage-win,py313-pytest83-coverage-win"
+  tox_env: "py313-pytest82-win,py313-pytest83-win"
   workflow_selector: cpython-313-windows
-  command: "tox run -e py313-pytest82-coverage-win,py313-pytest83-coverage-win"
+  command: "tox run -e py313-pytest82-win,py313-pytest83-win"
   prerequisites: [{type: python-package, name: pytest, remedy: "install the tox environment dependencies"}]
   expected_carrier: {kind: pytest, path: tests/unit/compatibility/test_runtime_compat.py, command: "pytest tests/unit/compatibility/test_runtime_compat.py"}
 - id: py312-macos-manual
@@ -2880,9 +2880,9 @@ lanes:
   pytest: ["8.0", "8.1"]
   platform: macos
   capability: manual-tox-coverage
-  tox_env: "py312-pytest80-coverage-mac,py312-pytest81-coverage-mac"
+  tox_env: "py312-pytest80-mac,py312-pytest81-mac"
   workflow_selector: null
-  command: "tox run -e py312-pytest80-coverage-mac,py312-pytest81-coverage-mac"
+  command: "tox run -e py312-pytest80-mac,py312-pytest81-mac"
   prerequisites: [{type: python-package, name: pytest, remedy: "install the tox environment dependencies"}]
   expected_carrier: {kind: pytest, path: tests/unit/compatibility/test_runtime_compat.py, command: "pytest tests/unit/compatibility/test_runtime_compat.py"}
   reason: "Retained as runnable manual coverage lanes outside the owner-frozen #149 required GitHub Actions matrix."
@@ -2894,9 +2894,9 @@ lanes:
   pytest: ["8.0", "8.1"]
   platform: windows
   capability: manual-tox-coverage
-  tox_env: "py312-pytest80-coverage-win,py312-pytest81-coverage-win"
+  tox_env: "py312-pytest80-win,py312-pytest81-win"
   workflow_selector: null
-  command: "tox run -e py312-pytest80-coverage-win,py312-pytest81-coverage-win"
+  command: "tox run -e py312-pytest80-win,py312-pytest81-win"
   prerequisites: [{type: python-package, name: pytest, remedy: "install the tox environment dependencies"}]
   expected_carrier: {kind: pytest, path: tests/unit/compatibility/test_runtime_compat.py, command: "pytest tests/unit/compatibility/test_runtime_compat.py"}
   reason: "Retained as runnable manual coverage lanes outside the owner-frozen #149 required GitHub Actions matrix."

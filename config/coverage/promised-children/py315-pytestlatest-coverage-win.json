@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "profile": "py315-pytestlatest-coverage-win",
+  "children": [
+    {"id": "installed-wheel-consumer", "kind": "provisioned", "expected": 1}
+  ]
+}

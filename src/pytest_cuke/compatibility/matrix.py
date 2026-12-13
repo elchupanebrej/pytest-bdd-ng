@@ -111,6 +111,42 @@ def _resolve_config_path(config_path: Path | str | None) -> Path:
     )
 
 
+def _tox_targets_from_project(project_root: Path) -> tuple[ToxTarget, ...]:
+    """Parse concrete tox targets from tox.ini beside a TOML configuration."""
+    tox_ini = project_root / "tox.ini"
+    if not tox_ini.is_file():
+        return ()
+    parser = configparser.ConfigParser(interpolation=None, strict=True)
+    try:
+        parser.read(tox_ini, encoding="utf-8")
+        raw_env_list = parser.get("tox", "env_list", fallback=parser.get("tox", "envlist", fallback=""))
+    except configparser.Error:
+        return ()
+    expanded_names: set[str] = set()
+    for line in raw_env_list.replace(",", "\n").splitlines():
+        expression = line.strip()
+        if expression:
+            try:
+                expanded_names.update(_expand_tox_expression(expression, tox_ini))
+            except CompatibilityConfigurationError:
+                continue
+    targets: list[ToxTarget] = []
+    for name in sorted(expanded_names):
+        python_match = re.search(r"(?:^|-)(?:py|pypy)(\d{2,3})(?:-|$)", name)
+        pytest_match = re.search(r"(?:^|-)pytest(latest|\d{2,3})(?:-|$)", name)
+        if python_match is None or pytest_match is None:
+            continue
+        targets.append(
+            ToxTarget(
+                name,
+                normalize_python_factor(python_match.group(1)),
+                normalize_pytest_factor(pytest_match.group(1)),
+                _execution_target_for_name(name),
+            )
+        )
+    return tuple(targets)
+
+
 def _load_toml_config(config_path: Path, document: Any, *, require_matrix: bool) -> CompatibilityConfig:
     if not isinstance(document, dict):
         raise CompatibilityConfigurationError(f"{config_path}: expected a TOML table at the document root")
@@ -186,7 +222,7 @@ def _load_toml_config(config_path: Path, document: Any, *, require_matrix: bool)
         pytest_factors=tuple(sorted(set(pytest_factors), key=_pytest_sort_key)),
         execution_targets=execution_targets,
         tox_env_template=tox_env_template,
-        tox_targets=(),
+        tox_targets=_tox_targets_from_project(config_path.parent) if tox_env_template is None else (),
         feature_patterns=feature_patterns,
         test_patterns=test_patterns,
         threshold_percent=threshold_percent,

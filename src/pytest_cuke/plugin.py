@@ -919,7 +919,7 @@ def _place_session_finish_adapter(config: Config) -> None:
         (
             impl
             for impl in ordered_hookimpls
-            if impl.hookwrapper
+            if (impl.hookwrapper or getattr(impl, "wrapper", False))
             and type(impl.plugin).__name__ == "WorkerInteractor"
             and impl.function.__name__ == "pytest_sessionfinish"
         ),
