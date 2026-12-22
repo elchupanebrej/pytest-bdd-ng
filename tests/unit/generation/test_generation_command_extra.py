@@ -265,10 +265,10 @@ def test_report_result_formats_preview_and_update_messages(capsys: pytest.Captur
     assert capsys.readouterr().out == "No changes required.\n"
     _report_result(SourceEditResult(True, "diff-body"), target, 2, 3, preview=False)
     assert capsys.readouterr().out == (
-        "Updated /tmp/example-steps.py: added 2 step definition(s) and 3 scenario binding(s).\n"
+        f"Updated {target}: added 2 step definition(s) and 3 scenario binding(s).\n"
     )
     _report_result(SourceEditResult(False), target, 0, 0, preview=False)
-    assert capsys.readouterr().out == "No changes required in /tmp/example-steps.py.\n"
+    assert capsys.readouterr().out == f"No changes required in {target}.\n"
 
 
 def test_load_features_resolves_files_globs_and_reports_errors(

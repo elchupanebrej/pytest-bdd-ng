@@ -11,15 +11,24 @@ from unittest.mock import MagicMock
 import attr
 import pytest
 from pluggy import HookimplMarker
-from pydantic import BaseModel
+
+try:
+    from pydantic import BaseModel
+except ModuleNotFoundError:  # optional test dependency on PyPy coverage lanes
+    BaseModel = None  # type: ignore[assignment,misc]
 
 import pytest_cuke.allure_logging as allure_mod
 from pytest_cuke.allure_logging import AllurePytestBDD
 
 
-class _SampleModel(BaseModel):
-    name: str
-    count: int = 2
+if BaseModel is not None:
+
+    class _SampleModel(BaseModel):
+        name: str
+        count: int = 2
+
+else:
+    _SampleModel = None  # type: ignore[assignment,misc]
 
 
 @attr.define
@@ -269,6 +278,7 @@ def test_unregister_skips_when_allure_pytest_is_not_active(
 
 
 def test_report_result_serializes_pydantic_and_nested_attrs(monkeypatch: pytest.MonkeyPatch) -> None:
+    pytest.importorskip("pydantic")
     allure_commons = ModuleType("allure_commons")
     allure_commons.__path__ = []
     logger = ModuleType("allure_commons.logger")

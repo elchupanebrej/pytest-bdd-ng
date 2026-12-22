@@ -280,6 +280,7 @@ def test_reporter_expands_environment_and_user_paths(tmp_path: Path, monkeypatch
     home.mkdir()
     monkeypatch.setenv("NATIVE_ALLURE_ROOT", str(tmp_path))
     monkeypatch.setenv("HOME", str(home))
+    monkeypatch.setenv("USERPROFILE", str(home))
 
     from_environment = NativeAllureReporter("$NATIVE_ALLURE_ROOT/results")
     from_user = NativeAllureReporter("~/allure-results")

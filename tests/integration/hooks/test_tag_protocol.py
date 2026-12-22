@@ -113,5 +113,13 @@ def pytest_cuke_convert_tag_to_marks(feature, scenario, tag):
 def action():
     pass
 ''')
-    result = pytester.runpytest("-m", "selected", "-q")
+    import pytest_cuke.plugin as core_plugin
+
+    original_feature = core_plugin.feature_to_gherkin_document
+    original_scenario = core_plugin.scenario_to_pickle
+    try:
+        result = pytester.runpytest("-m", "selected", "-q")
+    finally:
+        core_plugin.feature_to_gherkin_document = original_feature
+        core_plugin.scenario_to_pickle = original_scenario
     result.assert_outcomes(passed=1)

@@ -98,7 +98,7 @@ def test_schema_command_writes_drift_and_returns_zero(
     captured = capsys.readouterr()
     assert exit_code == 0
     assert "changed:\n  Changed.schema.json" in captured.out
-    assert "synchronized schema directory: out/schemas" in captured.out
+    assert f"synchronized schema directory: {Path('out/schemas')}" in captured.out
     assert "drift detected" not in captured.out
 
 

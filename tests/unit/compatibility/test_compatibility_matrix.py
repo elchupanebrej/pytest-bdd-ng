@@ -243,11 +243,11 @@ def test_toml_rejects_invalid_structure_and_factor_lists(
         ("feature-patterns = [1]", r"feature-patterns entries must be strings"),
         ('feature-patterns = ["  "]', r"feature-patterns cannot be empty"),
         (
-            'feature-patterns = ["/tmp/*.feature"]',
+            'feature-patterns = ["@ROOT@/*.feature"]',
             r"feature-patterns patterns must be relative to their root",
         ),
         (
-            'test-registration-patterns = ["/tests/*.py"]',
+            'test-registration-patterns = ["@ROOT@/tests/*.py"]',
             r"test-registration-patterns patterns must be relative to their root",
         ),
         ("threshold-percent = true", r"threshold-percent must be an integer from 0 to 100"),
@@ -259,6 +259,7 @@ def test_toml_rejects_invalid_structure_and_factor_lists(
     ],
 )
 def test_toml_rejects_invalid_option_values(tmp_path: Path, extra: str, message: str) -> None:
+    extra = extra.replace("@ROOT@", tmp_path.as_posix())
     if extra.startswith(("feature-patterns", "test-registration-patterns", "threshold-percent")):
         body = f"""
         [tool.pytest-cuke.compatibility]

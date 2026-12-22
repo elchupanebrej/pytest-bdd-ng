@@ -1689,7 +1689,7 @@ def test_check_workflow_jobs_resolves_valid_jobs_and_reports_missing_job(tmp_pat
     unresolved = [item for item in diagnostics if item["code"] == "workflow-job-unresolved"]
     assert len(unresolved) == 1
     assert unresolved[0]["laneId"] == "cell-2"
-    assert ".github/workflows/main.yml" in unresolved[0]["message"]
+    assert ".github/workflows/main.yml" in unresolved[0]["message"].replace("\\", "/")
     assert "missing-job" in unresolved[0]["message"]
     assert workflow.exists()
 
