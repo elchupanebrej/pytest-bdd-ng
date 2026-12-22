@@ -127,7 +127,7 @@ def test_diff_folders_detects_top_level_nested_and_identical_trees(
     left.mkdir()
     right.mkdir()
     (left / "same.txt").write_text("left\n", encoding="utf-8")
-    (right / "same.txt").write_text("right\n", encoding="utf-8")
+    (right / "same.txt").write_text("right side\n", encoding="utf-8")
     (left / "extra_left.txt").write_text("left only\n", encoding="utf-8")
     (right / "extra_right.txt").write_text("right only\n", encoding="utf-8")
 
@@ -145,11 +145,9 @@ def test_diff_folders_detects_top_level_nested_and_identical_trees(
     (nested_left / "shared.txt").write_text("same\n", encoding="utf-8")
     (nested_right / "shared.txt").write_text("same\n", encoding="utf-8")
     (nested_left / "sub" / "changed.txt").write_text("old\n", encoding="utf-8")
-    (nested_right / "sub" / "changed.txt").write_text("new\n", encoding="utf-8")
+    (nested_right / "sub" / "changed.txt").write_text("new content\n", encoding="utf-8")
 
-    nested_result = module.diff_folders(
-        dircmp(str(nested_left), str(nested_right), shallow=False)
-    )
+    nested_result = module.diff_folders(dircmp(str(nested_left), str(nested_right)))
     assert nested_result == [[["changed.txt"], [], []]]
     assert capsys.readouterr().out != ""
 
@@ -160,9 +158,7 @@ def test_diff_folders_detects_top_level_nested_and_identical_trees(
     (identical_left / "same.txt").write_text("same\n", encoding="utf-8")
     (identical_right / "same.txt").write_text("same\n", encoding="utf-8")
 
-    assert module.diff_folders(
-        dircmp(str(identical_left), str(identical_right), shallow=False)
-    ) == []
+    assert module.diff_folders(dircmp(str(identical_left), str(identical_right))) == []
     assert capsys.readouterr().out == ""
 
 
