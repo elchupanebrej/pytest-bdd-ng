@@ -40,6 +40,7 @@ WITNESS_ENV = "PYTEST_CUKE_COVERAGE_WITNESS_DIR"
 TOKEN_ENV = "PYTEST_CUKE_COVERAGE_TOKEN"  # noqa: S105
 ARTIFACT_MANIFEST_ENV = "PYTEST_CUKE_COVERAGE_ARTIFACT_MANIFEST"
 INSTALLED_PROOF_ENV = "PYTEST_CUKE_INSTALLED_CONSUMER_PROOF"
+PARENT_PID_ENV = "PYTEST_CUKE_COVERAGE_PARENT_PID_FILE"
 PROOF_SLOT = "installed-wheel-consumer"
 _ACTIVE_RUN: dict[str, Any] = {}
 
@@ -379,7 +380,7 @@ def _is_windows_path(text: str) -> bool:
 
 def normalize_for_compare(path_text: str, repo: Path | None = None) -> str:
     text = path_text.strip()
-    if repo is not None and not _is_windows_path(text):
+    if repo is not None and (os.name == "nt" or not _is_windows_path(text)):
         candidate = Path(text)
         if not candidate.is_absolute():
             candidate = repo / candidate
@@ -417,12 +418,8 @@ def normalize_for_compare(path_text: str, repo: Path | None = None) -> str:
 
 
 def is_under_canonical(path_text: str, canonical: str, repo: Path | None = None) -> bool:
-    if _is_windows_path(path_text) or _is_windows_path(canonical):
-        target = normalize_for_compare(path_text)
-        base = normalize_for_compare(canonical)
-    else:
-        target = normalize_for_compare(path_text, repo)
-        base = normalize_for_compare(canonical, repo)
+    target = normalize_for_compare(path_text, repo)
+    base = normalize_for_compare(canonical, repo)
     return target == base or target.startswith(base.rstrip("/") + "/")
 
 
@@ -464,6 +461,36 @@ def build_paths_text(roots: list[str]) -> str:
     lines = ["[paths]", "source ="]
     lines.extend(f"    {root}" for root in seen)
     return "\n".join(lines) + "\n"
+
+
+def prepare_parent_pid_marker(token_dir: Path) -> tuple[Path, Path]:
+    marker_dir = token_dir / "parent-marker"
+    marker_dir.mkdir()
+    marker_file = token_dir / "parent.pid"
+    (marker_dir / "sitecustomize.py").write_text(
+        "import os\n"
+        "from pathlib import Path\n"
+        "marker = os.environ.pop('PYTEST_CUKE_COVERAGE_PARENT_PID_FILE', None)\n"
+        "if marker:\n"
+        "    try:\n"
+        "        Path(marker).write_text(str(os.getpid()), encoding='utf-8')\n"
+        "    except OSError:\n"
+        "        pass\n",
+        encoding="utf-8",
+    )
+    return marker_dir, marker_file
+
+
+def stage_combine_inputs(token_dir: Path, fragments: list[Path]) -> Path:
+    stage_dir = token_dir / "combine-input"
+    stage_dir.mkdir()
+    for path in fragments:
+        target = stage_dir / path.name
+        try:
+            os.link(path, target)
+        except OSError:
+            shutil.copy2(path, target)
+    return stage_dir
 
 
 def write_per_run_coveragerc(path: Path, *, data_file: Path, roots: list[str], fail_under: int = 85) -> None:
@@ -1451,11 +1478,24 @@ def _cmd_run_impl(args: argparse.Namespace) -> int:  # noqa: PLR0911
     if artifact_path is not None:
         env[ARTIFACT_MANIFEST_ENV] = str(artifact_path)
         env[INSTALLED_PROOF_ENV] = "1"
+    parent_marker_dir: Path | None = None
+    parent_marker_file: Path | None = None
+    if os.name == "nt":
+        parent_marker_dir, parent_marker_file = prepare_parent_pid_marker(token_dir)
+        existing_pythonpath = env.get("PYTHONPATH")
+        env["PYTHONPATH"] = str(parent_marker_dir) + (
+            os.pathsep + existing_pythonpath if existing_pythonpath else ""
+        )
+        env[PARENT_PID_ENV] = str(parent_marker_file)
 
     receipt["run"]["phase"] = "run"
     try:
         process = subprocess.Popen(command, cwd=str(repo), env=env)  # noqa: S603
     except OSError as error:
+        if parent_marker_dir is not None:
+            shutil.rmtree(parent_marker_dir, ignore_errors=True)
+        if parent_marker_file is not None:
+            parent_marker_file.unlink(missing_ok=True)
         diagnostics.append(diagnostic("preflight_failed", "error", f"cannot launch test command: {error}"))
         receipt["outcome"] = "run_incomplete"
         receipt["exit_code"] = 2
@@ -1464,6 +1504,12 @@ def _cmd_run_impl(args: argparse.Namespace) -> int:  # noqa: PLR0911
         return 2
     parent_pid = process.pid
     test_exit = process.wait()
+    if parent_marker_file is not None:
+        with contextlib.suppress(OSError, ValueError):
+            parent_pid = int(parent_marker_file.read_text(encoding="utf-8").strip())
+        parent_marker_file.unlink(missing_ok=True)
+        if parent_marker_dir is not None:
+            shutil.rmtree(parent_marker_dir, ignore_errors=True)
     receipt["run"]["test"] = {"exit_code": test_exit, "outcome": "passed" if test_exit == 0 else "failed"}
 
     eligible, excluded = classify_fragments(fragments_dir, token, rev12, slug)
@@ -1573,8 +1619,22 @@ def _cmd_run_impl(args: argparse.Namespace) -> int:  # noqa: PLR0911
     readable_fragments = [p for p in eligible if p not in unreadable]
     if readable_fragments:
         receipt["run"]["phase"] = "combine"
-        combine_env_args = ["combine", "--rcfile", str(cfg_path), "--keep"] + [str(p) for p in readable_fragments]
-        combined_result = _run_coverage(repo, cfg_path, combined_base, combine_env_args, cwd=repo)
+        combine_targets = [str(p) for p in readable_fragments]
+        staging_dir: Path | None = None
+        if os.name == "nt" and sum(len(target) + 3 for target in combine_targets) > 8000:
+            staging_dir = stage_combine_inputs(token_dir, readable_fragments)
+            combine_targets = [str(staging_dir)]
+        try:
+            combined_result = _run_coverage(
+                repo,
+                cfg_path,
+                combined_base,
+                ["combine", "--rcfile", str(cfg_path), "--keep", *combine_targets],
+                cwd=repo,
+            )
+        finally:
+            if staging_dir is not None:
+                shutil.rmtree(staging_dir, ignore_errors=True)
         combine_output = f"{combined_result.stdout or ''}\n{combined_result.stderr or ''}"
         warned_fragments = [p for p in readable_fragments if p.name in combine_output]
         if combined_result.returncode != 0 or warned_fragments:

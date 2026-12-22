@@ -11,6 +11,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -109,6 +110,8 @@ def test_installed_wheel_consumer_launches_measured_child(tmp_path: Path) -> Non
         text=True,
     )
     output, _ = process.communicate(timeout=600)
+    match = re.search(r"^CHILD_PID=(\d+)$", output, re.MULTILINE)
+    child_pid = int(match.group(1)) if match else process.pid
 
     witness_dir = Path(os.environ["PYTEST_CUKE_COVERAGE_WITNESS_DIR"])
     witness_dir.mkdir(parents=True, exist_ok=True)
@@ -116,15 +119,15 @@ def test_installed_wheel_consumer_launches_measured_child(tmp_path: Path) -> Non
         "schema_version": 1,
         "token": os.environ["PYTEST_CUKE_COVERAGE_TOKEN"],
         "slot": SLOT,
-        "instance": str(process.pid),
-        "pid": process.pid,
+        "instance": str(child_pid),
+        "pid": child_pid,
         "kind": "provisioned",
         "command": child_command,
         "interpreter": str(consumer_python),
         "started_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "exit_code": process.returncode,
     }
-    target = witness_dir / f"{SLOT}.{process.pid}.json"
+    target = witness_dir / f"{SLOT}.{child_pid}.json"
     temp = witness_dir / f".{target.name}.tmp"
     temp.write_text(json.dumps(payload), encoding="utf-8")
     temp.replace(target)
@@ -133,5 +136,5 @@ def test_installed_wheel_consumer_launches_measured_child(tmp_path: Path) -> Non
 
     fragments_dir = Path(os.environ["COVERAGE_FILE"]).parent
     token = os.environ["PYTEST_CUKE_COVERAGE_TOKEN"]
-    child_fragments = sorted(fragments_dir.glob(f".coverage.{token}.*pid{process.pid}.*"))
-    assert child_fragments, f"no fragment for installed child pid {process.pid} in {fragments_dir}"
+    child_fragments = sorted(fragments_dir.glob(f".coverage.{token}.*pid{child_pid}.*"))
+    assert child_fragments, f"no fragment for installed child pid {child_pid} in {fragments_dir}"

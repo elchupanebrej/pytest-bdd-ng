@@ -34,6 +34,7 @@ CHILD_SCRIPT = """\
 import os
 import sys
 
+print("CHILD_PID=" + str(os.getpid()))
 from pytest_cuke.mod import g
 
 mode = os.environ.get("GATE_CHILD_MODE", "pass")
@@ -46,6 +47,7 @@ print("child ok")
 PARENT_TEST = """\
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -61,21 +63,23 @@ def launch_child(python, slot=None, write_witness=True):
         [python, str(CHILD)], cwd=str(REPO), env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True
     )
     out, _ = proc.communicate()
+    match = re.search(r"^CHILD_PID=(\\d+)$", out, re.MULTILINE)
+    child_pid = int(match.group(1)) if match else proc.pid
     if write_witness and slot:
         witness_dir = Path(os.environ["PYTEST_CUKE_COVERAGE_WITNESS_DIR"])
         payload = {
             "schema_version": 1,
             "token": os.environ["PYTEST_CUKE_COVERAGE_TOKEN"],
             "slot": slot,
-            "instance": str(proc.pid),
-            "pid": proc.pid,
+            "instance": str(child_pid),
+            "pid": child_pid,
             "kind": os.environ.get("GATE_SLOT_KIND", "inherited"),
             "command": [python, str(CHILD)],
             "interpreter": python,
             "started_at": "2026-01-01T00:00:00Z",
             "exit_code": proc.returncode,
         }
-        target = witness_dir / f"{slot}.{proc.pid}.json"
+        target = witness_dir / f"{slot}.{child_pid}.json"
         target.write_text(json.dumps(payload), encoding="utf-8")
     return proc.returncode, out
 

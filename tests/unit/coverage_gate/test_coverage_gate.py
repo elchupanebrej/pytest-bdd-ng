@@ -7,7 +7,9 @@ import csv
 import hashlib
 import importlib.util
 import json
+import os
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 from types import SimpleNamespace
@@ -156,6 +158,35 @@ def test_unreadable_fragments(tmp_path: Path) -> None:
 def test_fragment_pid() -> None:
     assert gate.fragment_pid(".coverage.tok.host.pid1234.rand") == 1234
     assert gate.fragment_pid(".coverage.tok") is None
+
+
+def test_parent_pid_marker_records_the_running_interpreter_pid(tmp_path: Path) -> None:
+    marker_dir, marker_file = gate.prepare_parent_pid_marker(tmp_path)
+    env = os.environ.copy()
+    env.pop(gate.PARENT_PID_ENV, None)
+    existing = env.get("PYTHONPATH")
+    env["PYTHONPATH"] = str(marker_dir) + (os.pathsep + existing if existing else "")
+    env[gate.PARENT_PID_ENV] = str(marker_file)
+    completed = subprocess.run(
+        [sys.executable, "-c", "import os; print(os.getpid())"], env=env, capture_output=True, text=True, check=True
+    )
+    assert int(marker_file.read_text(encoding="utf-8")) == int(completed.stdout.strip())
+
+
+def test_stage_combine_inputs_preserves_fragment_names(tmp_path: Path) -> None:
+    fragments_dir = tmp_path / "fragments"
+    fragments_dir.mkdir()
+    token_dir = tmp_path / "token"
+    token_dir.mkdir()
+    fragments = []
+    for index in range(2):
+        fragment = fragments_dir / f".coverage.tok.host.pid{index}.x"
+        fragment.write_bytes(f"fragment-{index}".encode())
+        fragments.append(fragment)
+    stage_dir = gate.stage_combine_inputs(token_dir, fragments)
+    assert sorted(path.name for path in stage_dir.iterdir()) == sorted(path.name for path in fragments)
+    for fragment in fragments:
+        assert (stage_dir / fragment.name).read_bytes() == fragment.read_bytes()
 
 
 def test_windows_path_attribution_fabricated() -> None:
