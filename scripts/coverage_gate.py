@@ -1483,9 +1483,7 @@ def _cmd_run_impl(args: argparse.Namespace) -> int:  # noqa: PLR0911
     if os.name == "nt":
         parent_marker_dir, parent_marker_file = prepare_parent_pid_marker(token_dir)
         existing_pythonpath = env.get("PYTHONPATH")
-        env["PYTHONPATH"] = str(parent_marker_dir) + (
-            os.pathsep + existing_pythonpath if existing_pythonpath else ""
-        )
+        env["PYTHONPATH"] = str(parent_marker_dir) + (os.pathsep + existing_pythonpath if existing_pythonpath else "")
         env[PARENT_PID_ENV] = str(parent_marker_file)
 
     receipt["run"]["phase"] = "run"
