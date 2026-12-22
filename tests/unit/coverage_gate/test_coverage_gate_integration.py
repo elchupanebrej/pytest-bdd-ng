@@ -136,6 +136,14 @@ def test_parent_case():
                 frag.write_text("garbage not a coverage database", encoding="utf-8")
         return
 
+    if mode == "corrupt_unattributed":
+        assert g(True) == 3 and g(False) == 4
+        fragdir = Path(os.environ["COVERAGE_FILE"]).parent
+        token = os.environ["PYTEST_CUKE_COVERAGE_TOKEN"]
+        (fragdir / f".coverage.{token}.someone.pid999997.empty").write_bytes(b"")
+        (fragdir / f".coverage.{token}.someone.pid999996.garbage").write_text("garbage", encoding="utf-8")
+        return
+
     if mode == "missing_child":
         rc, out = launch_child(os.environ["GATE_UNINSTRUMENTED_PYTHON"], slot=slot)
         assert rc == 0, out
@@ -322,6 +330,18 @@ def test_gate_corrupt_child_fragment_not_measured(fake_repo: Path) -> None:
     assert any(".coverage." in (d.get("subject") or d["message"]) for d in combine_diags)
     assert receipt["promised_children"][0]["status"] != "measured"
     assert receipt["promised_children"][0]["instances"][0]["status"] != "measured"
+
+
+def test_gate_unattributed_corrupt_fragments_are_info(fake_repo: Path) -> None:
+    result, token_dir = run_gate(fake_repo, case="corrupt_unattributed")
+    receipt = read_receipt(token_dir)
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert receipt["outcome"] == "passed"
+    assert not [d for d in receipt["diagnostics"] if d["code"] == "combine_failed"]
+    unattributed = [d for d in receipt["diagnostics"] if d["code"] == "unattributed_fragment"]
+    assert len(unattributed) == 2
+    assert {d["severity"] for d in unattributed} == {"info"}
+    assert receipt["combined"]["statements"]["percent"] >= 85
 
 
 def test_gate_child_not_launched(fake_repo: Path) -> None:

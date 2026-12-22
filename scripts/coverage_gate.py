@@ -1475,19 +1475,23 @@ def _cmd_run_impl(args: argparse.Namespace) -> int:  # noqa: PLR0911
         pid = fragment_pid(path.name)
         if pid is not None and pid not in fragments_by_pid:
             fragments_by_pid[pid] = path
-    corrupt_fragments = unreadable_fragments(eligible)
-    for path in corrupt_fragments:
-        diagnostics.append(
-            diagnostic("combine_failed", "error", f"coverage fragment unreadable: {path.name}", path.name)
-        )
-        pid = fragment_pid(path.name)
-        if pid is not None and fragments_by_pid.get(pid) == path:
-            del fragments_by_pid[pid]
-    parent_fragment = fragments_by_pid.get(parent_pid)
 
     valid_witnesses, invalid_witnesses, witness_diags = validate_witnesses(witnesses_dir, token, manifest)
     diagnostics.extend(witness_diags)
     has_witness_error = bool(witness_diags)
+
+    attributed_pids = {parent_pid} | {w.pid for w in valid_witnesses + invalid_witnesses if w.pid is not None}
+    unreadable = unreadable_fragments(eligible)
+    corrupt_fragments = [path for path in unreadable if fragment_pid(path.name) in attributed_pids]
+    for path in unreadable:
+        if path in corrupt_fragments:
+            diagnostics.append(
+                diagnostic("combine_failed", "error", f"coverage fragment unreadable: {path.name}", path.name)
+            )
+        pid = fragment_pid(path.name)
+        if pid is not None and fragments_by_pid.get(pid) == path:
+            del fragments_by_pid[pid]
+    parent_fragment = fragments_by_pid.get(parent_pid)
 
     promised_roles, promised_diags, promised_flags = build_promised_children(
         manifest, valid_witnesses, invalid_witnesses, fragments_by_pid, repo
@@ -1555,7 +1559,6 @@ def _cmd_run_impl(args: argparse.Namespace) -> int:  # noqa: PLR0911
         )
         has_run_incomplete = True
 
-    attributed_pids = {parent_pid} | {w.pid for w in valid_witnesses + invalid_witnesses if w.pid is not None}
     for path in eligible:
         pid = fragment_pid(path.name)
         if pid is not None and pid not in attributed_pids:
@@ -1567,7 +1570,7 @@ def _cmd_run_impl(args: argparse.Namespace) -> int:  # noqa: PLR0911
     overall_percent: float | None = None
     under_floor_flag = False
 
-    readable_fragments = [p for p in eligible if p not in corrupt_fragments]
+    readable_fragments = [p for p in eligible if p not in unreadable]
     if readable_fragments:
         receipt["run"]["phase"] = "combine"
         combine_env_args = ["combine", "--rcfile", str(cfg_path), "--keep"] + [str(p) for p in readable_fragments]
