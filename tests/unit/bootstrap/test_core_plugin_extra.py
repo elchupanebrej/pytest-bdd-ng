@@ -189,10 +189,11 @@ def test_scenario_has_matching_step_uses_custom_parameter_registry_signal(
 
 
 def test_scenario_identity_handles_file_uri_and_relative_sources(tmp_path: Path) -> None:
-    file_uri_feature = SimpleNamespace(filename="file:///tmp/example/features/f.feature", uri="", rel_filename="")
+    feature_file = tmp_path / "example" / "features" / "f.feature"
+    file_uri_feature = SimpleNamespace(filename=feature_file.as_uri(), uri="", rel_filename="")
     scenario = SimpleNamespace(line=12)
     assert core_plugin._scenario_identity((file_uri_feature, scenario), tmp_path) == (
-        str(Path("/tmp/example/features/f.feature").resolve()),
+        str(feature_file.resolve()),
         12,
     )
 
@@ -838,7 +839,7 @@ def test_legacy_makemodule_and_build_filter_helpers(monkeypatch: pytest.MonkeyPa
 def test_build_scenario_locators_from_mark_handles_types_and_filters(tmp_path: Path) -> None:
     config = SimpleNamespace(rootpath=tmp_path, getoption=lambda name, default=None: None, getini=lambda name: "")
     undefined = SimpleNamespace(
-        args=("a.feature", "https://example.test/f.feature"),
+        args=("a.feature", "b.feature"),
         kwargs={"features_path_type": None, "features_base_dir": str(tmp_path), "filter_": "Scenario"},
     )
 
@@ -847,8 +848,8 @@ def test_build_scenario_locators_from_mark_handles_types_and_filters(tmp_path: P
     assert len(locators) == 2
     assert isinstance(locators[0], FileScenarioLocator)
     assert isinstance(locators[1], UrlScenarioLocator)
-    assert locators[0].feature_paths == ["a.feature", "https://example.test/f.feature"]
-    assert locators[1].url_paths == ["a.feature", "https://example.test/f.feature"]
+    assert locators[0].feature_paths == ["a.feature", "b.feature"]
+    assert locators[1].url_paths == ["a.feature", "b.feature"]
     assert locators[0].filter_ is not None
 
     urls = SimpleNamespace(
