@@ -2124,7 +2124,7 @@ def _validate_optional_integration_inventory(
     """Keep optional-package acceptance isolated from the required runtime matrix."""
     diagnostics: list[dict[str, str]] = []
     expected_environments = {
-        "py313-pytest84-allure-coverage-lin",
+        "py313-pytest84-allure-lin",
         "py314-debug-mcp",
         "py314-struct-bdd",
         *{

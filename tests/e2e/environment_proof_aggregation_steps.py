@@ -338,6 +338,7 @@ def _synthesize_context(project_root: Path, tmp_path: Path) -> ProofAggregationC
                 "cell": cell_id,
                 "group": group,
                 "tox_environment": tox_environment,
+                "profile": tox_environment,
                 "command": [
                     _host_tox_executable(expected_platform),
                     "run",
@@ -625,13 +626,13 @@ def zero_passed_pytest_command_for_environment(proof_aggregation: ProofAggregati
 
 @given("the CPython 3.14 floor environment reports pytest below its floor")
 def report_pytest_below_cpython_314_floor(proof_aggregation: ProofAggregationContext) -> None:
-    artifact = _tox_environment_artifact(proof_aggregation, "py314-pytest842-coverage-lin")
+    artifact = _tox_environment_artifact(proof_aggregation, "py314-pytest842-lin")
     _set_pytest_version(artifact, "8.4.1")
 
 
 @given("the CPython 3.14 floor environment reports a different pytest patch")
 def report_wrong_pytest_patch_for_cpython_314_floor(proof_aggregation: ProofAggregationContext) -> None:
-    artifact = _tox_environment_artifact(proof_aggregation, "py314-pytest842-coverage-lin")
+    artifact = _tox_environment_artifact(proof_aggregation, "py314-pytest842-lin")
     _set_pytest_version(artifact, "8.4.3")
 
 
@@ -1595,13 +1596,12 @@ def proof_summary_preserves_browser_report_system_tool_evidence(
     assert uv_command.get("argv") == [uv_executable, "--version"], uv_command
 
 
-@then("core CPython and GraalPy coverage evidence should include tox-local uv")
+@then("core CPython coverage evidence should include tox-local uv")
 def proof_summary_core_coverage_includes_tox_local_uv(proof_aggregation: ProofAggregationContext) -> None:
     environments = _summary(proof_aggregation).get("environments")
     assert isinstance(environments, list), environments
     expected_environments = {
         "py314-pytestlatest-coverage-lin",
-        "graalpy-253-pytestlatest-coverage-lin",
     }
     records = {
         environment.get("tox_environment"): environment
@@ -2984,7 +2984,7 @@ def run_cpython_311_linux_lane_with_skipped_core_and_passing_tutorial(
         "architecture": "x86_64",
         "expected_interpreter": "3.11.*",
         "runner": "ubuntu-latest",
-        "tox_envs": ["py311-pytestlatest-coverage-lin", "py311-pytest80-coverage-lin"],
+        "tox_envs": ["py311-pytestlatest-coverage-lin", "py311-pytest80-lin"],
     }
     capture = _run_selected_matrix_environment(
         request,

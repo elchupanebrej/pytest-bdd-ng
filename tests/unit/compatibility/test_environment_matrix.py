@@ -55,10 +55,10 @@ def _runtime_cell_records() -> tuple[list[dict[str, Any]], list[dict[str, Any]],
             tox_env = f"py{python_version.replace('.', '')}-pytestlatest-coverage-{_tox_platform(platform_name)}"
             pytest_lines = ["9.x"]
             if python_version == "3.11" and platform_name == "linux":
-                tox_env = f"{tox_env},py311-pytest80-coverage-lin"
+                tox_env = f"{tox_env},py311-pytest80-lin"
                 pytest_lines.append("8.0.x")
             if python_version == "3.12" and platform_name == "linux":
-                tox_env = f"{tox_env},py312-pytest84-coverage-lin"
+                tox_env = f"{tox_env},py312-pytest84-lin"
                 pytest_lines.append("8.4.x")
             setup_input = "3.15.0" if python_version == "3.15" else python_version
             expected_interpreter = "3.15.0" if python_version == "3.15" else f"{python_version}.*"
@@ -71,7 +71,7 @@ def _runtime_cell_records() -> tuple[list[dict[str, Any]], list[dict[str, Any]],
             expected_interpreter = "3.12.*"
         else:
             cell_id = "graalpy-253-linux"
-            tox_env = "graalpy-253-pytestlatest-coverage-lin"
+            tox_env = "graalpy-253-pytestlatest-lin"
             pytest_lines = ["9.x"]
             setup_input = "graalpy-25.3"
             tox_base_python = "graalpy"
@@ -460,7 +460,7 @@ def test_runtime_policy_rejects_missing_measured_evidence_fields() -> None:
 
 def _optional_integration_records() -> tuple[dict[str, Any], list[dict[str, Any]], list[dict[str, Any]]]:
     environments = [
-        "py313-pytest84-allure-coverage-lin",
+        "py313-pytest84-allure-lin",
         *(
             f"py314-pytestlatest-{gherkin}-xdist-coverage-{platform_suffix}"
             for gherkin in ("gherkin33", "gherkinlatest")
