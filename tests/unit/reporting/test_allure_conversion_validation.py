@@ -164,9 +164,12 @@ def test_validation_summary_handles_error_shapes() -> None:
 def test_message_validation_errors_include_pydantic_only_when_available(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    import pydantic
-
-    assert pydantic.ValidationError in _message_validation_errors()
+    try:
+        import pydantic
+    except ModuleNotFoundError:
+        pydantic = None  # type: ignore[assignment]
+    if pydantic is not None:
+        assert pydantic.ValidationError in _message_validation_errors()
 
     def missing_pydantic(name: str) -> Any:
         error = ModuleNotFoundError("No module named 'pydantic'")
