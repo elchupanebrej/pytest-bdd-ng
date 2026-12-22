@@ -85,7 +85,7 @@ def test_payload_and_matching_identities_cover_feature_markdown_and_gherkin(tmp_
         tmp_path / "features" / "login.feature",
         """
         Feature: Login
-          Scenario:  ＡＢＣ   Login Works 
+          Scenario:  ＡＢＣ   Login Works\x20
             Given a
 
           Scenario: Logout Works

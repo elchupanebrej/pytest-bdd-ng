@@ -493,7 +493,7 @@ def test_load_ini_config_reads_configured_sections_and_envlist_fallback(tmp_path
 
         [pytest-cuke-compatibility]
         execution_targets = win, lin
-        compatibility_source =  ini-source 
+        compatibility_source =  ini-source\x20
 
         [pytest-cuke-migration-audit]
         feature_patterns =
@@ -544,7 +544,7 @@ def test_load_ini_config_reads_configured_sections_and_envlist_fallback(tmp_path
         (
             """
             [tox]
-            env_list =   
+            env_list =\x20\x20\x20
             """,
             r"\[tox\] env_list is empty",
         ),
@@ -578,7 +578,7 @@ def test_load_ini_config_reads_configured_sections_and_envlist_fallback(tmp_path
             [tox]
             env_list = py311-pytest80-lin
             [pytest-cuke-compatibility]
-            compatibility_source =   
+            compatibility_source =\x20\x20\x20
             """,
             r"compatibility_source cannot be empty",
         ),
@@ -587,7 +587,7 @@ def test_load_ini_config_reads_configured_sections_and_envlist_fallback(tmp_path
             [tox]
             env_list = py311-pytest80-lin
             [pytest]
-            cuke_features_dir =   
+            cuke_features_dir =\x20\x20\x20
             """,
             r"cuke_features_dir cannot be empty",
         ),
