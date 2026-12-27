@@ -1,7 +1,10 @@
 [run]
 branch = true
 source = pytest_cuke
+patch = subprocess
+parallel = true
 
+# Static block retained for non-gate runs only; the gate replaces [paths] per-run.
 [paths]
 source =
     src/pytest_cuke

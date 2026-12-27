@@ -1265,6 +1265,11 @@ class MessagePlugin:
         outcome = yield
         error = outcome.excinfo[1] if outcome.excinfo is not None else None
         self._finish_test_run_hook(config, hook_started_id, started_at, error)
+        if error is not None and self.is_xdist_worker:
+            # xdist's new-style worker wrapper sends workerfinished only when its
+            # yield returns normally; the failure is recorded above, so clear it
+            # here to let that teardown publish the manifest staged below.
+            outcome.force_result([])
 
         worker_output = getattr(config, "workeroutput", None)
         if isinstance(worker_output, dict):

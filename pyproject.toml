@@ -364,7 +364,7 @@ pytest-factors = [
   "8.0", "8.1", "8.2", "8.3", "8.4", "8.4.2", "9", "9.1", "9.1.1", "latest"
 ]
 execution-targets = ["lin", "mac", "win"]
-tox-env-template = "py{python}-pytest{pytest}-coverage-{target}"
+tox-env-template = ""
 compatibility-source = "pytest-official-policy-and-release-notes"
 
 [tool.pytest-cuke.migration-audit]

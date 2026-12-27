@@ -16,6 +16,7 @@ from types import ModuleType
 from typing import TYPE_CHECKING, Any, Literal, cast
 from unittest.mock import patch
 from urllib.parse import urlsplit
+from urllib.request import url2pathname
 from warnings import catch_warnings, simplefilter
 
 import pytest
@@ -595,7 +596,7 @@ def _scenario_identity(binding: tuple[Feature, Scenario], rootpath: Path) -> tup
     feature, scenario = binding
     source = feature.filename or feature.uri or feature.rel_filename or ""
     if source.startswith("file:"):
-        source = urlsplit(source).path
+        source = url2pathname(urlsplit(source).path)
     path = Path(source)
     if not path.is_absolute():
         path = Path(rootpath) / path
@@ -919,7 +920,7 @@ def _place_session_finish_adapter(config: Config) -> None:
         (
             impl
             for impl in ordered_hookimpls
-            if impl.hookwrapper
+            if (impl.hookwrapper or getattr(impl, "wrapper", False))
             and type(impl.plugin).__name__ == "WorkerInteractor"
             and impl.function.__name__ == "pytest_sessionfinish"
         ),

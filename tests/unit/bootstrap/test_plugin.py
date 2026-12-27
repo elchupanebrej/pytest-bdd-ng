@@ -2,13 +2,18 @@ from __future__ import annotations
 
 from collections import deque
 from pathlib import Path
+from threading import Lock
 from types import SimpleNamespace
 from unittest.mock import MagicMock
+
+import pluggy
+import pytest
 
 from pytest_cuke import hooks
 from pytest_cuke.model.session_run import RunContext
 from pytest_cuke.message_plugin import MessagePlugin, MessageSessionFinishHookAdapter
 from pytest_cuke.plugin import (
+    _place_session_finish_adapter,
     attach,
     pytest_addhooks,
     pytest_cuke_is_collectible,
@@ -47,6 +52,90 @@ def test_pytest_load_initial_conftests_registers_a_deferred_session_finish_hook(
     assert isinstance(plugin, MessageSessionFinishHookAdapter)
     assert plugin.message_plugin is None
     pluginmanager.register.assert_called_once_with(plugin, name="pytest_cuke_messages_session_finish")
+
+
+class WorkerInteractor:
+    def pytest_sessionfinish(self, exitstatus: int) -> None:
+        pass
+
+
+def test_place_session_finish_adapter_finds_new_style_xdist_worker_wrapper() -> None:
+    adapter = MessageSessionFinishHookAdapter()
+    message_plugin = MessagePlugin.__new__(MessagePlugin)
+    message_plugin.is_disabled = False
+    worker = WorkerInteractor()
+    external = SimpleNamespace()
+    adapter_impl = SimpleNamespace(plugin=adapter, hookwrapper=True, wrapper=False, function=adapter.pytest_sessionfinish)
+    worker_impl = SimpleNamespace(plugin=worker, hookwrapper=False, wrapper=True, function=worker.pytest_sessionfinish)
+    external_impl = SimpleNamespace(plugin=external, hookwrapper=True, wrapper=False, function=lambda: None)
+    hookimpls = [external_impl, worker_impl, adapter_impl]
+    plugins = {"pytest_cuke_messages_session_finish": adapter, "pytest_cuke_messages": message_plugin}
+    pluginmanager = SimpleNamespace(
+        get_plugin=plugins.get,
+        unregister=lambda name: None,
+        register=lambda plugin, name: None,
+        hook=SimpleNamespace(pytest_sessionfinish=SimpleNamespace(_hookimpls=hookimpls)),
+    )
+    config = SimpleNamespace(workerinput={}, pluginmanager=pluginmanager)
+
+    _place_session_finish_adapter(config)
+
+    assert hookimpls[-1] is worker_impl
+    assert hookimpls[-2] is adapter_impl
+
+
+def _drive_sessionfinish(is_xdist_worker: bool):
+    sent = []
+    config = SimpleNamespace(
+        stash={},
+        workeroutput={},
+        option=SimpleNamespace(cuke_html=None),
+        getini=lambda name: "",
+        hook=SimpleNamespace(pytest_cuke_message=lambda config, message: sent.append(message)),
+        pytest_cuke_id_generator=SimpleNamespace(get_next_id=lambda: "hook-1"),
+    )
+    plugin = MessagePlugin.__new__(MessagePlugin)
+    plugin.config = config
+    plugin.is_disabled = False
+    plugin.is_xdist_worker = is_xdist_worker
+    plugin.is_xdist_controller = False
+    plugin.xdist_worker_id = "gw0" if is_xdist_worker else None
+    plugin.test_run_hook_failed = False
+    plugin.formatter_session = None
+    plugin.message_transport = None
+    plugin.is_messages_file_temp = False
+    plugin.after_test_run_hook_id = "after"
+    plugin.test_run_started_id = "run-1"
+    plugin.ide_bindings = SimpleNamespace(to_worker_output=lambda: {})
+    plugin.process_messages_lock = Lock()
+    plugin.process_messages_error = None
+    plugin.process_messages_error_reported = False
+    plugin._publish_worker_message_manifest = lambda session: None
+    plugin.finish_process_messages_thread = lambda: None
+    session = SimpleNamespace(config=config)
+    outcome = pluggy.Result(None, RuntimeError("external sentinel"))
+    finish = plugin._pytest_sessionfinish(session, 0)
+    next(finish)
+    with pytest.raises(StopIteration):
+        finish.send(outcome)
+    return plugin, outcome, sent
+
+
+def test_sessionfinish_failure_is_cleared_on_xdist_worker_so_workerfinished_sends() -> None:
+    plugin, outcome, sent = _drive_sessionfinish(is_xdist_worker=True)
+
+    assert plugin.test_run_hook_failed is True
+    assert outcome.get_result() == []
+    finished = [m.test_run_finished for m in sent if m.test_run_finished is not None]
+    assert finished and finished[-1].success is False
+
+
+def test_sessionfinish_failure_still_propagates_off_xdist_worker() -> None:
+    plugin, outcome, _sent = _drive_sessionfinish(is_xdist_worker=False)
+
+    assert plugin.test_run_hook_failed is True
+    with pytest.raises(RuntimeError, match="external sentinel"):
+        outcome.get_result()
 
 
 def test_pytest_configure_lifecycle() -> None:

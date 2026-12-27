@@ -224,13 +224,20 @@ def match_arguments(
         return []
 
 
-def _json_value(value: Any) -> Any:
+def _json_value(value: Any, seen: set[int] | None = None) -> Any:
     if value is None or isinstance(value, str | int | float | bool):
         return value
-    if isinstance(value, list | tuple):
-        return [_json_value(item) for item in value]
-    if isinstance(value, dict):
-        return {str(key): _json_value(item) for key, item in value.items()}
+    if isinstance(value, list | tuple | dict):
+        active = set() if seen is None else seen
+        if id(value) in active:
+            raise ValueError("recursive value")
+        active.add(id(value))
+        try:
+            if isinstance(value, dict):
+                return {str(key): _json_value(item, active) for key, item in value.items()}
+            return [_json_value(item, active) for item in value]
+        finally:
+            active.remove(id(value))
     try:
         json.dumps(value, ensure_ascii=False)
     except (TypeError, ValueError):
