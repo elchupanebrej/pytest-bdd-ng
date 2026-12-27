@@ -104,7 +104,7 @@ jobs:
             runner: ubuntu-latest
             python: "3.11"
           - profile: py311-pytestlatest-coverage-mac
-            runner: macos-latest
+            runner: macos-15-intel
             python: "3.11"
           - profile: py311-pytestlatest-coverage-win
             runner: windows-latest
@@ -113,7 +113,7 @@ jobs:
             runner: ubuntu-latest
             python: "3.12"
           - profile: py312-pytestlatest-coverage-mac
-            runner: macos-latest
+            runner: macos-15-intel
             python: "3.12"
           - profile: py312-pytestlatest-coverage-win
             runner: windows-latest
@@ -122,7 +122,7 @@ jobs:
             runner: ubuntu-latest
             python: "3.13"
           - profile: py313-pytestlatest-coverage-mac
-            runner: macos-latest
+            runner: macos-15-intel
             python: "3.13"
           - profile: py313-pytestlatest-coverage-win
             runner: windows-latest
@@ -131,7 +131,7 @@ jobs:
             runner: ubuntu-latest
             python: "3.14"
           - profile: py314-pytestlatest-coverage-mac
-            runner: macos-latest
+            runner: macos-15-intel
             python: "3.14"
           - profile: py314-pytestlatest-coverage-win
             runner: windows-latest
@@ -140,7 +140,7 @@ jobs:
             runner: ubuntu-latest
             python: "3.15"
           - profile: py315-pytestlatest-coverage-mac
-            runner: macos-latest
+            runner: macos-15-intel
             python: "3.15"
           - profile: py315-pytestlatest-coverage-win
             runner: windows-latest
